@@ -1,0 +1,346 @@
+import { Link } from 'react-router-dom';
+import tropyIcon from '../assets/icons/tropyIcon.png';
+import Breadcrumb from '../components/common/Breadcrumb';
+import CtaBanner from '../components/common/CtaBanner';
+import Icon from '../components/common/Icon';
+import SectionHeader from '../components/common/SectionHeader';
+import {
+  ABOUT_CTA,
+  ABOUT_HERO,
+  ABOUT_PLATFORMS,
+  ABOUT_STATS,
+  ABOUT_TEAM,
+  ABOUT_VALUES,
+  ABOUT_WHY_CHOOSE,
+  JOURNEY_MILESTONES,
+} from '../constants/aboutData';
+
+function About() {
+  return (
+    <>
+      {/* Breadcrumb Bar */}
+      <Breadcrumb current="About Us" />
+
+      {/* Hero Section */}
+      <section className="bg-gradient-to-b from-slate-50/60 to-white pt-3 pb-10 lg:pt-4 lg:pb-12">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-6 lg:pt-3">
+              <p className="text-xs font-bold tracking-[0.14em] text-brand-accent uppercase">
+                {ABOUT_HERO.eyebrow}
+              </p>
+
+              <h1 className="mt-2.5 mb-5 text-3xl leading-[1.15] font-extrabold tracking-tight text-heading md:text-4xl lg:text-[2.75rem]">
+                {ABOUT_HERO.titleLine1}
+                <br />
+                <span className="text-accent-green">
+                  {ABOUT_HERO.titleHighlight}
+                </span>
+              </h1>
+
+              <div className="mt-4 max-w-[490px] space-y-3.5 text-[15px] leading-[1.65] text-brand-muted">
+                {ABOUT_HERO.paragraphs.map((text) => (
+                  <p key={text}>{text}</p>
+                ))}
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                >
+                  <span>{ABOUT_HERO.primaryCta}</span>
+                  <Icon name="arrowRight" className="h-4 w-4" />
+                </a>
+
+                <Link
+                  to="/#portfolio"
+                  className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-black shadow-2xs transition hover:border-slate-300 hover:bg-slate-50"
+                >
+                  <span>{ABOUT_HERO.secondaryCta}</span>
+                  <span
+                    className="flex h-4 w-4 items-center justify-center rounded-full border border-slate-400 text-[9px]"
+                    aria-hidden="true"
+                  >
+                    ▶
+                  </span>
+                </Link>
+              </div>
+            </div>
+
+            <div className="relative lg:col-span-6">
+              <div className="overflow-hidden rounded-2xl shadow-md">
+                <img
+                  src={ABOUT_HERO.officeImage}
+                  alt="FounderCode team working in office"
+                  className="aspect-[16/10] w-full object-fill"
+                />
+              </div>
+
+              <div className="absolute right-5 -bottom-3 flex items-center gap-3 rounded-xl border border-slate-100 bg-white px-4 py-2.5 shadow-lg">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50">
+                  <img
+                    src={tropyIcon}
+                    alt=""
+                    className="h-5 w-5 object-contain"
+                    aria-hidden="true"
+                  />
+                </span>
+                <div>
+                  <p className="text-xs font-bold text-slate-900">
+                    {ABOUT_HERO.badgeTitle}
+                  </p>
+                  <p className="text-[11px] font-medium text-black">
+                    {ABOUT_HERO.badgeSubtitle}
+                  </p>
+                  <div
+                    className="mt-0.5 flex items-center gap-0.5 text-[11px] text-amber-400"
+                    aria-label="5 out of 5 stars"
+                  >
+                    <span>★</span>
+                    <span>★</span>
+                    <span>★</span>
+                    <span>★</span>
+                    <span>★</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* 5-Column Stats Strip */}
+          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {ABOUT_STATS.map((stat) => (
+              <div
+                key={stat.id}
+                className="flex items-center gap-3.5 rounded-xl border border-slate-100 bg-white px-4 py-4 shadow-xs"
+              >
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-50">
+                  <img
+                    src={stat.iconImg}
+                    alt={stat.label}
+                    className="h-6 w-6 object-contain"
+                    loading="lazy"
+                  />
+                </div>
+                <div>
+                  <p className="text-lg font-extrabold tracking-tight text-slate-900">
+                    {stat.value}
+                  </p>
+                  <p className="text-xs font-medium text-black">
+                    {stat.label}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Values */}
+      <section className="bg-slate-50/70 py-14 lg:py-16">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <SectionHeader
+            eyebrow="OUR VALUES"
+            title="What Drives Us Every Day"
+            align="center"
+          />
+
+          <div className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {ABOUT_VALUES.map((item) => (
+              <article
+                key={item.id}
+                className="flex flex-col items-center rounded-xl border border-slate-100 bg-white p-6 text-center shadow-2xs transition hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <div className="flex h-12 w-12 items-center justify-center">
+                  <img
+                    src={item.iconImg}
+                    alt={item.title}
+                    className="h-10 w-10 object-contain"
+                    loading="lazy"
+                  />
+                </div>
+                <h3 className="mt-4 text-base font-bold text-slate-900">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-black">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Journey & Our Team */}
+      <section className="bg-white py-14 lg:py-16">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="rounded-2xl border border-slate-100 bg-slate-50/50 p-6 sm:p-8 lg:p-10">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+              {/* Left: Our Journey */}
+              <div className="lg:col-span-5">
+                <SectionHeader
+                  eyebrow="OUR JOURNEY"
+                  title="A Journey of Growth & Trust"
+                />
+
+                <div className="relative mt-7 space-y-5 pl-6 before:absolute before:top-2 before:bottom-2 before:left-[7px] before:w-px before:bg-blue-200">
+                  {JOURNEY_MILESTONES.map((milestone) => (
+                    <div key={milestone.year} className="relative">
+                      <span
+                        className={`absolute top-1.5 -left-[22px] h-3 w-3 rounded-full border-2 border-white shadow-xs ${
+                          milestone.highlight ? 'bg-emerald-500' : 'bg-blue-600'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <div className="grid grid-cols-12 gap-2">
+                        <span
+                          className={`col-span-4 text-xs font-extrabold ${
+                            milestone.highlight
+                              ? 'text-emerald-600'
+                              : 'text-blue-600'
+                          }`}
+                        >
+                          {milestone.year}
+                        </span>
+                        <p className="col-span-8 text-xs leading-relaxed text-black">
+                          {milestone.description}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right: Meet the People Behind FounderCode */}
+              <div className="lg:col-span-7">
+                <SectionHeader
+                  eyebrow="OUR TEAM"
+                  title="Meet the People Behind FounderCode"
+                />
+
+                <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                  {ABOUT_TEAM.map((member) => (
+                    <article
+                      key={member.id}
+                      className="flex flex-col items-center rounded-xl border border-slate-100 bg-white p-3.5 text-center shadow-2xs transition hover:shadow-md"
+                    >
+                      <div className="aspect-square w-full overflow-hidden rounded-xl bg-slate-100">
+                        <img
+                          src={member.avatar}
+                          alt={member.name}
+                          className="h-full w-full object-cover"
+                          loading="lazy"
+                        />
+                      </div>
+                      <h3 className="mt-3 text-sm font-bold text-slate-900">
+                        {member.name}
+                      </h3>
+                      <p className="mt-0.5 text-xs text-black">
+                        {member.role}
+                      </p>
+
+                      <div className="mt-3 flex items-center gap-2">
+                        <a
+                          href={member.linkedin}
+                          aria-label={`${member.name} LinkedIn`}
+                          className="flex h-7 w-7 items-center justify-center rounded border border-slate-200 text-xs font-bold text-black transition hover:border-blue-600 hover:text-blue-600"
+                        >
+                          in
+                        </a>
+                        <a
+                          href={member.email}
+                          aria-label={`Email ${member.name}`}
+                          className="flex h-7 w-7 items-center justify-center rounded border border-slate-200 text-xs font-bold text-black transition hover:border-blue-600 hover:text-blue-600"
+                        >
+                          @
+                        </a>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us & Technologies */}
+      <section className="bg-slate-50/40 pt-12 pb-6 lg:pt-14 lg:pb-8">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left: Why Choose Us */}
+            <div className="lg:col-span-6">
+              <SectionHeader
+                eyebrow="WHY CHOOSE US"
+                title="Why Clients Choose FounderCode"
+              />
+
+              <div className="mt-6 grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
+                <ul className="space-y-3.5 sm:col-span-7">
+                  {ABOUT_WHY_CHOOSE.points.map((point) => (
+                    <li key={point} className="flex items-start gap-2.5">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                        <Icon name="check" className="h-3 w-3" />
+                      </span>
+                      <span className="text-sm font-medium text-black">
+                        {point}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="sm:col-span-5">
+                  <img
+                    src={ABOUT_WHY_CHOOSE.illustration}
+                    alt="Why clients choose FounderCode"
+                    className="w-full rounded-xl object-contain"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Technologies & Platforms */}
+            <div className="lg:col-span-6">
+              <SectionHeader
+                eyebrow="OUR CERTIFICATIONS & PARTNERS"
+                title="Technologies & Platforms We Work With"
+              />
+
+              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {ABOUT_PLATFORMS.map((tech) => (
+                  <div
+                    key={tech.id}
+                    className="flex items-center gap-2 rounded-lg border border-slate-100 bg-white px-3 py-2.5 shadow-2xs transition hover:border-blue-100 hover:shadow-xs"
+                  >
+                    {tech.logo ? (
+                      <img
+                        src={tech.logo}
+                        alt={tech.name}
+                        className="h-5 w-5 shrink-0 object-contain"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-slate-100 text-[10px] font-bold text-black">
+                        {tech.short}
+                      </span>
+                    )}
+                    <span className="truncate text-xs font-semibold text-black">
+                      {tech.name}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Reusable Bottom CTA Banner */}
+      <CtaBanner leftImage={ABOUT_CTA.leftImage} />
+    </>
+  );
+}
+
+export default About;
