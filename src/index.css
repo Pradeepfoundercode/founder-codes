@@ -10,6 +10,7 @@
   --color-heading: #111827;
   --color-brand-muted: #64748b;
   --color-brand-surface: #f8fafc;
+  --color-brand-badge: #e3ebfa;
 }
 
 @layer base {

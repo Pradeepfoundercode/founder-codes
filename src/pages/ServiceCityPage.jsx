@@ -1,0 +1,436 @@
+import { useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import Icon from '../components/common/Icon';
+import { parseServiceCitySlug } from '../constants/serviceCityData';
+
+const OFFERING_ICONS = {
+  code: (
+    <>
+      <polyline points="16 18 22 12 16 6" />
+      <polyline points="8 6 2 12 8 18" />
+    </>
+  ),
+  layers: (
+    <>
+      <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+      <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+      <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+    </>
+  ),
+  shield: (
+    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  ),
+  zap: (
+    <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
+  ),
+  settings: (
+    <>
+      <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+      <circle cx="12" cy="12" r="3" />
+    </>
+  ),
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+      <path d="M2 12h20" />
+    </>
+  ),
+};
+
+function ServiceCityPage() {
+  const { slug } = useParams();
+  const pageData = parseServiceCitySlug(slug);
+  const [openFaqId, setOpenFaqId] = useState('faq-1');
+
+  const {
+    city,
+    serviceName,
+    hero,
+    offerings,
+    benefits,
+    techStack,
+    useCases,
+    faqs,
+    cta,
+  } = pageData;
+
+  const mailtoHref = `mailto:info@foundercodes.com?subject=${encodeURIComponent(
+    `${serviceName} Consultation in ${city}`
+  )}`;
+
+  return (
+    <div className="bg-white">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50/70 to-white pt-4 pb-7 lg:pb-8">
+        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-20">
+          <div className="mx-auto max-w-4xl">
+            <nav
+              aria-label="Breadcrumb"
+              className="mt-3 mb-2 flex w-fit max-w-full flex-wrap items-center gap-1.5 rounded-lg border border-slate-200 bg-white/80 px-5 py-2 text-sm shadow-2xs"
+            >
+              <Link
+                to="/"
+                className="font-medium text-slate-500 transition hover:text-blue-600"
+              >
+                Home
+              </Link>
+              <span className="text-slate-400" aria-hidden="true">
+                ›
+              </span>
+              <Link
+                to="/services"
+                className="font-medium text-slate-500 transition hover:text-blue-600"
+              >
+                Services
+              </Link>
+              <span className="text-slate-400" aria-hidden="true">
+                ›
+              </span>
+              <span className="font-semibold text-heading">{serviceName}</span>
+            </nav>
+
+            <div className="text-center">
+              <h1 className="mb-5 text-3xl leading-tight font-semibold text-heading md:text-4xl lg:text-[2.75rem]">
+                {hero.titleLine1}
+                <span className="mt-1.5 block text-accent-green">
+                  {hero.titleHighlight}
+                </span>
+              </h1>
+
+              <p className="mx-auto max-w-[720px] text-[17px] leading-relaxed text-brand-muted sm:text-[18px]">
+                {hero.subtitle}
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
+                <a
+                  href={mailtoHref}
+                  className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-7.5 py-2.5 text-[15px] font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                >
+                  {hero.primaryCta}
+                  <Icon name="arrowRight" className="h-4 w-4" />
+                </a>
+                <Link
+                  to="/portfolio"
+                  className="inline-flex items-center rounded-lg border-2 border-gray-300 bg-white px-7.5 py-2 text-[15px] font-semibold text-heading transition hover:border-blue-400 hover:text-blue-600"
+                >
+                  {hero.secondaryCta}
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 1: Our Services (6 Cards Grid) */}
+      <section className="bg-white pt-7 pb-5 lg:pt-8 lg:pb-6">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <p className="text-sm font-bold tracking-widest text-blue-600 uppercase">
+              OUR SERVICES
+            </p>
+            <h2 className="mt-1.5 text-2xl font-semibold text-heading md:text-2xl">
+              What We Offer in {serviceName}
+            </h2>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {offerings.map((item) => (
+              <article
+                key={item.id}
+                className="group min-h-[195px] rounded-xl border border-slate-100 bg-white p-6 shadow-2xs transition hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <div className="mb-5 flex h-13 w-13 items-center justify-center rounded-xl bg-blue-50 transition-all duration-300 group-hover:scale-105 group-hover:bg-blue-600">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-6 w-6 text-blue-600 transition-colors duration-300 group-hover:text-white"
+                    aria-hidden="true"
+                  >
+                    {OFFERING_ICONS[item.icon]}
+                  </svg>
+                </div>
+                <h3 className="mb-2 text-lg font-semibold text-heading">
+                  {item.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-brand-muted">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 2: Why Choose Us (2-Column Checklist) */}
+      <section className="bg-slate-50/70 pt-6 pb-8 lg:pt-7 lg:pb-10">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <p className="text-sm font-bold tracking-widest text-blue-600 uppercase">
+              WHY CHOOSE US
+            </p>
+            <h2 className="mt-1.5 text-2xl font-semibold text-heading md:text-2xl">
+              Benefits of Our {serviceName}
+            </h2>
+          </div>
+
+          <div className="mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2">
+            {benefits.map((benefit) => (
+              <div
+                key={benefit}
+                className="group flex items-center gap-3.5 rounded-xl border border-slate-100 bg-white px-5 py-4 shadow-2xs transition hover:border-emerald-200 hover:shadow-sm"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-green/10 transition-colors duration-300 group-hover:bg-accent-green">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-5.5 w-5.5 text-accent-green transition-colors duration-300 group-hover:text-white"
+                    aria-hidden="true"
+                  >
+                    <path d="M21.801 10A10 10 0 1 1 17 3.335" />
+                    <path d="m9 11 3 3L22 4" />
+                  </svg>
+                </span>
+                <span className="pt-1 text-base leading-relaxed text-[#6B7280]">
+                  {benefit}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 3: Technologies We Use (Pills Strip) */}
+      <section className="bg-white pt-4 pb-7 lg:pt-5 lg:pb-8">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <p className="text-sm font-bold tracking-widest text-blue-600 uppercase">
+              TECHNOLOGIES WE USE
+            </p>
+            <h2 className="mt-1.5 text-2xl font-semibold text-heading md:text-2xl">
+              Our Tech Stack
+            </h2>
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            {techStack.map((tech) => (
+              <div
+                key={tech.id}
+                className="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-4.5 py-2.5 text-[13px] font-semibold text-heading shadow-2xs"
+              >
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-50 text-blue-600">
+                  <Icon name={tech.icon} className="h-3.5 w-3.5" />
+                </span>
+                <span>{tech.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 4: Use Cases (5-Column Cards) */}
+      <section className="bg-slate-50/70 pt-7 pb-8 lg:pt-8 lg:pb-10">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <p className="text-sm font-bold tracking-widest text-blue-600 uppercase">
+              USE CASES
+            </p>
+            <h2 className="mt-1.5 text-2xl font-semibold text-heading md:text-2xl">
+              Applications of {serviceName}
+            </h2>
+          </div>
+
+          <div className="mx-auto mt-8 grid max-w-[1366px] grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-5">
+            {useCases.map((item) => (
+              <article
+                key={item.id}
+                className="group flex min-h-[236px] flex-col justify-between rounded-xl border border-slate-100 bg-white p-[21px] shadow-2xs transition hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <div>
+                  <div className="flex items-start justify-between">
+                    <div
+                      className={`flex h-11 w-11 items-center justify-center rounded-xl ${item.iconClass}`}
+                    >
+                      <Icon name={item.icon} className="h-6 w-6" />
+                    </div>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-5 w-5 text-gray-300 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-600"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 7h10v10" />
+                      <path d="M7 17 17 7" />
+                    </svg>
+                  </div>
+                  <h3 className="mt-4 text-base font-semibold text-heading">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 mb-4 text-[15px] leading-relaxed text-[#6B7280]">
+                    {item.description}
+                  </p>
+                </div>
+                <span className="mt-4 text-xs font-semibold text-slate-300">
+                  {item.num}
+                </span>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 5: Frequently Asked Questions */}
+      <section className="bg-white pt-5 pb-10 lg:pt-6 lg:pb-12">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <p className="text-sm font-bold tracking-widest text-blue-600 uppercase">
+              FAQS
+            </p>
+            <h2 className="mt-1.5 text-2xl font-semibold text-heading md:text-2xl">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div className="mx-auto mt-8 max-w-3xl space-y-3">
+            {faqs.map((faq) => {
+              const isOpen = openFaqId === faq.id;
+              return (
+                <div
+                  key={faq.id}
+                  className={`overflow-hidden rounded-xl border transition ${
+                    isOpen
+                      ? 'border-blue-200 bg-blue-50/40'
+                      : 'border-slate-200 bg-white'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
+                  >
+                    <span
+                      className={`text-base font-semibold transition ${
+                        isOpen ? 'text-blue-600' : 'text-heading'
+                      }`}
+                    >
+                      {faq.question}
+                    </span>
+                    <span
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition ${
+                        isOpen
+                          ? 'bg-blue-600 text-white'
+                          : 'bg-slate-100 text-brand-muted'
+                      }`}
+                    >
+                      <svg
+                        className={`h-4 w-4 transition-transform ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="m19.5 8.25-7.5 7.5-7.5-7.5"
+                        />
+                      </svg>
+                    </span>
+                  </button>
+
+                  {isOpen && (
+                    <div className="px-5 pb-4 text-[15px] leading-relaxed text-brand-muted">
+                      {faq.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 6: Bottom Gradient CTA Banner */}
+      <section className="bg-white pt-4 pb-14">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-start justify-between gap-5 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-emerald-500 p-4 text-white shadow-lg sm:p-5 lg:flex-row lg:items-center">
+            <div className="flex items-start gap-4">
+              <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur-sm">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-12 w-12 text-white/90"
+                  aria-hidden="true"
+                >
+                  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                  <path d="M20 3v4" />
+                  <path d="M22 5h-4" />
+                  <path d="M4 17v2" />
+                  <path d="M5 18H3" />
+                </svg>
+              </div>
+              <div>
+                <h2 className="max-w-[540px] text-xl font-bold sm:text-2xl">
+                  {cta.title}
+                </h2>
+                <p className="mt-1.5 max-w-xl text-[15px] leading-relaxed text-blue-50">
+                  {cta.subtitle}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col items-center gap-3 lg:shrink-0">
+              <Link
+                to="/portfolio"
+                className="inline-flex items-center justify-center rounded-full border border-white/70 px-7 py-2 text-[15px] font-semibold text-white transition hover:bg-white/10"
+              >
+                {cta.secondaryCta}
+              </Link>
+              <a
+                href={mailtoHref}
+                className="inline-flex items-center justify-center gap-2.5 rounded-full border border-blue-500/40 bg-white px-7 py-2 text-[15px] font-semibold text-blue-600 shadow-sm transition hover:bg-blue-50"
+              >
+                {cta.primaryCta}
+                <Icon name="arrowRight" className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export default ServiceCityPage;

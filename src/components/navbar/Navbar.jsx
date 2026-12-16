@@ -8,8 +8,8 @@ function BrandLogo() {
     <Link to="/" className="flex items-center gap-2.5 focus:outline-none">
       <img
         src={fcLogo}
-        alt="Founder Code Technology Pvt. Ltd."
-        className="h-12 w-auto object-contain"
+        alt="Founder Code"
+        className="h-auto w-[160px] object-contain"
       />
     </Link>
   );
@@ -20,21 +20,21 @@ function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex h-18 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-18 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-9">
         <BrandLogo />
 
         {/* Desktop navigation */}
-        <nav aria-label="Main navigation" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
           {NAV_LINKS.map((link) => (
             <NavLink
               key={link.label}
               to={link.to}
               end={link.to === '/'}
               className={({ isActive }) =>
-                `text-[14px] font-medium transition-colors ${
+                `pb-1 text-sm font-medium transition-colors duration-200 ${
                   isActive && !link.to.includes('#')
-                    ? 'border-b-2 border-blue-600 pb-0.5 font-semibold text-blue-600'
-                    : 'text-black hover:text-blue-600'
+                    ? 'border-b-2 border-blue-600 text-blue-600'
+                    : 'text-heading hover:text-blue-600'
                 }`
               }
             >
@@ -47,7 +47,7 @@ function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             to="/contact"
-            className="hidden rounded-md bg-blue-600 px-4 py-2 text-[13.5px] font-semibold text-white shadow-sm transition hover:bg-blue-700 sm:inline-flex"
+            className="hidden items-center justify-center rounded-lg bg-[#2563EB] px-5.5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 lg:inline-flex"
           >
             Contact Us
           </Link>
@@ -57,7 +57,7 @@ function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
-            className="inline-flex items-center justify-center rounded-md p-2 text-black hover:bg-slate-100 md:hidden"
+            className="inline-flex items-center justify-center rounded-md p-2 text-black hover:bg-slate-100 lg:hidden"
           >
             <svg
               className="h-5 w-5"
@@ -89,7 +89,7 @@ function Navbar() {
       {mobileOpen ? (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-slate-100 bg-white px-4 pt-2 pb-4 md:hidden"
+          className="border-t border-slate-100 bg-white px-4 pt-2 pb-4 lg:hidden"
         >
           <div className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (

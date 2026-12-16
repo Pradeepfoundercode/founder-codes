@@ -11,10 +11,10 @@ function TechMarquee({
   const trackItems = [...items, ...items];
 
   return (
-    <section id={id} className="border-y border-slate-100 bg-white py-10">
+    <section id={id} className="pt-5 pb-5">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         {title ? (
-          <p className="text-center text-xs font-bold tracking-[0.16em] text-black uppercase">
+          <p className="text-center text-xs font-bold tracking-[0.16em] text-brand-muted uppercase">
             {title}
           </p>
         ) : null}

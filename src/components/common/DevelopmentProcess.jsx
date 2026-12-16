@@ -7,6 +7,7 @@ import step4Icon from '../../assets/development/step4.png';
 import step5Icon from '../../assets/development/step5.png';
 import step6Icon from '../../assets/development/step6.png';
 import step7Icon from '../../assets/development/step7.png';
+import Icon from './Icon';
 import SectionHeader from './SectionHeader';
 
 const DEFAULT_DEVELOPMENT_STEPS = [
@@ -58,6 +59,9 @@ function DevelopmentProcess({
   eyebrow = 'OUR DEVELOPMENT PROCESS',
   title = 'Our Development Process',
   showHeader = true,
+  compact = false,
+  eyebrowClassName = '',
+  titleClassName = '',
   steps = DEFAULT_DEVELOPMENT_STEPS,
 }) {
   const containerRef = useRef(null);
@@ -67,134 +71,186 @@ function DevelopmentProcess({
   if (!steps.length) return null;
 
   const totalIntervals = Math.max(steps.length - 1, 1);
+  const halfColPercent = `${50 / steps.length}%`;
+  const gridColsClass =
+    steps.length === 6 ? 'grid-cols-6' : 'grid-cols-7';
 
-  return (
-    <section ref={containerRef} className="bg-white py-12 lg:py-14">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        {showHeader ? (
-          <SectionHeader eyebrow={eyebrow} title={title} align="center" />
-        ) : null}
+  const content = (
+    <div ref={compact ? containerRef : undefined}>
+      {showHeader ? (
+        <SectionHeader
+          eyebrow={eyebrow}
+          title={title}
+          eyebrowClassName={eyebrowClassName}
+          titleClassName={titleClassName}
+          align={compact ? 'left' : 'center'}
+        />
+      ) : null}
 
-        {/* Desktop 7-column horizontal timeline with single continuous line */}
-        <div className={`relative hidden lg:block ${showHeader ? 'mt-12' : 'mt-2'}`}>
-          {/* Single continuous dashed line from 1st icon center to 7th icon center */}
-          <div className="pointer-events-none absolute top-8 right-[7.1428%] left-[7.1428%] z-0 h-[3px]">
-            <motion.div
-              className="h-full"
-              initial={{ width: '0%' }}
-              animate={isInView ? { width: '100%' } : { width: '0%' }}
-              transition={{ duration: 4.5, ease: 'linear' }}
-              onUpdate={(latest) => {
-                if (!isInView) return;
-                const progress = parseFloat(latest.width);
-                if (Number.isNaN(progress)) return;
+      {/* Desktop horizontal timeline with single continuous line */}
+      <div
+        className={`relative hidden lg:block ${
+          showHeader ? (compact ? 'mt-8' : 'mt-12') : 'mt-2'
+        }`}
+      >
+        {/* Single continuous dashed line from 1st icon center to last icon center */}
+        <div
+          className={`pointer-events-none absolute z-0 h-[3px] ${
+            compact ? 'top-[26px]' : 'top-8'
+          }`}
+          style={{ left: halfColPercent, right: halfColPercent }}
+        >
+          <motion.div
+            className="h-full"
+            initial={{ width: '0%' }}
+            animate={isInView ? { width: '100%' } : { width: '0%' }}
+            transition={{ duration: 4.5, ease: 'linear' }}
+            onUpdate={(latest) => {
+              if (!isInView) return;
+              const progress = parseFloat(latest.width);
+              if (Number.isNaN(progress)) return;
 
-                const stepPercent = 100 / totalIntervals;
-                const touchedIndex = Math.min(
-                  steps.length - 1,
-                  Math.floor((progress + 2.5) / stepPercent),
-                );
-                if (touchedIndex > visibleStep) {
-                  setVisibleStep(touchedIndex);
-                }
-              }}
-              style={{
-                backgroundImage:
-                  'repeating-linear-gradient(to right, #2563eb 0 6px, transparent 6px 13px)',
-              }}
-            />
-          </div>
+              const stepPercent = 100 / totalIntervals;
+              const touchedIndex = Math.min(
+                steps.length - 1,
+                Math.floor((progress + 2.5) / stepPercent),
+              );
+              if (touchedIndex > visibleStep) {
+                setVisibleStep(touchedIndex);
+              }
+            }}
+            style={{
+              backgroundImage:
+                'repeating-linear-gradient(to right, #2563eb 0 6px, transparent 6px 13px)',
+            }}
+          />
+        </div>
 
-          <div className="relative z-10 grid grid-cols-7">
-            {steps.map((item, index) => {
-              const isStepShown = isInView && visibleStep >= index;
+        <div className={`relative z-10 grid ${gridColsClass}`}>
+          {steps.map((item, index) => {
+            const isStepShown = isInView && visibleStep >= index;
 
-              return (
-                <div
-                  key={item.step}
-                  className="flex flex-col items-center px-1.5 text-center"
+            return (
+              <div
+                key={item.step}
+                className={`flex flex-col items-center text-center ${
+                  compact ? 'px-1' : 'px-1.5'
+                }`}
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.85, y: 8 }}
+                  animate={
+                    isStepShown
+                      ? { opacity: 1, scale: 1, y: 0 }
+                      : { opacity: 0, scale: 0.85, y: 8 }
+                  }
+                  transition={{ duration: 0.22, ease: 'easeOut' }}
+                  className="flex flex-col items-center"
                 >
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.85, y: 8 }}
-                    animate={
-                      isStepShown
-                        ? { opacity: 1, scale: 1, y: 0 }
-                        : { opacity: 0, scale: 0.85, y: 8 }
-                    }
-                    transition={{ duration: 0.22, ease: 'easeOut' }}
-                    className="flex flex-col items-center"
+                  <div
+                    className={`flex items-center justify-center bg-indigo-50 text-blue-600 shadow-xs ${
+                      compact ? 'h-[52px] w-12' : 'h-16 w-16'
+                    }`}
+                    style={{
+                      clipPath:
+                        'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
+                    }}
                   >
-                    <div
-                      className="flex h-16 w-16 items-center justify-center bg-indigo-50 shadow-xs"
-                      style={{
-                        clipPath:
-                          'polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%)',
-                      }}
-                    >
+                    {item.icon ? (
+                      <Icon name={item.icon} className="h-5 w-5" />
+                    ) : (
                       <img
                         src={item.iconImg}
                         alt={item.title}
                         className="h-8 w-8 object-contain"
                         loading="lazy"
                       />
-                    </div>
+                    )}
+                  </div>
 
-                    <span className="mt-4 text-xs font-extrabold text-blue-600">
-                      {item.step}
-                    </span>
-                    <h3 className="mt-1 text-base font-bold text-slate-900">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1.5 text-[12.5px] leading-relaxed text-black">
-                      {item.description}
-                    </p>
-                  </motion.div>
-                </div>
-              );
-            })}
-          </div>
+                  <span
+                    className={`font-extrabold text-blue-600 ${
+                      compact ? 'mt-3 text-[10px]' : 'mt-4 text-xs'
+                    }`}
+                  >
+                    {item.step}
+                  </span>
+                  <h3
+                    className={`mt-1 font-bold text-slate-900 ${
+                      compact ? 'text-[13px] leading-snug' : 'text-base'
+                    }`}
+                  >
+                    {item.title}
+                  </h3>
+                  <p
+                    className={`mt-1 leading-relaxed text-black ${
+                      compact ? 'text-[11px]' : 'mt-1.5 text-[12.5px]'
+                    }`}
+                  >
+                    {item.description}
+                  </p>
+                </motion.div>
+              </div>
+            );
+          })}
         </div>
+      </div>
 
-        {/* Mobile / Tablet responsive grid */}
-        <div
-          className={`grid grid-cols-1 gap-5 sm:grid-cols-2 lg:hidden ${
-            showHeader ? 'mt-9' : 'mt-2'
-          }`}
-        >
-          {steps.map((item, index) => (
-            <motion.div
-              key={item.step}
-              initial={{ opacity: 0, y: 12 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-              transition={{ duration: 0.4, delay: index * 0.12 }}
-              className="flex flex-col items-center rounded-xl border border-slate-100 bg-slate-50/50 p-6 text-center"
+      {/* Mobile / Tablet responsive grid */}
+      <div
+        className={`grid grid-cols-1 gap-4 sm:grid-cols-2 lg:hidden ${
+          showHeader ? 'mt-7' : 'mt-2'
+        }`}
+      >
+        {steps.map((item, index) => (
+          <motion.div
+            key={item.step}
+            initial={{ opacity: 0, y: 12 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+            transition={{ duration: 0.4, delay: index * 0.12 }}
+            className="flex flex-col items-center rounded-xl border border-slate-100 bg-slate-50/50 p-5 text-center"
+          >
+            <div
+              className="flex h-14 w-13 items-center justify-center bg-indigo-50 text-blue-600"
+              style={{
+                clipPath:
+                  'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
+              }}
             >
-              <div
-                className="flex h-14 w-14 items-center justify-center bg-indigo-50"
-                style={{
-                  clipPath:
-                    'polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%)',
-                }}
-              >
+              {item.icon ? (
+                <Icon name={item.icon} className="h-5 w-5" />
+              ) : (
                 <img
                   src={item.iconImg}
                   alt={item.title}
                   className="h-7 w-7 object-contain"
                   loading="lazy"
                 />
-              </div>
-              <span className="mt-3 text-xs font-extrabold text-blue-600">
-                {item.step}
-              </span>
-              <h3 className="mt-1 text-base font-bold text-slate-900">
-                {item.title}
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-black">
-                {item.description}
-              </p>
-            </motion.div>
-          ))}
-        </div>
+              )}
+            </div>
+            <span className="mt-3 text-xs font-extrabold text-blue-600">
+              {item.step}
+            </span>
+            <h3 className="mt-1 text-base font-bold text-slate-900">
+              {item.title}
+            </h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-black">
+              {item.description}
+            </p>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+
+  if (compact) {
+    return content;
+  }
+
+  return (
+    <section ref={containerRef} className="bg-white py-12 lg:py-14">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        {content}
       </div>
     </section>
   );

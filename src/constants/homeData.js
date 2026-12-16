@@ -6,6 +6,7 @@ import client2 from '../assets/client/client2.png';
 import client3 from '../assets/client/client3.png';
 import client4 from '../assets/client/client4.png';
 import client5 from '../assets/client/client5.png';
+import client6 from '../assets/client/client6.png';
 
 import phoneIcon from '../assets/phoneIcon.png';
 import laptopIcon from '../assets/laptopIcon.png';
@@ -13,6 +14,14 @@ import gridIcon from '../assets/gridIcon.png';
 import aiIcon from '../assets/aiIcon.png';
 import cloudIcon from '../assets/cloudIcon.png';
 import uiUxIcon from '../assets/uiUxIcon.png';
+import healthcareIcon from '../assets/healthcareIcon.png';
+import ecommerceIcon from '../assets/ecommerceIcon.png';
+import transportIcon from '../assets/transportIcon.png';
+import financeIcon from '../assets/financeIcon.png';
+import educationIcon from '../assets/educationIcon.png';
+import buildingIcon from '../assets/buildingIcon.png';
+import gameIcon from '../assets/gameIcon.png';
+import logisticIcon from '../assets/logisticicon.png';
 
 import groceryPortfolio from '../assets/groceryPortfolio.png';
 import taxiPortfolio from '../assets/taxibookingPortfolio.png';
@@ -49,7 +58,7 @@ export const HERO_DATA = {
   subtitle:
     'We build powerful Mobile Apps, Web Platforms, CRM, ERP & AI Solutions that help startups and enterprises grow faster.',
   primaryCta: 'Get Free Estimation',
-  secondaryCta: 'View Our Portfolio (1)',
+  secondaryCta: 'View Our Portfolio',
   trustedLabel: 'Trusted by 150+ Clients Worldwide',
   heroImage,
   clientAvatars: [client1, client2, client3, client4, client5],
@@ -58,7 +67,7 @@ export const HERO_DATA = {
 export const STATS_DATA = [
   { id: 'projects', value: '500+', label: 'Projects Delivered', icon: 'briefcase' },
   { id: 'team', value: '50+', label: 'Team Members', icon: 'users' },
-  { id: 'years', value: '5+', label: 'Years Excellence', icon: 'award' },
+  { id: 'years', value: '5+', label: 'Years Experience', icon: 'trophy' },
   { id: 'countries', value: '10+', label: 'Countries Served', icon: 'globe' },
 ];
 
@@ -67,7 +76,7 @@ export const SERVICES_DATA = [
     id: 'mobile-app',
     title: 'Mobile App Development',
     description:
-      'Native iOS, Android & cross-platform apps built for speed and scale.',
+      'Native & Cross-Platform Android & iOS Apps built with Flutter & native technologies.',
     iconImg: phoneIcon,
     accentBg: 'bg-blue-50',
   },
@@ -75,7 +84,7 @@ export const SERVICES_DATA = [
     id: 'web-dev',
     title: 'Web Development',
     description:
-      'Scalable websites, e-commerce platforms & enterprise web applications.',
+      'Scalable websites & modern web applications using latest frameworks and technologies.',
     iconImg: laptopIcon,
     accentBg: 'bg-purple-50',
   },
@@ -83,7 +92,7 @@ export const SERVICES_DATA = [
     id: 'crm-erp',
     title: 'CRM & ERP Development',
     description:
-      'Custom CRM & ERP solutions tailored to your business workflows.',
+      'Custom CRM and ERP solutions to automate your business processes.',
     iconImg: gridIcon,
     accentBg: 'bg-emerald-50',
   },
@@ -91,7 +100,7 @@ export const SERVICES_DATA = [
     id: 'ai-solutions',
     title: 'AI Solutions',
     description:
-      'Intelligent automation, chatbots & predictive analytics solutions.',
+      'AI powered solutions for automation, chatbots, prediction and smart business decisions.',
     iconImg: aiIcon,
     accentBg: 'bg-indigo-50',
   },
@@ -99,7 +108,7 @@ export const SERVICES_DATA = [
     id: 'cloud-devops',
     title: 'Cloud & DevOps',
     description:
-      'Cloud infrastructure, CI/CD pipelines & 24/7 server management.',
+      'Cloud infrastructure, DevOps, CI/CD and server management services.',
     iconImg: cloudIcon,
     accentBg: 'bg-sky-50',
   },
@@ -107,7 +116,7 @@ export const SERVICES_DATA = [
     id: 'seo',
     title: 'SEO',
     description:
-      'Data-driven SEO & digital marketing strategies to rank higher and grow traffic.',
+      'Boost your online visibility with SEO strategies that improve search rankings, drive organic traffic, and grow your business.',
     iconImg: uiUxIcon,
     accentBg: 'bg-amber-50',
   },
@@ -117,31 +126,31 @@ export const RECENT_PROJECTS = [
   {
     id: 'grocery-app',
     title: 'Grocery Delivery App',
-    tech: 'Flutter • Node.js • MongoDB',
+    tech: 'Flutter, Node.js, MongoDB',
     image: groceryPortfolio,
   },
   {
     id: 'taxi-app',
     title: 'Taxi Booking App',
-    tech: 'Flutter • Firebase • Maps',
+    tech: 'Flutter, Firebase, Maps',
     image: taxiPortfolio,
   },
   {
     id: 'fantasy-app',
     title: 'Fantasy Sports App',
-    tech: 'React Native • Node.js',
+    tech: 'React Native, Node.js',
     image: fantasyPortfolio,
   },
   {
     id: 'ott-platform',
     title: 'OTT Platform',
-    tech: 'React • AWS • Node.js',
+    tech: 'React, AWS, Node.js',
     image: ottPortfolio,
   },
   {
     id: 'crm-dashboard',
     title: 'CRM Dashboard',
-    tech: 'React • Laravel • MySQL',
+    tech: 'React, Laravel, MySQL',
     image: crmPortfolio,
   },
 ];
@@ -162,25 +171,37 @@ export const PROCESS_STEPS = [
   {
     step: '01',
     title: 'Discovery',
-    description: 'Understanding your business & project goals.',
+    description: 'Understanding your business & requirements.',
     icon: 'search',
   },
   {
     step: '02',
-    title: 'Design',
-    description: 'Crafting intuitive UI/UX wireframes & prototypes.',
-    icon: 'pen',
+    title: 'Planning',
+    description: 'Analyzing & defining the project roadmap.',
+    icon: 'target',
   },
   {
     step: '03',
-    title: 'Development',
-    description: 'Agile sprints with clean, scalable architecture.',
-    icon: 'code',
+    title: 'UI/UX Design',
+    description: 'Designing intuitive user experiences.',
+    icon: 'penTool',
   },
   {
     step: '04',
-    title: 'Launch',
-    description: 'Rigorous QA testing, deployment & ongoing support.',
+    title: 'Development',
+    description: 'Building scalable and robust solutions.',
+    icon: 'codeXml',
+  },
+  {
+    step: '05',
+    title: 'Testing',
+    description: 'Rigorous testing for quality & performance.',
+    icon: 'circleCheck',
+  },
+  {
+    step: '06',
+    title: 'Launch & Support',
+    description: 'Launching the product and providing support.',
     icon: 'rocket',
   },
 ];
@@ -189,55 +210,57 @@ export const WHY_CHOOSE_DATA = {
   points: [
     'Dedicated & Experienced Team',
     'Agile Development Approach',
-    '100% Transparency & On-Time Delivery',
-    '24/7 Post-Launch Support',
+    'NDA Protection & Data Security',
+    'On-Time Delivery, Every Time',
+    'Source Code Ownership',
+    '24/7 Support & Maintenance',
   ],
   illustration: whyChooseUsIllustration,
 };
 
 export const INDUSTRIES_DATA = [
-  { id: 'healthcare', name: 'Healthcare', icon: 'heart', bg: 'bg-sky-50', text: 'text-sky-600' },
-  { id: 'ecommerce', name: 'E-Commerce', icon: 'cart', bg: 'bg-blue-50', text: 'text-blue-600' },
-  { id: 'transportation', name: 'Transportation', icon: 'truck', bg: 'bg-purple-50', text: 'text-purple-600' },
-  { id: 'fintech', name: 'Fintech', icon: 'wallet', bg: 'bg-cyan-50', text: 'text-cyan-600' },
-  { id: 'education', name: 'Education', icon: 'book', bg: 'bg-indigo-50', text: 'text-indigo-600' },
-  { id: 'realestate', name: 'Real Estate', icon: 'building', bg: 'bg-blue-50', text: 'text-blue-700' },
-  { id: 'gaming', name: 'Gaming', icon: 'gamepad', bg: 'bg-fuchsia-50', text: 'text-fuchsia-600' },
-  { id: 'logistics', name: 'Logistics', icon: 'package', bg: 'bg-teal-50', text: 'text-teal-600' },
+  { id: 'healthcare', name: 'Healthcare', iconImg: healthcareIcon, bg: 'bg-sky-50', text: 'text-sky-600' },
+  { id: 'ecommerce', name: 'E-Commerce', iconImg: ecommerceIcon, bg: 'bg-blue-50', text: 'text-blue-600' },
+  { id: 'transportation', name: 'Transportation', iconImg: transportIcon, bg: 'bg-purple-50', text: 'text-purple-600' },
+  { id: 'fintech', name: 'Fintech', iconImg: financeIcon, bg: 'bg-cyan-50', text: 'text-cyan-600' },
+  { id: 'education', name: 'Education', iconImg: educationIcon, bg: 'bg-indigo-50', text: 'text-indigo-600' },
+  { id: 'realestate', name: 'Real Estate', iconImg: buildingIcon, bg: 'bg-blue-50', text: 'text-blue-700' },
+  { id: 'gaming', name: 'Gaming', iconImg: gameIcon, bg: 'bg-fuchsia-50', text: 'text-fuchsia-600' },
+  { id: 'logistics', name: 'Logistics', iconImg: logisticIcon, bg: 'bg-teal-50', text: 'text-teal-600' },
 ];
 
 export const TESTIMONIALS_DATA = [
   {
     id: 't1',
-    name: 'Sachin Nigam',
-    role: 'CEO, TechVentures',
-    avatar: client1,
+    name: 'Sachin Hegdekudgi',
+    role: 'Founder & CEO, Rootsgood',
+    avatar: client6,
     quote:
-      'Great work by Founder Code on successfully delivering our multi-vendor platform. Their attention to detail and timely support exceeded our expectations.',
+      'Great work by Founder Code in successfully delivering the RootsGoods MVP3 project on time with exceptional efficiency and professionalism. The...',
   },
   {
     id: 't2',
-    name: 'Snigdha Masih',
-    role: 'Founder, EduSpark',
-    avatar: client2,
+    name: 'Snigdha Ritesh',
+    role: 'Founder, Pink sakti',
+    avatar: client1,
     quote:
-      'Founder Code was extremely responsive to our requirements and delivered a clean, fast mobile app. The team is highly skilled and cooperative.',
+      "Founder Code Technology proved to be an exceptional technology partner in developing our women's safety application. Their team went beyond...",
   },
   {
     id: 't3',
-    name: 'Mohsin Syed',
-    role: 'Director, RideNow',
-    avatar: client3,
+    name: 'Alauddin Syed',
+    role: 'Founder & CEO, Bharat svasthya',
+    avatar: client2,
     quote:
-      'Their team of developers is very passionate about delivering quality software. Our taxi booking platform has been running seamlessly since launch.',
+      'Founder Code Technology played a key role in transforming our healthcare vision into reality. Their team demonstrated professionalism, technical expertise,...',
   },
   {
     id: 't4',
-    name: 'Ranga Naidu',
-    role: 'MD, FinServe',
-    avatar: client4,
+    name: 'Ganga Gupta',
+    role: 'Founder & CEO, Finance Cart',
+    avatar: client5,
     quote:
-      'Founder Code helped us modernize our internal CRM and workflow tools. Highly recommend them for reliable, scalable software engineering.',
+      "Founder Code Technology was instrumental in developing Finance Cart's website, CRM, and loan mobile application. Their team demonstrated strong technical...",
   },
 ];
 

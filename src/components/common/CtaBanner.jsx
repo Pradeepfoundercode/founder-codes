@@ -15,7 +15,7 @@ function CtaBanner({
   return (
     <section
       id="contact"
-      className="bg-gradient-to-r from-sky-50/80 via-blue-50/60 to-sky-50/80 py-6"
+      className="bg-gradient-to-r from-sky-50/80 via-blue-50/60 to-sky-50/80 py-4.5"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
@@ -24,7 +24,7 @@ function CtaBanner({
             <img
               src={leftImage}
               alt="Team brainstorming an idea"
-              className="h-32 w-auto object-contain"
+              className="h-28 w-auto object-contain"
               loading="lazy"
             />
           </div>
@@ -35,10 +35,10 @@ function CtaBanner({
             <h2 className="mt-1 text-xl font-extrabold tracking-tight text-heading sm:text-2xl">
               {title}
             </h2>
-            <div className="mt-5">
+            <div className="mt-4">
               <a
                 href={telHref}
-                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
               >
                 <span>{ctaLabel}</span>
                 <Icon name="arrowRight" className="h-4 w-4" />
@@ -81,7 +81,7 @@ function CtaBanner({
             <img
               src={rightImage}
               alt="Launch rocket animation"
-              className="h-28 w-auto shrink-0 object-contain sm:h-32"
+              className="h-[124px] w-auto shrink-0 object-contain"
               loading="lazy"
             />
           </div>

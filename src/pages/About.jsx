@@ -23,14 +23,14 @@ function About() {
 
       {/* Hero Section */}
       <section className="bg-gradient-to-b from-slate-50/60 to-white pt-3 pb-10 lg:pt-4 lg:pb-12">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[33px]">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6 lg:pt-3">
-              <p className="text-xs font-bold tracking-[0.14em] text-brand-accent uppercase">
+              <p className="text-[11px] font-bold tracking-[0.14em] text-brand-accent uppercase">
                 {ABOUT_HERO.eyebrow}
               </p>
 
-              <h1 className="mt-2.5 mb-5 text-3xl leading-[1.15] font-extrabold tracking-tight text-heading md:text-4xl lg:text-[2.75rem]">
+              <h1 className="mt-2.5 mb-5 text-[29px] leading-[1.0] font-extrabold tracking-[0.015em] text-heading md:text-[36px] lg:text-[42px]">
                 {ABOUT_HERO.titleLine1}
                 <br />
                 <span className="text-accent-green">
@@ -38,7 +38,7 @@ function About() {
                 </span>
               </h1>
 
-              <div className="mt-4 max-w-[490px] space-y-3.5 text-[15px] leading-[1.65] text-brand-muted">
+              <div className="mt-4 max-w-[520px] space-y-3.5 text-base leading-[1.65] text-brand-muted">
                 {ABOUT_HERO.paragraphs.map((text) => (
                   <p key={text}>{text}</p>
                 ))}
@@ -47,7 +47,7 @@ function About() {
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-7 py-2.5 text-base font-semibold text-white transition hover:bg-blue-700"
                 >
                   <span>{ABOUT_HERO.primaryCta}</span>
                   <Icon name="arrowRight" className="h-4 w-4" />
@@ -55,53 +55,77 @@ function About() {
 
                 <Link
                   to="/#portfolio"
-                  className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-black shadow-2xs transition hover:border-slate-300 hover:bg-slate-50"
+                  className="inline-flex items-center justify-center rounded-lg border-2 border-gray-300 bg-white px-7 py-2 text-base font-semibold text-heading transition hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white"
                 >
                   <span>{ABOUT_HERO.secondaryCta}</span>
-                  <span
-                    className="flex h-4 w-4 items-center justify-center rounded-full border border-slate-400 text-[9px]"
-                    aria-hidden="true"
-                  >
-                    ▶
+                  <span className="ml-2 flex h-4 w-4 items-center justify-center rounded-full border border-current">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="ml-0.5 h-3 w-3"
+                      aria-hidden="true"
+                    >
+                      <polygon points="6 3 20 12 6 21 6 3" />
+                    </svg>
                   </span>
                 </Link>
               </div>
             </div>
 
-            <div className="relative lg:col-span-6">
+            <div className="relative lg:col-span-6 lg:-mt-12">
               <div className="overflow-hidden rounded-2xl shadow-md">
                 <img
                   src={ABOUT_HERO.officeImage}
                   alt="FounderCode team working in office"
-                  className="aspect-[16/10] w-full object-fill"
+                  className="aspect-[16/10] w-full object-fill lg:aspect-auto lg:h-[388px]"
                 />
               </div>
 
-              <div className="absolute right-5 -bottom-3 flex items-center gap-3 rounded-xl border border-slate-100 bg-white px-4 py-2.5 shadow-lg">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50">
+              <div className="absolute right-10 bottom-2.5 flex items-center gap-2.5 rounded-xl border border-slate-100 bg-white px-3.5 py-1.5 shadow-lg">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50">
                   <img
                     src={tropyIcon}
                     alt=""
-                    className="h-5 w-5 object-contain"
+                    className="h-8 w-8 object-contain"
                     aria-hidden="true"
                   />
                 </span>
                 <div>
-                  <p className="text-xs font-bold text-slate-900">
+                  <p className="text-sm font-bold text-slate-900">
                     {ABOUT_HERO.badgeTitle}
                   </p>
-                  <p className="text-[11px] font-medium text-black">
+                  <p className="text-xs font-medium text-brand-muted">
                     {ABOUT_HERO.badgeSubtitle}
                   </p>
                   <div
-                    className="mt-0.5 flex items-center gap-0.5 text-[11px] text-amber-400"
+                    className="mt-0.5 flex items-center gap-0.5"
                     aria-label="5 out of 5 stars"
                   >
-                    <span>★</span>
-                    <span>★</span>
-                    <span>★</span>
-                    <span>★</span>
-                    <span>★</span>
+                    {[...Array(5)].map((_, idx) => (
+                      <svg
+                        key={idx}
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-3 w-3 fill-current text-yellow-400"
+                        aria-hidden="true"
+                      >
+                        <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+                      </svg>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -139,7 +163,7 @@ function About() {
 
       {/* Our Values */}
       <section className="bg-slate-50/70 py-14 lg:py-16">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[33px]">
           <SectionHeader
             eyebrow="OUR VALUES"
             title="What Drives Us Every Day"
@@ -174,7 +198,7 @@ function About() {
 
       {/* Our Journey & Our Team */}
       <section className="bg-white py-14 lg:py-16">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[33px]">
           <div className="rounded-2xl border border-slate-100 bg-slate-50/50 p-6 sm:p-8 lg:p-10">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               {/* Left: Our Journey */}
@@ -267,7 +291,7 @@ function About() {
 
       {/* Why Choose Us & Technologies */}
       <section className="bg-slate-50/40 pt-12 pb-6 lg:pt-14 lg:pb-8">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[33px]">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left: Why Choose Us */}
             <div className="lg:col-span-6">

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import fcLogo from '../../assets/fcLogo.png';
 import twiterIcon from '../../assets/icons/twiterIcon.png';
 import { FOOTER_SECTIONS } from '../../constants/navigation';
+import { SERVICE_OFFERING_ROUTES } from '../../constants/serviceCityData';
 import AskAiWidget from '../common/AskAiWidget';
 
 const SOCIAL_LINKS = [
@@ -30,7 +31,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'Instagram',
-    href: '#instagram',
+    href: 'https://www.instagram.com/foundercodeofficial/',
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -86,7 +87,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'YouTube',
-    href: '#youtube',
+    href: 'https://www.youtube.com/@codingjourney-q9c',
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -113,7 +114,7 @@ function Footer() {
     FOOTER_SECTIONS;
 
   return (
-    <footer className="border-t border-slate-200 bg-white pt-14 pb-6">
+    <footer className="bg-white pt-6 pb-6">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
           {/* Brand Column */}
@@ -123,7 +124,7 @@ function Footer() {
               alt={`${brand.name} ${brand.tagline}`}
               className="h-10 w-auto object-contain"
             />
-            <p className="mt-4 text-[13px] leading-relaxed text-black">
+            <p className="mt-4 text-sm leading-relaxed text-gray-700">
               {brand.description}
             </p>
             <div className="mt-4 flex items-center gap-2.5">
@@ -131,6 +132,12 @@ function Footer() {
                 <a
                   key={item.name}
                   href={item.href}
+                  target={item.href.startsWith('http') ? '_blank' : undefined}
+                  rel={
+                    item.href.startsWith('http')
+                      ? 'noopener noreferrer'
+                      : undefined
+                  }
                   aria-label={item.name}
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-blue-500 bg-white transition hover:bg-blue-50"
                 >
@@ -142,57 +149,92 @@ function Footer() {
 
           {/* Service Offerings */}
           <div>
-            <h3 className="text-sm font-bold text-slate-900">
+            <h3 className="text-[15px] font-bold text-slate-900">
               Service Offerings
             </h3>
             <ul className="mt-3 space-y-2">
-              {serviceOfferings.map((item) => (
-                <li key={item}>
-                  <a
-                    href="#services"
-                    className="text-[13px] text-black transition hover:text-blue-600"
-                  >
-                    {item}
-                  </a>
-                </li>
-              ))}
+              {serviceOfferings.map((item) => {
+                const target = SERVICE_OFFERING_ROUTES[item];
+                return (
+                  <li key={item}>
+                    {target ? (
+                      <Link
+                        to={target}
+                        className="text-sm text-gray-700 transition-colors hover:text-blue-600"
+                      >
+                        {item}
+                      </Link>
+                    ) : (
+                      <a
+                        href="#services"
+                        className="text-sm text-gray-700 transition-colors hover:text-blue-600"
+                      >
+                        {item}
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
           {/* Technology */}
           <div>
-            <h3 className="text-sm font-bold text-slate-900">Technology</h3>
+            <h3 className="text-[15px] font-bold text-slate-900">Technology</h3>
             <ul className="mt-3 space-y-2">
-              {technologies.map((tech) => (
-                <li key={tech}>
-                  <a
-                    href="#tech-stack"
-                    className="text-[13px] text-black transition hover:text-blue-600"
-                  >
-                    {tech}
-                  </a>
-                </li>
-              ))}
+              {technologies.map((tech) => {
+                const techRoutes = {
+                  'PHP Developer': '/technology/php-developer',
+                  'Laravel Developer': '/technology/laravel-developer',
+                  'Node.js Developer': '/technology/nodejs-developer',
+                  'React Developer': '/technology/react-developer',
+                  'Python Developer': '/technology/python-developer',
+                  'Flutter Developer': '/technology/flutter-developer',
+                  'Business Development': '/technology/business-development',
+                  'Dot net Developer': '/technology/dotnet-developer',
+                  'Android Developer': '/technology/android-developer',
+                };
+                const target = techRoutes[tech];
+                return (
+                  <li key={tech}>
+                    {target ? (
+                      <Link
+                        to={target}
+                        className="text-sm text-gray-700 transition-colors hover:text-blue-600"
+                      >
+                        {tech}
+                      </Link>
+                    ) : (
+                      <a
+                        href="#tech-stack"
+                        className="text-sm text-gray-700 transition-colors hover:text-blue-600"
+                      >
+                        {tech}
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
           {/* Corporate Info */}
           <div>
-            <h3 className="text-sm font-bold text-slate-900">Corporate Info</h3>
+            <h3 className="text-[15px] font-bold text-slate-900">Corporate Info</h3>
             <ul className="mt-3 space-y-2">
               {corporateInfo.map((item) => (
                 <li key={item.label}>
                   {item.href.startsWith('/') ? (
                     <Link
                       to={item.href}
-                      className="text-[13px] text-black transition hover:text-blue-600"
+                      className="text-sm text-gray-700 transition-colors hover:text-blue-600"
                     >
                       {item.label}
                     </Link>
                   ) : (
                     <a
                       href={item.href}
-                      className="text-[13px] text-black transition hover:text-blue-600"
+                      className="text-sm text-gray-700 transition-colors hover:text-blue-600"
                     >
                       {item.label}
                     </a>
@@ -204,8 +246,8 @@ function Footer() {
 
           {/* Contact Us */}
           <div>
-            <h3 className="text-sm font-bold text-slate-900">Contact Us</h3>
-            <ul className="mt-3 space-y-3 text-[13px] text-black">
+            <h3 className="text-[15px] font-bold text-slate-900">Contact Us</h3>
+            <ul className="mt-3 space-y-3 text-sm text-gray-700">
               <li className="flex items-start gap-2">
                 <svg
                   className="mt-0.5 h-4 w-4 shrink-0 text-blue-600"
@@ -277,7 +319,7 @@ function Footer() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-5 text-xs text-black sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-5 text-[13px] text-gray-700 sm:flex-row">
           <p>© {new Date().getFullYear()} Founder Code. All Rights Reserved.</p>
           <div className="flex items-center gap-4">
             <Link to="/privacy" className="hover:text-black">
