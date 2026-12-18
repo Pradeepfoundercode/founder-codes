@@ -1,7 +1,41 @@
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import logo from '../../assets/logo.png';
 
 function PageLoader({ isVisible }) {
+  const [logoReady, setLogoReady] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    const img = new Image();
+    img.src = logo;
+
+    const markReady = () => {
+      if (active) setLogoReady(true);
+    };
+
+    if (img.complete) {
+      if (typeof img.decode === 'function') {
+        img.decode().then(markReady).catch(markReady);
+      } else {
+        markReady();
+      }
+    } else {
+      img.onload = () => {
+        if (typeof img.decode === 'function') {
+          img.decode().then(markReady).catch(markReady);
+        } else {
+          markReady();
+        }
+      };
+      img.onerror = markReady;
+    }
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <AnimatePresence>
       {isVisible && (
@@ -30,7 +64,11 @@ function PageLoader({ isVisible }) {
             <img
               src={logo}
               alt="Founder Code"
-              className="absolute h-auto max-h-24 w-24 object-contain"
+              decoding="sync"
+              loading="eager"
+              className={`absolute h-auto max-h-24 w-24 object-contain transition-opacity duration-150 ${
+                logoReady ? 'opacity-100' : 'opacity-0'
+              }`}
             />
           </div>
         </motion.div>
