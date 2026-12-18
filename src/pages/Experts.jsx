@@ -17,14 +17,14 @@ function Experts() {
 
       {/* Hero Section */}
       <section className="bg-gradient-to-b from-slate-50/60 to-white pt-3 pb-10 lg:pt-4 lg:pb-12">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[33px]">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6 lg:pt-3">
+            <div className="lg:col-span-6 lg:pt-3 lg:pl-[2px]">
               <p className="text-xs font-bold tracking-[0.14em] text-accent-green uppercase">
                 {EXPERTS_HERO.eyebrow}
               </p>
 
-              <h1 className="mt-2.5 mb-5 text-3xl leading-[1.15] font-extrabold tracking-tight text-heading md:text-4xl lg:text-[2.75rem]">
+              <h1 className="mt-2.5 mb-5 text-3xl leading-[1.05] font-semibold text-heading md:text-4xl lg:text-[40px]">
                 {EXPERTS_HERO.titleLine1}
                 <br />
                 <span className="text-accent-green">
@@ -34,14 +34,14 @@ function Experts() {
                 {EXPERTS_HERO.titleLine3}
               </h1>
 
-              <p className="max-w-lg text-[15px] leading-relaxed text-brand-muted">
+              <p className="max-w-lg text-[16px] leading-relaxed text-brand-muted">
                 {EXPERTS_HERO.subtitle}
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
                   href="#mentors"
-                  className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-[26px] py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
                 >
                   <Icon name="users" className="h-4 w-4" />
                   <span>{EXPERTS_HERO.primaryCta}</span>
@@ -49,7 +49,7 @@ function Experts() {
 
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-black shadow-2xs transition hover:border-blue-400"
+                  className="inline-flex items-center gap-2 rounded-lg border-2 border-[#2563EB] bg-white px-[26px] py-3 text-sm font-semibold text-[#2563EB] transition hover:bg-[#2563EB] hover:text-white"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -74,15 +74,15 @@ function Experts() {
               </div>
             </div>
 
-            <div className="relative lg:col-span-6 lg:-mt-4">
+            <div className="relative lg:col-span-6 lg:-mt-7">
               <img
                 src={EXPERTS_HERO.heroImage}
                 alt="FounderCode leadership, advisors and legal experts"
-                className="w-full rounded-2xl object-contain"
+                className="w-full rounded-2xl object-contain lg:scale-105"
               />
 
               {/* Floating Card 1: Innovation Driven */}
-              <div className="absolute top-3 left-1/2 hidden -translate-x-1/4 items-center gap-2.5 rounded-xl border border-slate-100 bg-white px-3.5 py-2 shadow-md sm:flex">
+              <div className="absolute -top-2 left-[58%] hidden -translate-x-1/4 items-center gap-2.5 rounded-xl border border-slate-100 bg-white px-3.5 py-2 shadow-md sm:flex">
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-50">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -169,7 +169,7 @@ function Experts() {
       </section>
 
       {/* Industry Mentors & Advisors */}
-      <section id="mentors" className="bg-slate-50/50 py-12 lg:py-14">
+      <section id="mentors" className="bg-slate-50/50 ">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-2xl font-bold text-heading sm:text-3xl">
@@ -178,11 +178,11 @@ function Experts() {
             <div className="mx-auto mt-2.5 h-1 w-14 rounded-full bg-accent-green" />
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+          <div className="mx-auto mt-8 grid max-w-7xl grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
             {INDUSTRY_MENTORS.map((mentor) => (
               <article
                 key={mentor.id}
-                className="relative flex flex-col items-center justify-between rounded-2xl border border-slate-100 bg-white p-5 text-center shadow-2xs transition hover:-translate-y-0.5 hover:shadow-md"
+                className="relative flex flex-col items-center justify-between rounded-2xl border border-slate-100 bg-white px-3.5 py-4 text-center shadow-[0_2px_10px_rgba(15,23,42,0.06)] transition hover:-translate-y-0.5 hover:shadow-md"
               >
                 <span
                   className="absolute top-3 right-3 flex h-6 w-6 items-center justify-center rounded-full bg-accent-green/15 text-accent-green"
@@ -206,7 +206,7 @@ function Experts() {
                 </span>
 
                 <div className="flex flex-col items-center">
-                  <div className="h-20 w-20 overflow-hidden rounded-full border-2 border-slate-100 bg-slate-50">
+                  <div className="h-16 w-16 overflow-hidden rounded-full border-2 border-slate-100 bg-slate-50">
                     <img
                       src={mentor.avatar}
                       alt={mentor.name}
@@ -214,7 +214,7 @@ function Experts() {
                       loading="lazy"
                     />
                   </div>
-                  <h3 className="mt-3.5 text-sm font-bold text-heading">
+                  <h3 className="mt-2.5 text-sm font-bold text-heading">
                     {mentor.name}
                   </h3>
                   <p className="mt-1 text-xs font-medium text-blue-600">
@@ -222,7 +222,7 @@ function Experts() {
                   </p>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-2 border-t border-slate-100 pt-3">
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-2 border-t border-slate-100 pt-2.5">
                   {mentor.orgs.map((orgLogo, idx) => (
                     <img
                       key={idx}
@@ -240,8 +240,8 @@ function Experts() {
       </section>
 
       {/* Legal & Compliance Experts */}
-      <section className="bg-white py-12 lg:py-14">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <section className="bg-white py-8">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-5 lg:px-4">
           <div className="text-center">
             <h2 className="text-2xl font-bold text-heading sm:text-3xl">
               Legal &amp; Compliance Experts
@@ -249,24 +249,24 @@ function Experts() {
             <div className="mx-auto mt-2.5 h-1 w-14 rounded-full bg-accent-green" />
           </div>
 
-          <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-3">
             {LEGAL_EXPERTS.map((expert) => (
               <article
                 key={expert.id}
-                className="relative flex flex-col items-start gap-5 rounded-2xl border border-slate-100 bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md sm:flex-row"
+                className="relative flex flex-col items-start gap-4 rounded-2xl border border-slate-100 bg-white px-4 py-6 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md sm:flex-row"
               >
                 <span
-                  className={`absolute top-4 left-4 z-10 flex h-7 w-7 items-center justify-center rounded-md text-white shadow-xs ${expert.badgeBg}`}
+                  className={`absolute top-3 left-3 z-10 flex h-8 w-8 items-center justify-center rounded-md text-white shadow-xs ${expert.badgeBg}`}
                   aria-hidden="true"
                 >
                   <Icon name={expert.badgeIcon} className="h-4 w-4" />
                 </span>
 
-                <div className="mx-auto h-40 w-28 shrink-0 overflow-hidden rounded-full border-2 border-slate-100 bg-slate-50 sm:mx-0">
+                <div className="mx-auto flex h-40 w-28 shrink-0 items-center justify-center sm:mx-0 sm:ml-6">
                   <img
                     src={expert.avatar}
                     alt={expert.name}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain"
                     loading="lazy"
                   />
                 </div>
@@ -275,7 +275,7 @@ function Experts() {
                   <h3 className="text-base font-bold text-heading">
                     {expert.name}
                   </h3>
-                  <p className="mt-0.5 text-xs font-medium text-accent-green">
+                  <p className="mt-0.5 text-[10px] font-semibold text-accent-green">
                     {expert.role}
                   </p>
 
@@ -283,11 +283,24 @@ function Experts() {
                     {expert.points.map((point) => (
                       <li
                         key={point}
-                        className="flex items-start gap-2 text-xs font-medium text-black"
+                        className="flex items-center gap-2 text-sm text-text-gray"
                       >
-                        <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-emerald-400 text-accent-green">
-                          <Icon name="check" className="h-2.5 w-2.5" />
-                        </span>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="h-4 w-4 shrink-0 text-accent-green"
+                          aria-hidden="true"
+                        >
+                          <path d="M21.801 10A10 10 0 1 1 17 3.335" />
+                          <path d="m9 11 3 3L22 4" />
+                        </svg>
                         <span>{point}</span>
                       </li>
                     ))}
@@ -300,8 +313,8 @@ function Experts() {
       </section>
 
       {/* Our Expertise Network */}
-      <section className="bg-slate-50/50 py-12 lg:py-14">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#f8fafc]">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 lg:py-4">
           <div className="text-center">
             <h2 className="text-2xl font-bold text-heading sm:text-3xl">
               Our Expertise Network
@@ -313,7 +326,7 @@ function Experts() {
             {EXPERTISE_NETWORK.map((item) => (
               <div
                 key={item.id}
-                className="flex flex-col items-center justify-center rounded-xl border border-slate-100 bg-white px-3 py-5 text-center shadow-2xs transition hover:-translate-y-0.5 hover:border-blue-100 hover:shadow-sm"
+                className="flex flex-col items-center justify-center rounded-xl border border-slate-100 bg-white px-3 py-5 text-center shadow-[0_2px_8px_rgba(15,23,42,0.05)] transition hover:-translate-y-0.5 hover:border-blue-100 hover:shadow-sm"
               >
                 <img
                   src={item.iconImg}
@@ -331,47 +344,55 @@ function Experts() {
       </section>
 
       {/* Why Clients Trust FounderCode & 2x2 Stats */}
-      <section className="bg-white py-12 lg:py-14">
+      <section className="bg-white py-8 lg:py-8">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-2">
             {/* Left Trust Card */}
-            <div className="rounded-2xl border border-slate-100 bg-slate-50/60 p-6 sm:p-8 lg:col-span-6">
-              <h2 className="text-xl font-bold text-heading sm:text-2xl">
+            <div className="relative h-full overflow-hidden rounded-2xl border border-slate-100 bg-[#f4f7fe] p-6 sm:min-h-[276px] sm:p-4">
+              <h2 className="relative z-10 mb-2 text-2xl font-bold text-heading md:text-3xl">
                 {EXPERTS_TRUST.title}
               </h2>
 
-              <div className="mt-5 grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
-                <ul className="space-y-3 sm:col-span-7">
-                  {EXPERTS_TRUST.points.map((point) => (
-                    <li
-                      key={point}
-                      className="flex items-center gap-2.5 text-sm font-medium text-black"
+              <ul className="relative z-10 space-y-3">
+                {EXPERTS_TRUST.points.map((point) => (
+                  <li key={point} className="flex items-center gap-2">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-4 w-4 shrink-0 text-accent-green"
+                      aria-hidden="true"
                     >
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-accent-green">
-                        <Icon name="check" className="h-3 w-3" />
-                      </span>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
+                      <path d="M21.801 10A10 10 0 1 1 17 3.335" />
+                      <path d="m9 11 3 3L22 4" />
+                    </svg>
+                    <span className="text-sm font-medium text-text-gray">
+                      {point}
+                    </span>
+                  </li>
+                ))}
+              </ul>
 
-                <div className="sm:col-span-5">
-                  <img
-                    src={EXPERTS_TRUST.illustration}
-                    alt="Why clients trust FounderCode"
-                    className="w-full rounded-xl object-contain"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
+              <img
+                src={EXPERTS_TRUST.illustration}
+                alt="Why clients trust FounderCode"
+                className="pointer-events-none mt-4 ml-auto block h-36 w-auto object-contain mix-blend-multiply sm:absolute sm:right-0 sm:bottom-0 sm:mt-0 sm:h-[175px]"
+                loading="lazy"
+              />
             </div>
 
             {/* Right 2x2 Stats */}
-            <div className="grid grid-cols-1 gap-4 rounded-2xl bg-slate-50/80 p-5 sm:grid-cols-2 lg:col-span-6">
+            <div className="grid h-full grid-cols-1 gap-4 rounded-2xl bg-[#f4f7fe] p-5 sm:grid-cols-2">
               {EXPERTS_TRUST.stats.map((stat) => (
                 <div
                   key={stat.id}
-                  className="flex items-center gap-4 rounded-xl border border-slate-100 bg-white p-5 shadow-2xs transition hover:shadow-md"
+                  className="flex items-center gap-4 rounded-xl border border-slate-100 bg-white px-5 py-6 shadow-[0_2px_10px_rgba(15,23,42,0.05)] transition hover:shadow-md"
                 >
                   <div
                     className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${stat.circleClass}`}
@@ -396,8 +417,16 @@ function Experts() {
       {/* Bottom Blue CTA Banner */}
       <section id="contact" className="bg-white pb-10">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-blue-600 to-indigo-600 px-6 py-7 text-white shadow-lg sm:px-10">
-            <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+          <div className="relative overflow-hidden rounded-2xl bg-[radial-gradient(ellipse_85%_120%_at_95%_100%,#e3eeff_0%,#93bbfc_22%,#3a76f4_48%,#1d63ed_75%)] px-6 py-9 text-white shadow-lg sm:px-10">
+            <div
+              className="pointer-events-none absolute -bottom-16 left-[43%] h-44 w-44 rounded-full bg-white/[0.03]"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute -top-12 -right-8 h-52 w-52 rounded-full bg-white/[0.03]"
+              aria-hidden="true"
+            />
+            <div className="relative z-10 grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <h2 className="text-xl font-extrabold sm:text-2xl">
                   {EXPERTS_CTA.title}
@@ -417,9 +446,13 @@ function Experts() {
                 </a>
               </div>
 
-              <div className="flex items-center justify-between gap-4 lg:col-span-4 lg:justify-end">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15">
+              <div className="flex items-center justify-between gap-4 lg:col-span-4">
+                <div className="flex items-center gap-4">
+                  <span
+                    className="hidden h-10 w-px bg-white/25 lg:block"
+                    aria-hidden="true"
+                  />
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-white/10">
                     <span className="text-lg leading-none" aria-hidden="true">
                       ☎
                     </span>

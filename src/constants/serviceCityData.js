@@ -9,11 +9,6 @@ const PREFIX_MAP = {
 
 const SERVICE_CONFIGS = [
   {
-    matchers: ['audio-video-chat', 'video-chat', 'app-development'],
-    serviceName: 'App Development',
-    serviceLower: 'app development',
-  },
-  {
     matchers: ['crm-development', 'crm'],
     serviceName: 'CRM Development',
     serviceLower: 'CRM development',
@@ -107,39 +102,478 @@ const SERVICE_CONFIGS = [
     ],
   },
   {
-    matchers: ['custom-software-development', 'custom-software'],
+    matchers: [
+      'custom-software-development',
+      'custom-software',
+      'software-maintenance',
+    ],
     serviceName: 'Custom Software Development',
     serviceLower: 'custom software development',
-  },
-  {
-    matchers: ['software-maintenance'],
-    serviceName: 'Software Maintenance',
-    serviceLower: 'software maintenance',
+    getSubtitle: (city) =>
+      `Get bespoke software solutions designed specifically for your business. Our ${city}-based developers create custom software that addresses your unique challenges and drives growth.`,
+    offerings: [
+      {
+        id: 'off-1',
+        title: 'Custom Applications',
+        description:
+          'Tailored software built from scratch to match your exact requirements.',
+        icon: 'code',
+      },
+      {
+        id: 'off-2',
+        title: 'Legacy System Modernization',
+        description:
+          'Upgrade and modernize outdated systems with modern technologies.',
+        icon: 'layers',
+      },
+      {
+        id: 'off-3',
+        title: 'API Development & Integration',
+        description:
+          'RESTful APIs and seamless integration with third-party services.',
+        icon: 'shield',
+      },
+      {
+        id: 'off-4',
+        title: 'Cloud-Native Solutions',
+        description:
+          'Scalable cloud applications deployed on AWS, Azure, or GCP.',
+        icon: 'zap',
+      },
+      {
+        id: 'off-5',
+        title: 'Quality Assurance',
+        description:
+          'Comprehensive testing to ensure bug-free, reliable software.',
+        icon: 'settings',
+      },
+      {
+        id: 'off-6',
+        title: 'Ongoing Support',
+        description: 'Maintenance and technical support after deployment.',
+        icon: 'globe',
+      },
+    ],
+    getUseCases: (city, serviceName) => [
+      {
+        id: 'uc-1',
+        num: '01',
+        title: 'Enterprise Systems',
+        description: `Expert ${serviceName} solutions for enterprise systems in ${city}.`,
+        icon: 'briefcase',
+        iconClass: 'bg-blue-50 text-blue-600',
+      },
+      {
+        id: 'uc-2',
+        num: '02',
+        title: 'SaaS Products',
+        description: `Expert ${serviceName} solutions for saas products in ${city}.`,
+        icon: 'trending',
+        iconClass: 'bg-emerald-50 text-accent-green',
+      },
+      {
+        id: 'uc-3',
+        num: '03',
+        title: 'Business Automation',
+        description: `Expert ${serviceName} solutions for business automation in ${city}.`,
+        icon: 'target',
+        iconClass: 'bg-rose-50 text-rose-500',
+      },
+      {
+        id: 'uc-4',
+        num: '04',
+        title: 'Data Solutions',
+        description: `Expert ${serviceName} solutions for data solutions in ${city}.`,
+        icon: 'rocket',
+        iconClass: 'bg-amber-50 text-amber-500',
+      },
+      {
+        id: 'uc-5',
+        num: '05',
+        title: 'Integration Projects',
+        description: `Expert ${serviceName} solutions for integration projects in ${city}.`,
+        icon: 'cart',
+        iconClass: 'bg-purple-50 text-purple-600',
+      },
+    ],
   },
   {
     matchers: ['lms-development', 'lms'],
     serviceName: 'LMS Development',
     serviceLower: 'LMS development',
+    getSubtitle: (city) =>
+      `Create engaging learning experiences with custom LMS solutions. Our ${city} team develops feature-rich learning management systems for educational institutions and corporate training.`,
+    offerings: [
+      {
+        id: 'off-1',
+        title: 'Course Management',
+        description:
+          'Create, organize, and manage courses with multimedia content.',
+        icon: 'code',
+      },
+      {
+        id: 'off-2',
+        title: 'Student Tracking',
+        description:
+          'Track progress, completion rates, and performance metrics.',
+        icon: 'layers',
+      },
+      {
+        id: 'off-3',
+        title: 'Assessment & Quizzes',
+        description:
+          'Built-in assessment tools with auto-grading and feedback.',
+        icon: 'shield',
+      },
+      {
+        id: 'off-4',
+        title: 'Live Classes Integration',
+        description:
+          'Integration with Zoom, Google Meet for live virtual classes.',
+        icon: 'zap',
+      },
+      {
+        id: 'off-5',
+        title: 'Certificate Generation',
+        description:
+          'Automated certificate generation upon course completion.',
+        icon: 'settings',
+      },
+      {
+        id: 'off-6',
+        title: 'Mobile Learning',
+        description:
+          'Responsive design for learning on any device, anywhere.',
+        icon: 'globe',
+      },
+    ],
+    getUseCases: (city, serviceName) => [
+      {
+        id: 'uc-1',
+        num: '01',
+        title: 'Schools & Universities',
+        description: `Expert ${serviceName} solutions for schools & universities in ${city}.`,
+        icon: 'briefcase',
+        iconClass: 'bg-blue-50 text-blue-600',
+      },
+      {
+        id: 'uc-2',
+        num: '02',
+        title: 'Corporate Training',
+        description: `Expert ${serviceName} solutions for corporate training in ${city}.`,
+        icon: 'trending',
+        iconClass: 'bg-emerald-50 text-accent-green',
+      },
+      {
+        id: 'uc-3',
+        num: '03',
+        title: 'Online Education',
+        description: `Expert ${serviceName} solutions for online education in ${city}.`,
+        icon: 'target',
+        iconClass: 'bg-rose-50 text-rose-500',
+      },
+      {
+        id: 'uc-4',
+        num: '04',
+        title: 'Skill Development',
+        description: `Expert ${serviceName} solutions for skill development in ${city}.`,
+        icon: 'rocket',
+        iconClass: 'bg-amber-50 text-amber-500',
+      },
+      {
+        id: 'uc-5',
+        num: '05',
+        title: 'Certification Programs',
+        description: `Expert ${serviceName} solutions for certification programs in ${city}.`,
+        icon: 'cart',
+        iconClass: 'bg-purple-50 text-purple-600',
+      },
+    ],
   },
   {
     matchers: ['web-mobile-app-development', 'web-and-mobile'],
-    serviceName: 'Web & Mobile App Development',
-    serviceLower: 'web & mobile app development',
+    serviceName: 'Web Development',
+    serviceLower: 'web development',
+    getSubtitle: (city) =>
+      `Build modern, responsive web applications with our ${city}-based team. We create fast, scalable web solutions that deliver exceptional user experiences.`,
+    offerings: [
+      {
+        id: 'off-1',
+        title: 'Responsive Design',
+        description:
+          'Beautiful, mobile-first websites that work on all devices.',
+        icon: 'code',
+      },
+      {
+        id: 'off-2',
+        title: 'Single Page Apps',
+        description: 'Fast, interactive SPAs with React, Vue, or Angular.',
+        icon: 'layers',
+      },
+      {
+        id: 'off-3',
+        title: 'Progressive Web Apps',
+        description:
+          'Web apps with native app-like functionality and offline support.',
+        icon: 'shield',
+      },
+      {
+        id: 'off-4',
+        title: 'E-commerce Solutions',
+        description: 'Full-featured online stores with payment integration.',
+        icon: 'zap',
+      },
+      {
+        id: 'off-5',
+        title: 'CMS Development',
+        description: 'Easy-to-manage content management systems.',
+        icon: 'settings',
+      },
+      {
+        id: 'off-6',
+        title: 'API Development',
+        description: 'RESTful and GraphQL APIs for seamless integrations.',
+        icon: 'globe',
+      },
+    ],
+    getUseCases: (city, serviceName) => [
+      {
+        id: 'uc-1',
+        num: '01',
+        title: 'Corporate Websites',
+        description: `Expert ${serviceName} solutions for corporate websites in ${city}.`,
+        icon: 'briefcase',
+        iconClass: 'bg-blue-50 text-blue-600',
+      },
+      {
+        id: 'uc-2',
+        num: '02',
+        title: 'E-commerce Stores',
+        description: `Expert ${serviceName} solutions for e-commerce stores in ${city}.`,
+        icon: 'trending',
+        iconClass: 'bg-emerald-50 text-accent-green',
+      },
+      {
+        id: 'uc-3',
+        num: '03',
+        title: 'SaaS Platforms',
+        description: `Expert ${serviceName} solutions for saas platforms in ${city}.`,
+        icon: 'target',
+        iconClass: 'bg-rose-50 text-rose-500',
+      },
+      {
+        id: 'uc-4',
+        num: '04',
+        title: 'Web Applications',
+        description: `Expert ${serviceName} solutions for web applications in ${city}.`,
+        icon: 'rocket',
+        iconClass: 'bg-amber-50 text-amber-500',
+      },
+      {
+        id: 'uc-5',
+        num: '05',
+        title: 'Portfolios',
+        description: `Expert ${serviceName} solutions for portfolios in ${city}.`,
+        icon: 'cart',
+        iconClass: 'bg-purple-50 text-purple-600',
+      },
+    ],
   },
   {
     matchers: ['ios-app-development', 'ios'],
     serviceName: 'iOS App Development',
     serviceLower: 'iOS app development',
+    getSubtitle: (city) =>
+      `Create premium iOS applications for iPhone and iPad with our services in ${city}. Expert iOS developers building exceptional apps.`,
   },
   {
     matchers: ['erp-development', 'erp'],
     serviceName: 'ERP Development',
     serviceLower: 'ERP development',
+    getSubtitle: (city) =>
+      `Streamline your business operations with custom ERP solutions. Our ${city} team creates comprehensive ERP systems that integrate all your business processes into one unified platform.`,
+    offerings: [
+      {
+        id: 'off-1',
+        title: 'Finance & Accounting',
+        description:
+          'Complete financial management with invoicing, billing, and reporting.',
+        icon: 'code',
+      },
+      {
+        id: 'off-2',
+        title: 'Inventory Management',
+        description:
+          'Real-time inventory tracking and management across locations.',
+        icon: 'layers',
+      },
+      {
+        id: 'off-3',
+        title: 'HR & Payroll',
+        description:
+          'Employee management, attendance, and automated payroll processing.',
+        icon: 'shield',
+      },
+      {
+        id: 'off-4',
+        title: 'Supply Chain',
+        description: 'End-to-end supply chain visibility and optimization.',
+        icon: 'zap',
+      },
+      {
+        id: 'off-5',
+        title: 'CRM Integration',
+        description:
+          'Customer relationship management within your ERP system.',
+        icon: 'settings',
+      },
+      {
+        id: 'off-6',
+        title: 'Business Intelligence',
+        description:
+          'Advanced analytics and reporting for informed decisions.',
+        icon: 'globe',
+      },
+    ],
+    getUseCases: (city, serviceName) => [
+      {
+        id: 'uc-1',
+        num: '01',
+        title: 'Manufacturing',
+        description: `Expert ${serviceName} solutions for manufacturing in ${city}.`,
+        icon: 'briefcase',
+        iconClass: 'bg-blue-50 text-blue-600',
+      },
+      {
+        id: 'uc-2',
+        num: '02',
+        title: 'Retail Chains',
+        description: `Expert ${serviceName} solutions for retail chains in ${city}.`,
+        icon: 'trending',
+        iconClass: 'bg-emerald-50 text-accent-green',
+      },
+      {
+        id: 'uc-3',
+        num: '03',
+        title: 'Healthcare Organizations',
+        description: `Expert ${serviceName} solutions for healthcare organizations in ${city}.`,
+        icon: 'target',
+        iconClass: 'bg-rose-50 text-rose-500',
+      },
+      {
+        id: 'uc-4',
+        num: '04',
+        title: 'Trading Companies',
+        description: `Expert ${serviceName} solutions for trading companies in ${city}.`,
+        icon: 'rocket',
+        iconClass: 'bg-amber-50 text-amber-500',
+      },
+      {
+        id: 'uc-5',
+        num: '05',
+        title: 'Service Industries',
+        description: `Expert ${serviceName} solutions for service industries in ${city}.`,
+        icon: 'cart',
+        iconClass: 'bg-purple-50 text-purple-600',
+      },
+    ],
   },
   {
     matchers: ['ecommerce-development', 'e-commerce-development', 'ecommerce'],
     serviceName: 'E-commerce Development',
     serviceLower: 'e-commerce development',
+    getSubtitle: (city) =>
+      `Launch your online store with a powerful e-commerce website. Our ${city} team creates feature-rich, secure, and scalable e-commerce solutions that drive sales and growth.`,
+    offerings: [
+      {
+        id: 'off-1',
+        title: 'Product Management',
+        description:
+          'Easy product catalog management with variants and categories.',
+        icon: 'code',
+      },
+      {
+        id: 'off-2',
+        title: 'Secure Payments',
+        description:
+          'Multiple payment gateway integration with secure checkout.',
+        icon: 'layers',
+      },
+      {
+        id: 'off-3',
+        title: 'Order Management',
+        description: 'Complete order tracking from placement to delivery.',
+        icon: 'shield',
+      },
+      {
+        id: 'off-4',
+        title: 'SEO Optimization',
+        description:
+          'Built-in SEO features for better search engine rankings.',
+        icon: 'zap',
+      },
+      {
+        id: 'off-5',
+        title: 'Analytics & Reports',
+        description:
+          'Sales analytics, customer insights, and performance reports.',
+        icon: 'settings',
+      },
+      {
+        id: 'off-6',
+        title: 'Multi-Vendor Support',
+        description:
+          'Marketplace functionality with multiple seller support.',
+        icon: 'globe',
+      },
+    ],
+    getUseCases: (city, serviceName) => [
+      {
+        id: 'uc-1',
+        num: '01',
+        title: 'Fashion & Apparel',
+        description: `Expert ${serviceName} solutions for fashion & apparel in ${city}.`,
+        icon: 'briefcase',
+        iconClass: 'bg-blue-50 text-blue-600',
+      },
+      {
+        id: 'uc-2',
+        num: '02',
+        title: 'Electronics',
+        description: `Expert ${serviceName} solutions for electronics in ${city}.`,
+        icon: 'trending',
+        iconClass: 'bg-emerald-50 text-accent-green',
+      },
+      {
+        id: 'uc-3',
+        num: '03',
+        title: 'Grocery & Food',
+        description: `Expert ${serviceName} solutions for grocery & food in ${city}.`,
+        icon: 'target',
+        iconClass: 'bg-rose-50 text-rose-500',
+      },
+      {
+        id: 'uc-4',
+        num: '04',
+        title: 'Health & Beauty',
+        description: `Expert ${serviceName} solutions for health & beauty in ${city}.`,
+        icon: 'rocket',
+        iconClass: 'bg-amber-50 text-amber-500',
+      },
+      {
+        id: 'uc-5',
+        num: '05',
+        title: 'B2B Platforms',
+        description: `Expert ${serviceName} solutions for b2b platforms in ${city}.`,
+        icon: 'cart',
+        iconClass: 'bg-purple-50 text-purple-600',
+      },
+    ],
+  },
+  {
+    matchers: ['audio-video-chat', 'video-chat', 'app-development'],
+    serviceName: 'App Development',
+    serviceLower: 'app development',
   },
 ];
 
@@ -220,7 +654,7 @@ export function parseServiceCitySlug(rawSlug = '') {
   const matchedService =
     SERVICE_CONFIGS.find((cfg) =>
       cfg.matchers.some((keyword) => normalized.includes(keyword))
-    ) || SERVICE_CONFIGS[0];
+    ) || SERVICE_CONFIGS[SERVICE_CONFIGS.length - 1];
 
   const { serviceName, serviceLower } = matchedService;
 

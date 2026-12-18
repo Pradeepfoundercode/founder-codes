@@ -99,31 +99,31 @@ export const SERVICES_WHY_CHOOSE = [
     id: 'agile',
     title: 'Agile Development',
     description: 'Iterative sprints with transparent weekly delivery.',
-    icon: 'sparkles',
+    icon: 'zap',
   },
   {
     id: 'nda',
     title: 'NDA & Security',
     description: 'Strict NDA protection & enterprise-grade data security.',
-    icon: 'check',
+    icon: 'shield',
   },
   {
     id: 'pm',
     title: 'Dedicated PM',
     description: 'Dedicated project manager for smooth communication.',
-    icon: 'briefcase',
+    icon: 'userCheck',
   },
   {
     id: 'support',
     title: 'Post-launch Support',
     description: '24/7 technical support & ongoing maintenance.',
-    icon: 'award',
+    icon: 'headphones',
   },
   {
     id: 'ownership',
     title: 'Source Code Ownership',
     description: '100% ownership of source code & intellectual property.',
-    icon: 'code',
+    icon: 'codeXml',
   },
 ];
 
@@ -198,37 +198,37 @@ export const SERVICES_FAQS = [
     id: 'cost',
     question: 'How much does app development cost?',
     answer:
-      'Project cost depends on features, platforms (iOS, Android, Web), and integrations. We offer transparent fixed-price and dedicated-team estimates after a free discovery call.',
-  },
-  {
-    id: 'nda',
-    question: 'Do you sign NDA?',
-    answer:
-      'Yes, we sign a strict Non-Disclosure Agreement (NDA) before discussing your idea or sharing any project documents.',
+      'The cost depends on the complexity, features, and platform. A basic app starts around $5,000, while complex enterprise solutions can range from $20,000 to $100,000+. Contact us for a free estimate.',
   },
   {
     id: 'timeline',
     question: 'How long does a project take?',
     answer:
-      'An MVP typically takes 4–8 weeks, while full-scale enterprise platforms take 8–16 weeks depending on scope and complexity.',
-  },
-  {
-    id: 'support',
-    question: 'Do you provide maintenance & support?',
-    answer:
-      'Yes, we provide 24/7 post-launch monitoring, bug fixes, OS updates, and feature enhancements.',
+      'A typical mobile app project takes 2-4 months, while web platforms take 3-6 months. The timeline depends on project complexity and requirements.',
   },
   {
     id: 'source',
     question: 'Do you provide source code?',
     answer:
-      'Yes, you receive 100% ownership of the complete source code, repositories, and deployment assets upon project completion.',
+      'Absolutely! You get 100% source code ownership. Once the project is complete and final payment is made, the full source code is transferred to you.',
+  },
+  {
+    id: 'nda',
+    question: 'Do you sign NDA?',
+    answer:
+      'Yes, we sign NDA (Non-Disclosure Agreement) before starting any project to ensure full confidentiality of your ideas and business information.',
+  },
+  {
+    id: 'support',
+    question: 'Do you provide maintenance & support?',
+    answer:
+      'Yes, we provide 24/7 post-launch support and maintenance. We offer monthly and annual support packages to keep your application updated and running smoothly.',
   },
   {
     id: 'tech',
     question: 'Which technologies do you use?',
     answer:
-      'We work with Flutter, React, React Native, Node.js, Laravel, Python, AWS, Docker, MongoDB, and MySQL.',
+      'We use modern technologies including Flutter, React Native, React, Next.js, Node.js, Laravel, Python, AWS, Docker, and more. We choose the best tech stack based on your project needs.',
   },
 ];
 

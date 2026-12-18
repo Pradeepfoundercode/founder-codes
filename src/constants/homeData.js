@@ -237,6 +237,8 @@ export const TESTIMONIALS_DATA = [
     avatar: client6,
     quote:
       'Great work by Founder Code in successfully delivering the RootsGoods MVP3 project on time with exceptional efficiency and professionalism. The...',
+    fullQuote:
+      'Great work by Founder Code in successfully delivering the RootsGoods MVP3 project on time with exceptional efficiency and professionalism. The team maintained clear communication throughout every sprint and delivered a reliable, scalable product that exceeded our expectations.',
   },
   {
     id: 't2',
@@ -245,6 +247,8 @@ export const TESTIMONIALS_DATA = [
     avatar: client1,
     quote:
       "Founder Code Technology proved to be an exceptional technology partner in developing our women's safety application. Their team went beyond...",
+    fullQuote:
+      "Founder Code Technology proved to be an exceptional technology partner in developing our women's safety application. Their team went beyond technical execution, taking the time to understand our mission and vision. With dedication, professionalism, and commitment, they delivered a meaningful solution that promotes safety, confidence, and empowerment for women. We truly appreciate their support, collaboration, and effort in bringing this important initiative to life and creating a positive social impact.",
   },
   {
     id: 't3',
@@ -253,6 +257,8 @@ export const TESTIMONIALS_DATA = [
     avatar: client2,
     quote:
       'Founder Code Technology played a key role in transforming our healthcare vision into reality. Their team demonstrated professionalism, technical expertise,...',
+    fullQuote:
+      'Founder Code Technology played a key role in transforming our healthcare vision into reality. Their team demonstrated professionalism, technical expertise, and strong ownership from architecture planning through deployment, helping us launch a dependable platform for patients and providers.',
   },
   {
     id: 't4',
@@ -261,6 +267,8 @@ export const TESTIMONIALS_DATA = [
     avatar: client5,
     quote:
       "Founder Code Technology was instrumental in developing Finance Cart's website, CRM, and loan mobile application. Their team demonstrated strong technical...",
+    fullQuote:
+      "Founder Code Technology was instrumental in developing Finance Cart's website, CRM, and loan mobile application. Their team demonstrated strong technical depth, timely delivery, and responsive support that helped streamline our entire digital lending workflow.",
   },
 ];
 

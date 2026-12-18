@@ -91,28 +91,28 @@ function ServiceCityPage() {
             </nav>
 
             <div className="text-center">
-              <h1 className="mb-5 text-3xl leading-tight font-semibold text-heading md:text-4xl lg:text-[2.75rem]">
+              <h1 className="mb-3.5 text-3xl leading-tight font-semibold text-heading md:text-4xl lg:text-[2.75rem]">
                 {hero.titleLine1}
                 <span className="mt-1.5 block text-accent-green">
                   {hero.titleHighlight}
                 </span>
               </h1>
 
-              <p className="mx-auto max-w-[720px] text-[17px] leading-relaxed text-brand-muted sm:text-[18px]">
+              <p className="mx-auto mb-8 max-w-3xl text-base leading-normal text-[#6B7280] md:text-lg">
                 {hero.subtitle}
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
+              <div className="flex flex-wrap items-center justify-center gap-3.5">
                 <a
                   href={mailtoHref}
-                  className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-7.5 py-2.5 text-[15px] font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                  className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-7.5 py-2.5 text-base font-semibold text-white shadow-sm transition hover:bg-blue-700"
                 >
                   {hero.primaryCta}
                   <Icon name="arrowRight" className="h-4 w-4" />
                 </a>
                 <Link
                   to="/portfolio"
-                  className="inline-flex items-center rounded-lg border-2 border-gray-300 bg-white px-7.5 py-2 text-[15px] font-semibold text-heading transition hover:border-blue-400 hover:text-blue-600"
+                  className="inline-flex items-center rounded-lg border-2 border-gray-300 bg-white px-7.5 py-2 text-base font-semibold text-heading transition hover:border-blue-400 hover:text-blue-600"
                 >
                   {hero.secondaryCta}
                 </Link>
@@ -133,7 +133,7 @@ function ServiceCityPage() {
               What We Offer in {serviceName}
             </h2>
           </div>
-
+                                                                                                                                                                                                                                                                                                                                
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {offerings.map((item) => (
               <article
@@ -160,7 +160,7 @@ function ServiceCityPage() {
                 <h3 className="mb-2 text-lg font-semibold text-heading">
                   {item.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-brand-muted">
+                <p className="max-w-[335px] text-sm leading-relaxed text-brand-muted">
                   {item.description}
                 </p>
               </article>
@@ -226,11 +226,11 @@ function ServiceCityPage() {
             </h2>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <div className="mx-auto mt-7 grid max-w-[260px] grid-cols-2 justify-items-center gap-2.5 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
             {techStack.map((tech) => (
               <div
                 key={tech.id}
-                className="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-4.5 py-2.5 text-[13px] font-semibold text-heading shadow-2xs"
+                className="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-4.5 py-2.5 text-[13px] font-semibold text-heading shadow-2xs last:odd:col-span-2"
               >
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-50 text-blue-600">
                   <Icon name={tech.icon} className="h-3.5 w-3.5" />
@@ -263,9 +263,9 @@ function ServiceCityPage() {
                 <div>
                   <div className="flex items-start justify-between">
                     <div
-                      className={`flex h-11 w-11 items-center justify-center rounded-xl ${item.iconClass}`}
+                      className={`flex h-12 w-12 items-center justify-center rounded-xl ${item.iconClass}`}
                     >
-                      <Icon name={item.icon} className="h-6 w-6" />
+                      <Icon name={item.icon} className="h-6.5 w-6.5" />
                     </div>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -328,10 +328,10 @@ function ServiceCityPage() {
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4.5 text-left"
                   >
                     <span
-                      className={`text-base font-semibold transition ${
+                      className={`pr-2 text-base font-medium transition-colors ${
                         isOpen ? 'text-blue-600' : 'text-heading'
                       }`}
                     >
@@ -364,7 +364,7 @@ function ServiceCityPage() {
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 pb-4 text-[15px] leading-relaxed text-brand-muted">
+                    <div className="px-5 pb-4.5 text-[15px] leading-relaxed text-brand-muted">
                       {faq.answer}
                     </div>
                   )}
@@ -378,9 +378,9 @@ function ServiceCityPage() {
       {/* Section 6: Bottom Gradient CTA Banner */}
       <section className="bg-white pt-4 pb-14">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-5 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-emerald-500 p-4 text-white shadow-lg sm:p-5 lg:flex-row lg:items-center">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-emerald-500 p-6 text-white shadow-lg lg:flex-row lg:items-center lg:gap-5 lg:p-5">
             <div className="flex items-start gap-4">
-              <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur-sm">
+              <div className="hidden h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur-sm lg:flex">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"
@@ -402,7 +402,7 @@ function ServiceCityPage() {
                 </svg>
               </div>
               <div>
-                <h2 className="max-w-[540px] text-xl font-bold sm:text-2xl">
+                <h2 className="max-w-[580px] text-xl font-bold sm:text-2xl">
                   {cta.title}
                 </h2>
                 <p className="mt-1.5 max-w-xl text-[15px] leading-relaxed text-blue-50">
@@ -411,16 +411,16 @@ function ServiceCityPage() {
               </div>
             </div>
 
-            <div className="flex flex-col items-center gap-3 lg:shrink-0">
+            <div className="flex w-full flex-col items-center gap-3 lg:w-auto lg:shrink-0">
               <Link
                 to="/portfolio"
-                className="inline-flex items-center justify-center rounded-full border border-white/70 px-7 py-2 text-[15px] font-semibold text-white transition hover:bg-white/10"
+                className="inline-flex w-full items-center justify-center rounded-full border border-white/70 px-7 py-2.5 text-[15px] font-semibold text-white transition hover:bg-white/10 lg:w-auto lg:py-2"
               >
                 {cta.secondaryCta}
               </Link>
               <a
                 href={mailtoHref}
-                className="inline-flex items-center justify-center gap-2.5 rounded-full border border-blue-500/40 bg-white px-7 py-2 text-[15px] font-semibold text-blue-600 shadow-sm transition hover:bg-blue-50"
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-blue-500/40 bg-white px-7 py-2.5 text-[15px] font-semibold text-blue-600 shadow-sm transition hover:bg-blue-50 lg:w-auto lg:py-2"
               >
                 {cta.primaryCta}
                 <Icon name="arrowRight" className="h-4 w-4" />

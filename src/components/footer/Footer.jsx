@@ -8,7 +8,7 @@ import AskAiWidget from '../common/AskAiWidget';
 const SOCIAL_LINKS = [
   {
     name: 'LinkedIn',
-    href: '#linkedin',
+    href: 'https://www.linkedin.com/company/founder-codes/posts/',
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -31,7 +31,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'Instagram',
-    href: 'https://www.instagram.com/foundercodeofficial/',
+    href: 'https://www.instagram.com/foundercodeofficial?igsh=NjM1bTB4Z2w2M2N4',
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -54,7 +54,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'Facebook',
-    href: '#facebook',
+    href: 'https://www.facebook.com/people/Founder-Code/100092416011310/',
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -75,7 +75,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'X',
-    href: '#x',
+    href: 'https://x.com/foundercodetech',
     icon: (
       <img
         src={twiterIcon}
@@ -87,7 +87,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'YouTube',
-    href: 'https://www.youtube.com/@codingjourney-q9c',
+    href: 'https://www.youtube.com/@FounderCode/shorts',
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -122,7 +122,7 @@ function Footer() {
             <img
               src={fcLogo}
               alt={`${brand.name} ${brand.tagline}`}
-              className="h-10 w-auto object-contain"
+              className="h-12 w-auto object-contain sm:h-10"
             />
             <p className="mt-4 text-sm leading-relaxed text-gray-700">
               {brand.description}
@@ -319,14 +319,13 @@ function Footer() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-5 text-[13px] text-gray-700 sm:flex-row">
-          <p>© {new Date().getFullYear()} Founder Code. All Rights Reserved.</p>
-          <div className="flex items-center gap-4">
-            <Link to="/privacy" className="hover:text-black">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-5 text-sm text-[#9CA3AF] sm:flex-row">
+          <p>© {new Date().getFullYear()} FounderCode. All Rights Reserved.</p>
+          <div className="flex items-center gap-6">
+            <Link to="/privacy" className="hover:text-gray-600">
               Privacy Policy
             </Link>
-            <span>•</span>
-            <a href="#terms" className="hover:text-black">
+            <a href="#terms" className="hover:text-gray-600">
               Terms &amp; Conditions
             </a>
           </div>

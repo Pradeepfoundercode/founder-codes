@@ -422,7 +422,6 @@ function Home() {
               <h2 className="mt-3 mb-4 text-2xl font-semibold text-heading md:text-sm lg:text-xl">
                 We build products and create amazing memories
               </h2>
-
               <div className="mt-5 grid grid-cols-3 gap-2.5">
                 {/* Left tall photo */}
                 <div className="col-span-1 row-span-2 overflow-hidden rounded-xl">

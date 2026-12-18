@@ -60,7 +60,7 @@ function Navbar() {
             className="inline-flex items-center justify-center rounded-md p-2 text-black hover:bg-slate-100 lg:hidden"
           >
             <svg
-              className="h-5 w-5"
+              className="h-6 w-6"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -77,7 +77,7 @@ function Navbar() {
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+                  d="M3.75 5.5h16.5M3.75 12h16.5m-16.5 6.5h16.5"
                 />
               )}
             </svg>

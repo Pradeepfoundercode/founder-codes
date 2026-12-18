@@ -15,27 +15,29 @@ function CtaBanner({
   return (
     <section
       id="contact"
-      className="bg-gradient-to-r from-sky-50/80 via-blue-50/60 to-sky-50/80 py-4.5"
+      className="bg-gradient-to-r from-sky-50/80 via-blue-50/60 to-sky-50/80 py-2.5"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
           {/* Left Illustration */}
-          <div className="hidden justify-center lg:col-span-3 lg:flex">
+          <div className="hidden justify-start lg:col-span-3 lg:flex">
             <img
               src={leftImage}
               alt="Team brainstorming an idea"
-              className="h-28 w-auto object-contain"
+              className="h-32 w-auto object-contain"
               loading="lazy"
             />
           </div>
 
           {/* Center CTA */}
           <div className="text-center lg:col-span-5">
-            <p className="text-sm font-bold text-accent-green">{eyebrow}</p>
-            <h2 className="mt-1 text-xl font-extrabold tracking-tight text-heading sm:text-2xl">
+            <p className="mb-1 text-xs font-bold text-[#22C55E] md:text-lg">
+              {eyebrow}
+            </p>
+            <h2 className="mb-3 text-lg font-bold text-[#111827] md:text-xl">
               {title}
             </h2>
-            <div className="mt-4">
+            <div>
               <a
                 href={telHref}
                 className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
@@ -48,7 +50,7 @@ function CtaBanner({
 
           {/* Right Phone + Rocket GIF */}
           <div className="flex flex-col items-center justify-center gap-5 sm:flex-row lg:col-span-4 lg:justify-end">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 lg:-translate-x-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-blue-600 shadow-2xs">
                 <svg
                   className="h-5 w-5"
@@ -66,7 +68,7 @@ function CtaBanner({
                 </svg>
               </span>
               <div className="text-left">
-                <p className="text-xs font-medium text-brand-muted">
+                <p className="text-[18px] font-medium text-brand-muted">
                   Call Us Now
                 </p>
                 <a
@@ -81,7 +83,7 @@ function CtaBanner({
             <img
               src={rightImage}
               alt="Launch rocket animation"
-              className="h-[124px] w-auto shrink-0 object-contain"
+              className="h-[136px] w-auto shrink-0 object-contain"
               loading="lazy"
             />
           </div>

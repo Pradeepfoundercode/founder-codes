@@ -51,9 +51,9 @@ export const PORTFOLIO_HERO = {
 };
 
 export const PORTFOLIO_STATS = [
-  { id: 'p1', value: '150+', label: 'Projects Delivered', iconImg: bagStatIcon },
-  { id: 'p2', value: '80+', label: 'Happy Clients', iconImg: personStatIcon },
-  { id: 'p3', value: '10+', label: 'Countries Served', iconImg: blueWorldIcon },
+  { id: 'p1', value: '500+', label: 'Projects Delivered', iconImg: bagStatIcon },
+  { id: 'p2', value: '50+', label: 'Happy Clients', iconImg: personStatIcon },
+  { id: 'p3', value: '15+', label: 'Countries Served', iconImg: blueWorldIcon },
   { id: 'p4', value: '5+', label: 'Years Excellence', iconImg: winnerBadgeIcon },
 ];
 
@@ -83,9 +83,13 @@ export const PORTFOLIO_PROJECTS = [
     category: 'E-Commerce',
     image: fastoImg,
     description:
-      'An on-demand hyperlocal delivery platform connecting users with local stores, live order tracking, and instant payments.',
-    tags: ['Web', 'Mobile', 'Support'],
-    platforms: ['web', 'android', 'ios'],
+      'A complete grocery delivery platform designed for seamless product discovery, cart management, online ordering, secure payments and reliable doorstep delivery.',
+    tags: ['Flutter', 'Nodejs', 'MongoDB'],
+    platforms: [
+      { type: 'android', label: 'Fasto User' },
+      { type: 'android', label: 'Fasto Delivery' },
+      { type: 'web', label: 'Fasto Web' },
+    ],
   },
   {
     id: 'dawai',
@@ -95,7 +99,7 @@ export const PORTFOLIO_PROJECTS = [
     category: 'Healthcare',
     image: dawaiImg,
     description:
-      'Online pharmacy & medicine delivery app with prescription uploads, smart reminders, and doorstep fulfillment.',
+      'A digital pharmacy platform that enables users to browse medicines, manage their cart, place orders and access essential healthcare products conveniently.',
     tags: ['Web', 'Mobile', 'Support'],
     platforms: ['web', 'android'],
   },
@@ -107,7 +111,7 @@ export const PORTFOLIO_PROJECTS = [
     category: 'E-Commerce',
     image: poojifyImg,
     description:
-      'Spiritual e-commerce and puja booking platform with curated kits, pandit scheduling, and seamless checkout.',
+      'A feature-rich e-commerce platform built to simplify online shopping with product discovery, secure payments, cart management, order tracking and a smooth user experience.',
     tags: ['Web', 'Mobile', 'Support'],
     platforms: ['web', 'android'],
   },
@@ -119,7 +123,7 @@ export const PORTFOLIO_PROJECTS = [
     category: 'E-Commerce',
     image: groomieImg,
     description:
-      'On-demand salon and grooming marketplace enabling instant slot booking, stylist ratings, and digital wallets.',
+      'A service marketplace connecting customers with professional service providers, making service discovery, booking and management simple and convenient.',
     tags: ['Web', 'Mobile', 'Support'],
     platforms: ['web', 'android', 'ios'],
   },
@@ -131,7 +135,7 @@ export const PORTFOLIO_PROJECTS = [
     category: 'Hospitality',
     image: roombookkaroImg,
     description:
-      'Hotel and room reservation platform with real-time availability, dynamic pricing, and instant booking confirmation.',
+      'A hotel booking platform that helps users discover accommodations, compare available options, check pricing and complete bookings through a streamlined experience.',
     tags: ['Web', 'Mobile', 'Support'],
     platforms: ['web', 'android', 'ios'],
   },
@@ -143,7 +147,7 @@ export const PORTFOLIO_PROJECTS = [
     category: 'AI Solutions',
     image: ochImg,
     description:
-      'Online consulting hub connecting businesses and individuals with verified experts through automated scheduling and video calls.',
+      'A communication-focused calling platform designed to provide users with a simple and reliable way to connect and communicate.',
     tags: ['Web', 'Support'],
     platforms: ['web'],
   },
@@ -155,7 +159,7 @@ export const PORTFOLIO_PROJECTS = [
     category: 'Finance',
     image: cashOnGoldImg,
     description:
-      'A gold loan and instant valuation platform built to simplify asset-backed lending with transparent digital workflows.',
+      'A gold-backed financial service platform designed to simplify customer requests, gold valuation workflows and financial service management through a digital experience.',
     tags: ['Web', 'Mobile', 'Support'],
     platforms: ['web', 'android'],
   },
@@ -167,7 +171,7 @@ export const PORTFOLIO_PROJECTS = [
     category: 'Dating & Matrimony',
     image: dateYourLoveImg,
     description:
-      'Modern dating platform with smart matchmaking, verified profiles, real-time chat, and interest-based discovery.',
+      'A modern dating platform that helps users discover compatible profiles, connect with new people and build meaningful relationships through a user-friendly experience.',
     tags: ['Mobile', 'Support'],
     platforms: ['android', 'ios'],
   },
@@ -179,7 +183,7 @@ export const PORTFOLIO_PROJECTS = [
     category: 'Dating & Matrimony',
     image: sathpehereImg,
     description:
-      'Trusted matrimonial matchmaking platform with family preferences, horoscope compatibility, and privacy controls.',
+      'A matrimonial matchmaking platform that enables users to create profiles, discover suitable matches and connect with potential life partners.',
     tags: ['Web', 'Mobile', 'Support'],
     platforms: ['web', 'android'],
   },
@@ -191,7 +195,7 @@ export const PORTFOLIO_PROJECTS = [
     category: 'Logistics',
     image: portkaroImg,
     description:
-      'Logistics and parcel delivery platform connecting shippers and fleet partners with live GPS route tracking.',
+      'A logistics and delivery management platform built to streamline shipment handling, delivery operations, tracking and communication between customers and service teams.',
     tags: ['Web', 'Mobile', 'Support'],
     platforms: ['web', 'android', 'ios'],
   },
@@ -203,7 +207,7 @@ export const PORTFOLIO_PROJECTS = [
     category: 'E-Commerce',
     image: namasteatsImg,
     description:
-      'Multi-restaurant food ordering and delivery app with live kitchen updates, rider tracking, and loyalty rewards.',
+      'A food delivery platform connecting customers with restaurants and delivery partners, offering food discovery, ordering, payment and doorstep delivery.',
     tags: ['Web', 'Mobile', 'Support'],
     platforms: ['web', 'android', 'ios'],
   },
@@ -335,7 +339,7 @@ export const PORTFOLIO_PROJECTS = [
     category: 'Logistics',
     image: shipzwoImg,
     description:
-      'End-to-end B2B shipping and freight aggregator simplifying courier selection, label generation, and tracking.',
+      'A logistics CRM platform built to help manage customers, shipments, delivery operations and business workflows from a centralized system.',
     tags: ['Web', 'Mobile', 'Support'],
     platforms: ['web', 'android'],
   },

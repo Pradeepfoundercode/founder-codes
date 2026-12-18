@@ -6,7 +6,7 @@ function Breadcrumb({ current, className = 'pt-3.5' }) {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[33px]">
         <nav
           aria-label="Breadcrumb"
-          className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-[15px] shadow-2xs"
+          className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-[15px] py-[7px] text-[15px] shadow-2xs"
         >
           <Link to="/" className="font-medium text-slate-500 hover:text-blue-600">
             Home

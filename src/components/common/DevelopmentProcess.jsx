@@ -61,7 +61,8 @@ function DevelopmentProcess({
   showHeader = true,
   compact = false,
   eyebrowClassName = '',
-  titleClassName = '',
+  titleClassName = 'mt-1.5 text-[30px] font-bold tracking-tight text-slate-900',
+  sectionClassName = 'bg-white py-12 lg:py-14',
   steps = DEFAULT_DEVELOPMENT_STEPS,
 }) {
   const containerRef = useRef(null);
@@ -157,12 +158,12 @@ function DevelopmentProcess({
                     }}
                   >
                     {item.icon ? (
-                      <Icon name={item.icon} className="h-5 w-5" />
+                      <Icon name={item.icon} className="h-[19px] w-[19px]" />
                     ) : (
                       <img
                         src={item.iconImg}
                         alt={item.title}
-                        className="h-8 w-8 object-contain"
+                        className="h-[31px] w-[31px] object-contain"
                         loading="lazy"
                       />
                     )}
@@ -177,14 +178,14 @@ function DevelopmentProcess({
                   </span>
                   <h3
                     className={`mt-1 font-bold text-slate-900 ${
-                      compact ? 'text-[13px] leading-snug' : 'text-base'
+                      compact ? 'text-[13px] leading-snug' : 'text-[15px]'
                     }`}
                   >
                     {item.title}
                   </h3>
                   <p
-                    className={`mt-1 leading-relaxed text-black ${
-                      compact ? 'text-[11px]' : 'mt-1.5 text-[12.5px]'
+                    className={`mt-1 leading-relaxed text-[#6B7280] ${
+                      compact ? 'text-[11px]' : 'mt-1.5 text-[11.5px]'
                     }`}
                   >
                     {item.description}
@@ -218,12 +219,12 @@ function DevelopmentProcess({
               }}
             >
               {item.icon ? (
-                <Icon name={item.icon} className="h-5 w-5" />
+                <Icon name={item.icon} className="h-[19px] w-[19px]" />
               ) : (
                 <img
                   src={item.iconImg}
                   alt={item.title}
-                  className="h-7 w-7 object-contain"
+                  className="h-[27px] w-[27px] object-contain"
                   loading="lazy"
                 />
               )}
@@ -231,10 +232,10 @@ function DevelopmentProcess({
             <span className="mt-3 text-xs font-extrabold text-blue-600">
               {item.step}
             </span>
-            <h3 className="mt-1 text-base font-bold text-slate-900">
+            <h3 className="mt-1 text-[15px] font-bold text-slate-900">
               {item.title}
             </h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-black">
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[#6B7280]">
               {item.description}
             </p>
           </motion.div>
@@ -248,7 +249,7 @@ function DevelopmentProcess({
   }
 
   return (
-    <section ref={containerRef} className="bg-white py-12 lg:py-14">
+    <section ref={containerRef} className={sectionClassName}>
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         {content}
       </div>
