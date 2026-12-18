@@ -1,9 +1,33 @@
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import fcLogo from '../../assets/fcLogo.png';
 import twiterIcon from '../../assets/icons/twiterIcon.png';
 import { FOOTER_SECTIONS } from '../../constants/navigation';
 import { SERVICE_OFFERING_ROUTES } from '../../constants/serviceCityData';
 import AskAiWidget from '../common/AskAiWidget';
+
+const silkyEase = [0.16, 1, 0.3, 1];
+const viewportConfig = { once: true, amount: 0.1 };
+
+const footerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.05,
+    },
+  },
+};
+
+const footerColumn = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.72, ease: silkyEase },
+  },
+};
 
 const SOCIAL_LINKS = [
   {
@@ -114,11 +138,22 @@ function Footer() {
     FOOTER_SECTIONS;
 
   return (
-    <footer className="bg-white pt-6 pb-6">
+    <motion.footer
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={viewportConfig}
+      transition={{ duration: 0.5, ease: silkyEase }}
+      className="overflow-x-clip bg-white pt-6 pb-6"
+    >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
-          {/* Brand Column */}
-          <div>
+        <motion.div
+          variants={footerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportConfig}
+          className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5"
+        >
+          <motion.div variants={footerColumn}>
             <img
               src={fcLogo}
               alt={`${brand.name} ${brand.tagline}`}
@@ -129,7 +164,7 @@ function Footer() {
             </p>
             <div className="mt-4 flex items-center gap-2.5">
               {SOCIAL_LINKS.map((item) => (
-                <a
+                <motion.a
                   key={item.name}
                   href={item.href}
                   target={item.href.startsWith('http') ? '_blank' : undefined}
@@ -139,16 +174,18 @@ function Footer() {
                       : undefined
                   }
                   aria-label={item.name}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-blue-500 bg-white transition hover:bg-blue-50"
+                  whileHover={{ y: -3, scale: 1.08 }}
+                  whileTap={{ scale: 0.94 }}
+                  transition={{ duration: 0.22, ease: silkyEase }}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-blue-500 bg-white transition-colors duration-200 hover:bg-blue-50"
                 >
                   {item.icon}
-                </a>
+                </motion.a>
               ))}
             </div>
-          </div>
+          </motion.div>
 
-          {/* Service Offerings */}
-          <div>
+          <motion.div variants={footerColumn}>
             <h3 className="text-[15px] font-bold text-slate-900">
               Service Offerings
             </h3>
@@ -160,14 +197,14 @@ function Footer() {
                     {target ? (
                       <Link
                         to={target}
-                        className="text-sm text-gray-700 transition-colors hover:text-blue-600"
+                        className="inline-block text-sm text-gray-700 transition-all duration-200 hover:translate-x-1 hover:text-blue-600"
                       >
                         {item}
                       </Link>
                     ) : (
                       <a
                         href="#services"
-                        className="text-sm text-gray-700 transition-colors hover:text-blue-600"
+                        className="inline-block text-sm text-gray-700 transition-all duration-200 hover:translate-x-1 hover:text-blue-600"
                       >
                         {item}
                       </a>
@@ -176,10 +213,9 @@ function Footer() {
                 );
               })}
             </ul>
-          </div>
+          </motion.div>
 
-          {/* Technology */}
-          <div>
+          <motion.div variants={footerColumn}>
             <h3 className="text-[15px] font-bold text-slate-900">Technology</h3>
             <ul className="mt-3 space-y-2">
               {technologies.map((tech) => {
@@ -200,14 +236,14 @@ function Footer() {
                     {target ? (
                       <Link
                         to={target}
-                        className="text-sm text-gray-700 transition-colors hover:text-blue-600"
+                        className="inline-block text-sm text-gray-700 transition-all duration-200 hover:translate-x-1 hover:text-blue-600"
                       >
                         {tech}
                       </Link>
                     ) : (
                       <a
                         href="#tech-stack"
-                        className="text-sm text-gray-700 transition-colors hover:text-blue-600"
+                        className="inline-block text-sm text-gray-700 transition-all duration-200 hover:translate-x-1 hover:text-blue-600"
                       >
                         {tech}
                       </a>
@@ -216,25 +252,26 @@ function Footer() {
                 );
               })}
             </ul>
-          </div>
+          </motion.div>
 
-          {/* Corporate Info */}
-          <div>
-            <h3 className="text-[15px] font-bold text-slate-900">Corporate Info</h3>
+          <motion.div variants={footerColumn}>
+            <h3 className="text-[15px] font-bold text-slate-900">
+              Corporate Info
+            </h3>
             <ul className="mt-3 space-y-2">
               {corporateInfo.map((item) => (
                 <li key={item.label}>
                   {item.href.startsWith('/') ? (
                     <Link
                       to={item.href}
-                      className="text-sm text-gray-700 transition-colors hover:text-blue-600"
+                      className="inline-block text-sm text-gray-700 transition-all duration-200 hover:translate-x-1 hover:text-blue-600"
                     >
                       {item.label}
                     </Link>
                   ) : (
                     <a
                       href={item.href}
-                      className="text-sm text-gray-700 transition-colors hover:text-blue-600"
+                      className="inline-block text-sm text-gray-700 transition-all duration-200 hover:translate-x-1 hover:text-blue-600"
                     >
                       {item.label}
                     </a>
@@ -242,10 +279,9 @@ function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
-          {/* Contact Us */}
-          <div>
+          <motion.div variants={footerColumn}>
             <h3 className="text-[15px] font-bold text-slate-900">Contact Us</h3>
             <ul className="mt-3 space-y-3 text-sm text-gray-700">
               <li className="flex items-start gap-2">
@@ -287,7 +323,7 @@ function Footer() {
                 </svg>
                 <a
                   href={`tel:${contact.phone}`}
-                  className="hover:text-blue-600"
+                  className="transition-colors hover:text-blue-600"
                 >
                   {contact.phone}
                 </a>
@@ -309,17 +345,22 @@ function Footer() {
                 </svg>
                 <a
                   href={`mailto:${contact.email}`}
-                  className="hover:text-blue-600"
+                  className="transition-colors hover:text-blue-600"
                 >
                   {contact.email}
                 </a>
               </li>
             </ul>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
-        {/* Bottom Copyright Bar */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-5 text-sm text-[#9CA3AF] sm:flex-row">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={viewportConfig}
+          transition={{ duration: 0.65, delay: 0.25, ease: silkyEase }}
+          className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-5 text-sm text-[#9CA3AF] sm:flex-row"
+        >
           <p>© {new Date().getFullYear()} FounderCode. All Rights Reserved.</p>
           <div className="flex items-center gap-6">
             <Link to="/privacy" className="hover:text-gray-600">
@@ -329,12 +370,11 @@ function Footer() {
               Terms &amp; Conditions
             </a>
           </div>
-        </div>
+        </motion.div>
       </div>
 
-      {/* Floating Ask AI Button & Assistant */}
       <AskAiWidget />
-    </footer>
+    </motion.footer>
   );
 }
 

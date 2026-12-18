@@ -18,6 +18,49 @@ import {
   SERVICES_WHY_CHOOSE,
 } from '../constants/servicesData';
 
+const silkyEase = [0.16, 1, 0.3, 1];
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 22 },
+  visible: (delay = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.85, delay, ease: silkyEase },
+  }),
+};
+
+const fadeRight = {
+  hidden: { opacity: 0, x: 44 },
+  visible: (delay = 0) => ({
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.95, delay, ease: silkyEase },
+  }),
+};
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.09,
+      delayChildren: 0.08,
+    },
+  },
+};
+
+const smoothCard = {
+  hidden: { opacity: 0, y: 22, scale: 0.985 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.75, ease: silkyEase },
+  },
+};
+
+const viewportConfig = { once: true, amount: 0.12 };
+
 function Services() {
   const [openFaqId, setOpenFaqId] = useState(null);
 
@@ -26,80 +69,147 @@ function Services() {
   };
 
   return (
-    <>
-      {/* Breadcrumb */}
-      <Breadcrumb current="Services" className="pt-12 lg:translate-x-2" />
+    <div className="overflow-x-clip">
+      <motion.div
+        initial={{ opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: silkyEase }}
+      >
+        <Breadcrumb current="Services" className="pt-12 lg:translate-x-2" />
+      </motion.div>
 
-      {/* Hero Section */}
       <section className="bg-gradient-to-b from-slate-50/60 to-white pt-3 pb-3 lg:pt-4 lg:pb-4">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6 lg:pt-[22px] lg:pl-2">
-              <h1 className="mb-5 text-3xl leading-tight font-semibold tracking-tight text-[#111827] md:text-4xl lg:text-[48.5px] lg:leading-[40px]">
+              <motion.h1
+                variants={fadeUp}
+                initial="hidden"
+                animate="visible"
+                custom={0.08}
+                className="mb-5 text-3xl leading-tight font-semibold tracking-tight text-[#111827] md:text-4xl lg:text-[48.5px] lg:leading-[40px]"
+              >
                 {SERVICES_HERO.titleLine1}
                 <br />
                 <span className="text-[#22C55E]">
                   {SERVICES_HERO.titleHighlight}
                 </span>
-              </h1>
+              </motion.h1>
 
-              <p className="mt-4 max-w-lg text-[15.5px] leading-relaxed text-[#6B7280] sm:text-[16.5px]">
+              <motion.p
+                variants={fadeUp}
+                initial="hidden"
+                animate="visible"
+                custom={0.2}
+                className="mt-4 max-w-lg text-[15.5px] leading-relaxed text-[#6B7280] sm:text-[16.5px]"
+              >
                 {SERVICES_HERO.subtitle}
-              </p>
+              </motion.p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <a
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                animate="visible"
+                custom={0.32}
+                className="mt-6 flex flex-wrap items-center gap-3"
+              >
+                <motion.a
+                  whileHover={{ scale: 1.03, y: -1 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.3, ease: silkyEase }}
                   href="#contact"
-                  className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-7 py-[9px] text-[15.5px] font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                  className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-7 py-[9px] text-[15.5px] font-semibold text-white shadow-sm transition-colors duration-300 hover:bg-blue-700"
                 >
                   <span>{SERVICES_HERO.primaryCta}</span>
                   <Icon name="arrowRight" className="h-4 w-4" />
-                </a>
+                </motion.a>
 
-                <Link
-                  to="/#portfolio"
-                  className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-7 py-[9px] text-[15.5px] font-semibold text-black shadow-2xs transition hover:border-slate-300 hover:bg-slate-50"
+                <motion.div
+                  whileHover={{ scale: 1.03, y: -1 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.3, ease: silkyEase }}
                 >
-                  <span>{SERVICES_HERO.secondaryCta}</span>
-                  <span
-                    className="flex h-4 w-4 items-center justify-center rounded-full border border-slate-400 text-[9px]"
-                    aria-hidden="true"
+                  <Link
+                    to="/#portfolio"
+                    className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-7 py-[9px] text-[15.5px] font-semibold text-black shadow-2xs transition-colors duration-300 hover:border-slate-300 hover:bg-slate-50"
                   >
-                    ▶
-                  </span>
-                </Link>
-              </div>
+                    <span>{SERVICES_HERO.secondaryCta}</span>
+                    <span
+                      className="flex h-4 w-4 items-center justify-center rounded-full border border-slate-400 text-[9px]"
+                      aria-hidden="true"
+                    >
+                      ▶
+                    </span>
+                  </Link>
+                </motion.div>
+              </motion.div>
             </div>
 
-            <div className="lg:col-span-6 lg:-mt-24">
-              <img
+            <motion.div
+              variants={fadeRight}
+              initial="hidden"
+              animate="visible"
+              custom={0.16}
+              className="hidden lg:col-span-6 lg:-mt-24 lg:block"
+            >
+              <motion.img
+                initial={{ scale: 1.04 }}
+                animate={{ scale: 1, y: [0, -6, 0] }}
+                transition={{
+                  scale: { duration: 1.15, delay: 0.16, ease: silkyEase },
+                  y: {
+                    duration: 5.5,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                    delay: 1.2,
+                  },
+                }}
                 src={SERVICES_HERO.heroImage}
                 alt="Digital solutions and software development illustration"
                 className="w-full rounded-2xl object-contain"
               />
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Our Services 3x2 Grid */}
       <section className="bg-slate-50/60 pt-4 pb-6 lg:pt-5 lg:pb-8">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow="WHAT WE DO"
-            title="Our Services"
-            align="center"
-            titleClassName="mt-1.5 text-[30px] font-bold tracking-tight text-slate-900"
-          />
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+          >
+            <SectionHeader
+              eyebrow="WHAT WE DO"
+              title="Our Services"
+              align="center"
+              titleClassName="mt-1.5 text-[30px] font-bold tracking-tight text-slate-900"
+            />
+          </motion.div>
 
-          <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          >
             {SERVICES_GRID.map((service) => (
-              <article
+              <motion.article
                 key={service.id}
-                className="rounded-xl border border-slate-100 bg-white p-5 shadow-2xs transition hover:-translate-y-0.5 hover:border-blue-100 hover:shadow-md"
+                variants={smoothCard}
+                whileHover={{
+                  y: -5,
+                  transition: { duration: 0.35, ease: silkyEase },
+                }}
+                className="rounded-xl border border-slate-100 bg-white p-5 shadow-2xs transition-colors duration-300 hover:border-blue-100 hover:shadow-md"
               >
                 <div className="flex items-start gap-5">
-                  <div
+                  <motion.div
+                    whileHover={{ scale: 1.08, rotate: [0, -4, 4, 0] }}
+                    transition={{ duration: 0.5, ease: silkyEase }}
                     className={`-mt-1 -ml-1 flex h-14 w-14 shrink-0 items-center justify-center rounded-xl ${service.accentBg}`}
                   >
                     <img
@@ -108,7 +218,7 @@ function Services() {
                       className="h-8 w-8 object-contain"
                       loading="lazy"
                     />
-                  </div>
+                  </motion.div>
 
                   <div>
                     <h3 className="text-[19px] font-bold text-slate-900">
@@ -132,68 +242,120 @@ function Services() {
                     </ul>
                   </div>
                 </div>
-              </article>
+              </motion.article>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Why Businesses Choose FounderCode */}
       <section className="bg-[#f8fafc] pt-4 pb-6 lg:pt-5 lg:pb-6">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow="WHY CHOOSE US"
-            title="Why Businesses Choose FounderCode"
-            align="center"
-            titleClassName="mt-1.5 text-[30px] font-bold tracking-tight text-slate-900"
-          />
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+          >
+            <SectionHeader
+              eyebrow="WHY CHOOSE US"
+              title="Why Businesses Choose FounderCode"
+              align="center"
+              titleClassName="mt-1.5 text-[30px] font-bold tracking-tight text-slate-900"
+            />
+          </motion.div>
 
-          <div className="mt-[14px] grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="mt-[14px] grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6"
+          >
             {SERVICES_WHY_CHOOSE.map((item) => (
-              <div
+              <motion.div
                 key={item.id}
-                className="flex flex-col items-center rounded-xl border border-slate-100 bg-slate-50/40 px-1 py-4 text-center"
+                variants={smoothCard}
+                whileHover={{
+                  y: -4,
+                  transition: { duration: 0.35, ease: silkyEase },
+                }}
+                className="flex flex-col items-center rounded-xl border border-slate-100 bg-slate-50/40 px-1 py-4 text-center transition-shadow duration-300 hover:shadow-sm"
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#e3ebfa] text-blue-600">
+                <motion.div
+                  whileHover={{ scale: 1.08 }}
+                  transition={{ duration: 0.3, ease: silkyEase }}
+                  className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#e3ebfa] text-blue-600"
+                >
                   <Icon name={item.icon} className="h-[31px] w-[31px]" />
-                </div>
+                </motion.div>
                 <h3 className="mt-4 text-[15px] font-bold text-slate-900">
                   {item.title}
                 </h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-[#6B7280]">
                   {item.description}
                 </p>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Reusable Technologies Marquee */}
-      <TechMarquee items={TECH_STACK} />
+      <motion.div
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportConfig}
+      >
+        <TechMarquee items={TECH_STACK} />
+      </motion.div>
 
-      {/* Our Development Process */}
-      <DevelopmentProcess sectionClassName="border-t border-slate-200/80 bg-white pt-5 pb-6 lg:pt-6 lg:pb-8" />
+      <motion.div
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportConfig}
+      >
+        <DevelopmentProcess sectionClassName="border-t border-slate-200/80 bg-white pt-5 pb-6 lg:pt-6 lg:pb-8" />
+      </motion.div>
 
-      {/* Featured Case Studies */}
       <section className="bg-slate-50/70 pt-6 pb-6 lg:pt-8 lg:pb-7">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow="FEATURED CASE STUDIES"
-            title="Featured Case Studies"
-            align="center"
-            titleClassName="mt-1.5 text-[30px] font-bold tracking-tight text-slate-900"
-          />
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+          >
+            <SectionHeader
+              eyebrow="FEATURED CASE STUDIES"
+              title="Featured Case Studies"
+              align="center"
+              titleClassName="mt-1.5 text-[30px] font-bold tracking-tight text-slate-900"
+            />
+          </motion.div>
 
-          <div className="mt-9 grid grid-cols-1 gap-8 md:grid-cols-3">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="mt-9 grid grid-cols-1 gap-8 md:grid-cols-3"
+          >
             {FEATURED_CASE_STUDIES.map((study) => (
-              <article
+              <motion.article
                 key={study.id}
-                className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-100 bg-white shadow-2xs transition hover:-translate-y-0.5 hover:shadow-md"
+                variants={smoothCard}
+                whileHover={{
+                  y: -5,
+                  transition: { duration: 0.35, ease: silkyEase },
+                }}
+                className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-100 bg-white shadow-2xs transition-shadow duration-300 hover:shadow-md"
               >
                 <div>
                   <div className="h-48 w-full overflow-hidden border-b border-slate-100 bg-slate-50">
-                    <img
+                    <motion.img
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ duration: 0.6, ease: silkyEase }}
                       src={study.image}
                       alt={study.title}
                       className="h-full w-full object-fill"
@@ -214,56 +376,90 @@ function Services() {
                 </div>
 
                 <div className="px-4 pt-2 pb-5">
-                  <Link
-                    to="/#portfolio"
-                    className="inline-flex items-center gap-2 rounded-md border-2 border-blue-500 px-4 py-2 text-sm font-semibold text-blue-600 transition hover:bg-blue-50"
+                  <motion.div
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ duration: 0.25, ease: silkyEase }}
+                    className="inline-block"
                   >
-                    <span>View Case Study</span>
-                    <Icon name="arrowRight" className="h-4 w-4" />
-                  </Link>
+                    <Link
+                      to="/#portfolio"
+                      className="inline-flex items-center gap-2 rounded-md border-2 border-blue-500 px-4 py-2 text-sm font-semibold text-blue-600 transition-colors duration-250 hover:bg-blue-50"
+                    >
+                      <span>View Case Study</span>
+                      <Icon name="arrowRight" className="h-4 w-4" />
+                    </Link>
+                  </motion.div>
                 </div>
-              </article>
+              </motion.article>
             ))}
-          </div>
+          </motion.div>
 
-          <div className="mt-5 text-center">
-            <Link
-              to="/#portfolio"
-              className="inline-flex items-center gap-2 rounded-md border-2 border-slate-300 px-6 py-2 text-[15px] font-semibold text-blue-600 transition hover:bg-blue-600 hover:text-white"
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            custom={0.12}
+            className="mt-5 text-center"
+          >
+            <motion.div
+              whileHover={{ scale: 1.03, y: -1 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.25, ease: silkyEase }}
+              className="inline-block"
             >
-              <span>View All Projects</span>
-              <Icon name="arrowRight" className="h-4 w-4" />
-            </Link>
-          </div>
+              <Link
+                to="/#portfolio"
+                className="inline-flex items-center gap-2 rounded-md border-2 border-slate-300 px-6 py-2 text-[15px] font-semibold text-blue-600 transition-colors duration-250 hover:bg-blue-600 hover:text-white"
+              >
+                <span>View All Projects</span>
+                <Icon name="arrowRight" className="h-4 w-4" />
+              </Link>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Frequently Asked Questions */}
       <section className="bg-white pt-5 pb-6 lg:pt-6 lg:pb-6">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow="FREQUENTLY ASKED QUESTIONS"
-            title="Frequently Asked Questions"
-            align="center"
-            titleClassName="mt-1.5 text-[30px] font-bold tracking-tight text-slate-900"
-          />
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+          >
+            <SectionHeader
+              eyebrow="FREQUENTLY ASKED QUESTIONS"
+              title="Frequently Asked Questions"
+              align="center"
+              titleClassName="mt-1.5 text-[30px] font-bold tracking-tight text-slate-900"
+            />
+          </motion.div>
 
-          <div className="mt-9 grid grid-cols-1 items-start gap-4 md:grid-cols-2">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="mt-9 grid grid-cols-1 items-start gap-4 md:grid-cols-2"
+          >
             {[SERVICES_FAQS.slice(0, 3), SERVICES_FAQS.slice(3)].map(
               (columnFaqs, colIndex) => (
                 <div key={colIndex} className="flex flex-col gap-4">
                   {columnFaqs.map((faq) => {
                     const isOpen = openFaqId === faq.id;
                     return (
-                      <div
+                      <motion.div
                         key={faq.id}
-                        className="overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:border-blue-200"
+                        variants={smoothCard}
+                        className="overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors duration-300 hover:border-blue-200"
                       >
                         <button
                           type="button"
                           onClick={() => toggleFaq(faq.id)}
                           aria-expanded={isOpen}
-                          className={`flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors ${
+                          className={`flex w-full cursor-pointer items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors ${
                             isOpen ? 'bg-slate-50/70' : 'bg-white'
                           }`}
                         >
@@ -281,7 +477,7 @@ function Services() {
                               initial={{ height: 0, opacity: 0 }}
                               animate={{ height: 'auto', opacity: 1 }}
                               exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: 0.25, ease: 'easeInOut' }}
+                              transition={{ duration: 0.3, ease: silkyEase }}
                               className="overflow-hidden"
                             >
                               <div className="border-t border-slate-100 px-5 pt-2.5 pb-4 text-[14px] leading-relaxed text-[#6B7280]">
@@ -290,19 +486,25 @@ function Services() {
                             </motion.div>
                           ) : null}
                         </AnimatePresence>
-                      </div>
+                      </motion.div>
                     );
                   })}
                 </div>
               ),
             )}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Reusable Bottom CTA Banner */}
-      <CtaBanner leftImage={SERVICES_CTA.leftImage} />
-    </>
+      <motion.div
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportConfig}
+      >
+        <CtaBanner leftImage={SERVICES_CTA.leftImage} />
+      </motion.div>
+    </div>
   );
 }
 

@@ -171,7 +171,7 @@ function Careers() {
               </motion.div>
             </div>
 
-            <div className="relative lg:col-span-6 lg:-mt-24">
+            <div className="relative hidden lg:col-span-6 lg:-mt-24 lg:block">
               <motion.div
                 initial={{ opacity: 0, x: 70 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -384,7 +384,7 @@ function Careers() {
           custom={0.1}
           role="tablist"
           aria-label="Filter jobs by department"
-          className="mt-5 flex flex-wrap items-center gap-2"
+          className="mt-5 flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
         >
           {JOB_DEPARTMENTS.map((dept) => {
             const isActive = selectedDept === dept;
@@ -395,7 +395,7 @@ function Careers() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setSelectedDept(dept)}
-                className={`relative cursor-pointer rounded-lg px-[17px] py-[9px] text-[14px] font-semibold transition-colors duration-250 ${
+                className={`relative shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors duration-250 sm:px-[17px] sm:py-[9px] sm:text-[14px] ${
                   isActive
                     ? 'text-white'
                     : 'border border-slate-200 bg-white text-brand-muted hover:border-blue-400 hover:text-blue-600'

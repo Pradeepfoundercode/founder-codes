@@ -1,7 +1,42 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Link, useParams } from 'react-router-dom';
 import Icon from '../components/common/Icon';
 import { parseServiceCitySlug } from '../constants/serviceCityData';
+
+const silkyEase = [0.16, 1, 0.3, 1];
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 22 },
+  visible: (delay = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.85, delay, ease: silkyEase },
+  }),
+};
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.06,
+    },
+  },
+};
+
+const smoothCard = {
+  hidden: { opacity: 0, y: 22, scale: 0.985 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.75, ease: silkyEase },
+  },
+};
+
+const viewportConfig = { once: true, amount: 0.12 };
 
 const OFFERING_ICONS = {
   code: (
@@ -56,16 +91,19 @@ function ServiceCityPage() {
   } = pageData;
 
   const mailtoHref = `mailto:info@foundercodes.com?subject=${encodeURIComponent(
-    `${serviceName} Consultation in ${city}`
+    `${serviceName} Consultation in ${city}`,
   )}`;
 
   return (
-    <div className="bg-white">
+    <div className="overflow-x-clip bg-white">
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-b from-slate-50/70 to-white pt-4 pb-7 lg:pb-8">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-20">
           <div className="mx-auto max-w-4xl">
-            <nav
+            <motion.nav
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: silkyEase }}
               aria-label="Breadcrumb"
               className="mt-3 mb-2 flex w-fit max-w-full flex-wrap items-center gap-1.5 rounded-lg border border-slate-200 bg-white/80 px-5 py-2 text-sm shadow-2xs"
             >
@@ -88,35 +126,62 @@ function ServiceCityPage() {
                 ›
               </span>
               <span className="font-semibold text-heading">{serviceName}</span>
-            </nav>
+            </motion.nav>
 
             <div className="text-center">
-              <h1 className="mb-3.5 text-3xl leading-tight font-semibold text-heading md:text-4xl lg:text-[2.75rem]">
+              <motion.h1
+                variants={fadeUp}
+                initial="hidden"
+                animate="visible"
+                custom={0.08}
+                className="mb-3.5 text-3xl leading-tight font-semibold text-heading md:text-4xl lg:text-[2.75rem]"
+              >
                 {hero.titleLine1}
                 <span className="mt-1.5 block text-accent-green">
                   {hero.titleHighlight}
                 </span>
-              </h1>
+              </motion.h1>
 
-              <p className="mx-auto mb-8 max-w-3xl text-base leading-normal text-[#6B7280] md:text-lg">
+              <motion.p
+                variants={fadeUp}
+                initial="hidden"
+                animate="visible"
+                custom={0.2}
+                className="mx-auto mb-8 max-w-3xl text-base leading-normal text-[#6B7280] md:text-lg"
+              >
                 {hero.subtitle}
-              </p>
+              </motion.p>
 
-              <div className="flex flex-wrap items-center justify-center gap-3.5">
-                <a
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                animate="visible"
+                custom={0.32}
+                className="flex flex-wrap items-center justify-center gap-3.5"
+              >
+                <motion.a
+                  whileHover={{ scale: 1.03, y: -1 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.25, ease: silkyEase }}
                   href={mailtoHref}
-                  className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-7.5 py-2.5 text-base font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                  className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-7.5 py-2.5 text-base font-semibold text-white shadow-sm transition-colors duration-250 hover:bg-blue-700"
                 >
                   {hero.primaryCta}
                   <Icon name="arrowRight" className="h-4 w-4" />
-                </a>
-                <Link
-                  to="/portfolio"
-                  className="inline-flex items-center rounded-lg border-2 border-gray-300 bg-white px-7.5 py-2 text-base font-semibold text-heading transition hover:border-blue-400 hover:text-blue-600"
+                </motion.a>
+                <motion.div
+                  whileHover={{ scale: 1.03, y: -1 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.25, ease: silkyEase }}
                 >
-                  {hero.secondaryCta}
-                </Link>
-              </div>
+                  <Link
+                    to="/portfolio"
+                    className="inline-flex items-center rounded-lg border-2 border-gray-300 bg-white px-7.5 py-2 text-base font-semibold text-heading transition-colors duration-250 hover:border-blue-400 hover:text-blue-600"
+                  >
+                    {hero.secondaryCta}
+                  </Link>
+                </motion.div>
+              </motion.div>
             </div>
           </div>
         </div>
@@ -125,20 +190,37 @@ function ServiceCityPage() {
       {/* Section 1: Our Services (6 Cards Grid) */}
       <section className="bg-white pt-7 pb-5 lg:pt-8 lg:pb-6">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="text-center"
+          >
             <p className="text-sm font-bold tracking-widest text-blue-600 uppercase">
               OUR SERVICES
             </p>
             <h2 className="mt-1.5 text-2xl font-semibold text-heading md:text-2xl">
               What We Offer in {serviceName}
             </h2>
-          </div>
-                                                                                                                                                                                                                                                                                                                                
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          </motion.div>
+
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          >
             {offerings.map((item) => (
-              <article
+              <motion.article
                 key={item.id}
-                className="group min-h-[195px] rounded-xl border border-slate-100 bg-white p-6 shadow-2xs transition hover:-translate-y-0.5 hover:shadow-md"
+                variants={smoothCard}
+                whileHover={{
+                  y: -5,
+                  transition: { duration: 0.35, ease: silkyEase },
+                }}
+                className="group min-h-[195px] rounded-xl border border-slate-100 bg-white p-6 shadow-2xs transition-shadow duration-300 hover:shadow-md"
               >
                 <div className="mb-5 flex h-13 w-13 items-center justify-center rounded-xl bg-blue-50 transition-all duration-300 group-hover:scale-105 group-hover:bg-blue-600">
                   <svg
@@ -163,29 +245,46 @@ function ServiceCityPage() {
                 <p className="max-w-[335px] text-sm leading-relaxed text-brand-muted">
                   {item.description}
                 </p>
-              </article>
+              </motion.article>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Section 2: Why Choose Us (2-Column Checklist) */}
       <section className="bg-slate-50/70 pt-6 pb-8 lg:pt-7 lg:pb-10">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="text-center"
+          >
             <p className="text-sm font-bold tracking-widest text-blue-600 uppercase">
               WHY CHOOSE US
             </p>
             <h2 className="mt-1.5 text-2xl font-semibold text-heading md:text-2xl">
               Benefits of Our {serviceName}
             </h2>
-          </div>
+          </motion.div>
 
-          <div className="mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2"
+          >
             {benefits.map((benefit) => (
-              <div
+              <motion.div
                 key={benefit}
-                className="group flex items-center gap-3.5 rounded-xl border border-slate-100 bg-white px-5 py-4 shadow-2xs transition hover:border-emerald-200 hover:shadow-sm"
+                variants={smoothCard}
+                whileHover={{
+                  y: -3,
+                  transition: { duration: 0.25, ease: silkyEase },
+                }}
+                className="group flex items-center gap-3.5 rounded-xl border border-slate-100 bg-white px-5 py-4 shadow-2xs transition-colors duration-250 hover:border-emerald-200 hover:shadow-sm"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-green/10 transition-colors duration-300 group-hover:bg-accent-green">
                   <svg
@@ -208,57 +307,92 @@ function ServiceCityPage() {
                 <span className="pt-1 text-base leading-relaxed text-[#6B7280]">
                   {benefit}
                 </span>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Section 3: Technologies We Use (Pills Strip) */}
       <section className="bg-white pt-4 pb-7 lg:pt-5 lg:pb-8">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="text-center"
+          >
             <p className="text-sm font-bold tracking-widest text-blue-600 uppercase">
               TECHNOLOGIES WE USE
             </p>
             <h2 className="mt-1.5 text-2xl font-semibold text-heading md:text-2xl">
               Our Tech Stack
             </h2>
-          </div>
+          </motion.div>
 
-          <div className="mx-auto mt-7 grid max-w-[260px] grid-cols-2 justify-items-center gap-2.5 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="mx-auto mt-7 grid max-w-[260px] grid-cols-2 justify-items-center gap-2.5 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-3"
+          >
             {techStack.map((tech) => (
-              <div
+              <motion.div
                 key={tech.id}
-                className="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-4.5 py-2.5 text-[13px] font-semibold text-heading shadow-2xs last:odd:col-span-2"
+                variants={smoothCard}
+                whileHover={{
+                  y: -3,
+                  scale: 1.03,
+                  transition: { duration: 0.25, ease: silkyEase },
+                }}
+                className="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-4.5 py-2.5 text-[13px] font-semibold text-heading shadow-2xs transition-shadow hover:shadow-sm last:odd:col-span-2"
               >
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-50 text-blue-600">
                   <Icon name={tech.icon} className="h-3.5 w-3.5" />
                 </span>
                 <span>{tech.label}</span>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Section 4: Use Cases (5-Column Cards) */}
       <section className="bg-slate-50/70 pt-7 pb-8 lg:pt-8 lg:pb-10">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="text-center"
+          >
             <p className="text-sm font-bold tracking-widest text-blue-600 uppercase">
               USE CASES
             </p>
             <h2 className="mt-1.5 text-2xl font-semibold text-heading md:text-2xl">
               Applications of {serviceName}
             </h2>
-          </div>
+          </motion.div>
 
-          <div className="mx-auto mt-8 grid max-w-[1366px] grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-5">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="mx-auto mt-8 grid max-w-[1366px] grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-5"
+          >
             {useCases.map((item) => (
-              <article
+              <motion.article
                 key={item.id}
-                className="group flex min-h-[236px] flex-col justify-between rounded-xl border border-slate-100 bg-white p-[21px] shadow-2xs transition hover:-translate-y-0.5 hover:shadow-md"
+                variants={smoothCard}
+                whileHover={{
+                  y: -5,
+                  transition: { duration: 0.35, ease: silkyEase },
+                }}
+                className="group flex min-h-[236px] flex-col justify-between rounded-xl border border-slate-100 bg-white p-[21px] shadow-2xs transition-shadow duration-300 hover:shadow-md"
               >
                 <div>
                   <div className="flex items-start justify-between">
@@ -294,31 +428,44 @@ function ServiceCityPage() {
                 <span className="mt-4 text-xs font-semibold text-slate-300">
                   {item.num}
                 </span>
-              </article>
+              </motion.article>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Section 5: Frequently Asked Questions */}
       <section className="bg-white pt-5 pb-10 lg:pt-6 lg:pb-12">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="text-center"
+          >
             <p className="text-sm font-bold tracking-widest text-blue-600 uppercase">
               FAQS
             </p>
             <h2 className="mt-1.5 text-2xl font-semibold text-heading md:text-2xl">
               Frequently Asked Questions
             </h2>
-          </div>
+          </motion.div>
 
-          <div className="mx-auto mt-8 max-w-3xl space-y-3">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="mx-auto mt-8 max-w-3xl space-y-3"
+          >
             {faqs.map((faq) => {
               const isOpen = openFaqId === faq.id;
               return (
-                <div
+                <motion.div
                   key={faq.id}
-                  className={`overflow-hidden rounded-xl border transition ${
+                  variants={smoothCard}
+                  className={`overflow-hidden rounded-xl border transition-colors duration-250 ${
                     isOpen
                       ? 'border-blue-200 bg-blue-50/40'
                       : 'border-slate-200 bg-white'
@@ -338,14 +485,14 @@ function ServiceCityPage() {
                       {faq.question}
                     </span>
                     <span
-                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition ${
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors ${
                         isOpen
                           ? 'bg-blue-600 text-white'
                           : 'bg-slate-100 text-brand-muted'
                       }`}
                     >
                       <svg
-                        className={`h-4 w-4 transition-transform ${
+                        className={`h-4 w-4 transition-transform duration-300 ${
                           isOpen ? 'rotate-180' : ''
                         }`}
                         fill="none"
@@ -363,24 +510,48 @@ function ServiceCityPage() {
                     </span>
                   </button>
 
-                  {isOpen && (
-                    <div className="px-5 pb-4.5 text-[15px] leading-relaxed text-brand-muted">
-                      {faq.answer}
-                    </div>
-                  )}
-                </div>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: silkyEase }}
+                        className="overflow-hidden"
+                      >
+                        <div className="px-5 pb-4.5 text-[15px] leading-relaxed text-brand-muted">
+                          {faq.answer}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
               );
             })}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Section 6: Bottom Gradient CTA Banner */}
       <section className="bg-white pt-4 pb-14">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-emerald-500 p-6 text-white shadow-lg lg:flex-row lg:items-center lg:gap-5 lg:p-5">
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.985 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={viewportConfig}
+            transition={{ duration: 0.8, ease: silkyEase }}
+            className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-emerald-500 p-6 text-white shadow-lg lg:flex-row lg:items-center lg:gap-5 lg:p-5"
+          >
             <div className="flex items-start gap-4">
-              <div className="hidden h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur-sm lg:flex">
+              <motion.div
+                animate={{ y: [0, -4, 0] }}
+                transition={{
+                  duration: 4.2,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+                className="hidden h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur-sm lg:flex"
+              >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"
@@ -400,7 +571,7 @@ function ServiceCityPage() {
                   <path d="M4 17v2" />
                   <path d="M5 18H3" />
                 </svg>
-              </div>
+              </motion.div>
               <div>
                 <h2 className="max-w-[580px] text-xl font-bold sm:text-2xl">
                   {cta.title}
@@ -412,21 +583,31 @@ function ServiceCityPage() {
             </div>
 
             <div className="flex w-full flex-col items-center gap-3 lg:w-auto lg:shrink-0">
-              <Link
-                to="/portfolio"
-                className="inline-flex w-full items-center justify-center rounded-full border border-white/70 px-7 py-2.5 text-[15px] font-semibold text-white transition hover:bg-white/10 lg:w-auto lg:py-2"
+              <motion.div
+                whileHover={{ scale: 1.03, y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.25, ease: silkyEase }}
+                className="w-full lg:w-auto"
               >
-                {cta.secondaryCta}
-              </Link>
-              <a
+                <Link
+                  to="/portfolio"
+                  className="inline-flex w-full items-center justify-center rounded-full border border-white/70 px-7 py-2.5 text-[15px] font-semibold text-white transition hover:bg-white/10 lg:w-auto lg:py-2"
+                >
+                  {cta.secondaryCta}
+                </Link>
+              </motion.div>
+              <motion.a
+                whileHover={{ scale: 1.03, y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.25, ease: silkyEase }}
                 href={mailtoHref}
                 className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-blue-500/40 bg-white px-7 py-2.5 text-[15px] font-semibold text-blue-600 shadow-sm transition hover:bg-blue-50 lg:w-auto lg:py-2"
               >
                 {cta.primaryCta}
                 <Icon name="arrowRight" className="h-4 w-4" />
-              </a>
+              </motion.a>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
     </div>

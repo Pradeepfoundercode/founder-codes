@@ -1,6 +1,12 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
 import Breadcrumb from '../components/common/Breadcrumb';
 import Icon from '../components/common/Icon';
+import contactMail from '../assets/contactMail.png';
+import contactTely from '../assets/contactTely.png';
 import {
   CONTACT_HERO,
   CONTACT_SERVICES_OPTIONS,
@@ -10,6 +16,55 @@ import {
   SUPPORT_TEAM_IMAGE,
   WHY_CONTACT_POINTS,
 } from '../constants/contactData';
+
+const smoothEase = [0.22, 1, 0.36, 1];
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 20 },
+  visible: (delay = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, delay, ease: smoothEase },
+  }),
+};
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.06,
+    },
+  },
+};
+
+const cardItem = {
+  hidden: { opacity: 0, y: 20, scale: 0.98 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.65, ease: smoothEase },
+  },
+};
+
+const viewportConfig = { once: true, amount: 0.12 };
+
+const contactSchema = z.object({
+  name: z.string().trim().min(2, 'Please enter your name'),
+  email: z.string().trim().email('Please enter a valid email address'),
+  phone: z
+    .string()
+    .trim()
+    .optional()
+    .refine((val) => !val || /^[+\d\s()-]{7,18}$/.test(val), {
+      message: 'Please enter a valid phone number',
+    }),
+  company: z.string().trim().optional(),
+  service: z.string().optional(),
+  message: z.string().trim().min(10, 'Message must be at least 10 characters'),
+});
 
 const INITIAL_FORM = {
   name: '',
@@ -21,20 +76,23 @@ const INITIAL_FORM = {
 };
 
 function Contact() {
-  const [form, setForm] = useState(INITIAL_FORM);
   const [submitted, setSubmitted] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-  };
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(contactSchema),
+    defaultValues: INITIAL_FORM,
+  });
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const onSubmit = () => {
     setSubmitted(true);
-    setForm(INITIAL_FORM);
+    reset();
   };
 
   const handleNewsletter = (e) => {
@@ -47,39 +105,60 @@ function Contact() {
   return (
     <div className="bg-white">
       {/* Breadcrumb */}
-      <Breadcrumb current="Contact Us" className="pt-0.5" />
+      <Breadcrumb current="Contact Us" className="pt-8" />
 
       {/* Hero + Send Us a Message Form */}
-      <section className="bg-gradient-to-b from-slate-50/60 to-white pt-1 pb-14 lg:pb-16">
+      <section className="bg-gradient-to-b from-slate-50/60 to-white pt-0 pb-12 lg:pb-14">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
             {/* Left Info */}
             <div className="lg:col-span-6">
-              <h1 className="text-3xl font-bold tracking-tight text-heading sm:text-4xl lg:text-[42px] lg:leading-tight">
+              <motion.h1
+                variants={fadeUp}
+                initial="hidden"
+                animate="visible"
+                custom={0.08}
+                className=" text-[40px] leading-[1.15] font-semibold tracking-tight text-heading md:text-3xl lg:text-[2.75rem] lg:py-5"
+              >
                 {CONTACT_HERO.titleLine1}
                 <span className="block text-accent-green">
                   {CONTACT_HERO.titleHighlight}
                 </span>
-              </h1>
+              </motion.h1>
 
-              <p className="mt-4 max-w-lg text-sm leading-relaxed text-brand-muted sm:text-[15px]">
+              <motion.p
+                variants={fadeUp}
+                initial="hidden"
+                animate="visible"
+                custom={0.2}
+                className="max-w-lg text-[16px] leading-relaxed text-text-gray"
+              >
                 {CONTACT_HERO.subtitle}
-              </p>
+              </motion.p>
 
-              <div className="mt-8 grid max-w-lg grid-cols-1 gap-5 sm:grid-cols-2">
+              <motion.div
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
+                className="mt-8 grid max-w-lg grid-cols-1 gap-5 sm:grid-cols-2"
+              >
                 {CONTACT_HERO.quickInfo.map((info) => (
-                  <div key={info.id} className="flex items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600">
-                      <Icon name={info.icon} className="h-5 w-5" />
+                  <motion.div
+                    key={info.id}
+                    variants={cardItem}
+                    className="flex items-start gap-3"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full  text-blue-600">
+                      <Icon name={info.icon} className="h-9 w-9" />
                     </span>
                     <div>
-                      <p className="text-xs font-bold text-heading">
+                      <p className="text-[14px] font-semibold text-heading">
                         {info.label}
                       </p>
                       {info.href ? (
                         <a
                           href={info.href}
-                          className="mt-0.5 block text-xs font-semibold text-blue-600 hover:underline"
+                          className="mt-0.5 block text-[14px] font-semibold text-blue-600 hover:underline"
                         >
                           {info.value}
                         </a>
@@ -89,13 +168,19 @@ function Contact() {
                         </p>
                       )}
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
-              </div>
+              </motion.div>
             </div>
 
             {/* Right Form Card */}
-            <div id="contact-form" className="lg:col-span-6">
+            <motion.div
+              id="contact-form"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.15, ease: smoothEase }}
+              className="lg:col-span-6 lg:-mt-12"
+            >
               <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-md sm:p-7">
                 <h2 className="text-lg font-bold text-heading">
                   Send Us a Message
@@ -108,50 +193,63 @@ function Contact() {
                   </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="mt-4 space-y-3.5">
+                <form
+                  onSubmit={handleSubmit(onSubmit)}
+                  noValidate
+                  className="mt-4 space-y-3.5"
+                >
                   <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                    <div>
+                      <input
+                        type="text"
+                        placeholder="Your Name"
+                        {...register('name')}
+                        className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs text-heading placeholder-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none sm:text-sm"
+                      />
+                      {errors.name && (
+                        <p className="mt-1 text-xs text-red-500">
+                          {errors.name.message}
+                        </p>
+                      )}
+                    </div>
+                    <div>
+                      <input
+                        type="email"
+                        placeholder="Your Email"
+                        {...register('email')}
+                        className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs text-heading placeholder-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none sm:text-sm"
+                      />
+                      {errors.email && (
+                        <p className="mt-1 text-xs text-red-500">
+                          {errors.email.message}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div>
                     <input
-                      type="text"
-                      name="name"
-                      required
-                      value={form.name}
-                      onChange={handleChange}
-                      placeholder="Your Name"
+                      type="tel"
+                      placeholder="Phone Number"
+                      {...register('phone')}
                       className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs text-heading placeholder-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none sm:text-sm"
                     />
-                    <input
-                      type="email"
-                      name="email"
-                      required
-                      value={form.email}
-                      onChange={handleChange}
-                      placeholder="Your Email"
-                      className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs text-heading placeholder-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none sm:text-sm"
-                    />
+                    {errors.phone && (
+                      <p className="mt-1 text-xs text-red-500">
+                        {errors.phone.message}
+                      </p>
+                    )}
                   </div>
 
                   <input
-                    type="tel"
-                    name="phone"
-                    value={form.phone}
-                    onChange={handleChange}
-                    placeholder="Phone Number"
-                    className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs text-heading placeholder-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none sm:text-sm"
-                  />
-
-                  <input
                     type="text"
-                    name="company"
-                    value={form.company}
-                    onChange={handleChange}
                     placeholder="Company Name"
+                    {...register('company')}
                     className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs text-heading placeholder-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none sm:text-sm"
                   />
 
                   <select
-                    name="service"
-                    value={form.service}
-                    onChange={handleChange}
+                    {...register('service')}
                     className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs text-heading focus:border-blue-500 focus:bg-white focus:outline-none sm:text-sm"
                   >
                     <option value="">Select Service</option>
@@ -162,51 +260,69 @@ function Contact() {
                     ))}
                   </select>
 
-                  <textarea
-                    name="message"
-                    rows={3}
-                    required
-                    value={form.message}
-                    onChange={handleChange}
-                    placeholder="Your Message"
-                    className="w-full resize-none rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs text-heading placeholder-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none sm:text-sm"
-                  />
+                  <div>
+                    <textarea
+                      rows={3}
+                      placeholder="Your Message"
+                      {...register('message')}
+                      className="w-full resize-none rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs text-heading placeholder-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none sm:text-sm"
+                    />
+                    {errors.message && (
+                      <p className="mt-1 text-xs text-red-500">
+                        {errors.message.message}
+                      </p>
+                    )}
+                  </div>
 
                   <button
                     type="submit"
-                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-accent-green px-5 py-3 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-600 sm:text-sm"
+                    disabled={isSubmitting}
+                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-accent-green px-5 py-3 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-600 disabled:opacity-60 sm:text-sm"
                   >
                     <Icon name="send" className="h-4 w-4" />
                     Send Message
                   </button>
                 </form>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* We're Here to Help You */}
-      <section className="bg-slate-50/70 py-12 lg:py-14">
+      <section className="bg-slate-50/70 py-1 lg:py-2">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h2 className="text-2xl font-bold text-heading sm:text-3xl">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="text-center"
+          >
+            <h2 className="text-2xl font-bold text-heading sm:text-[30px]">
               We&apos;re Here to Help You
             </h2>
-            <p className="mt-1.5 text-xs text-brand-muted sm:text-sm">
+            <p className="mt-1.5 text-sm text-text-gray">
               Feel free to reach out to us through any of these channels.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-3"
+          >
             {HELP_CHANNELS.map((ch) => (
-              <a
+              <motion.a
                 key={ch.id}
+                variants={cardItem}
                 href={ch.href}
-                className="flex flex-col items-center rounded-2xl border border-slate-100 bg-white px-6 py-8 text-center shadow-2xs transition hover:-translate-y-0.5 hover:shadow-md"
+                className="flex flex-col items-center rounded-2xl border border-slate-100 bg-white px-6 py-7 text-center shadow-[0_2px_10px_rgba(15,23,42,0.06)] transition hover:-translate-y-0.5 hover:shadow-md"
               >
                 <span className={ch.iconColor}>
-                  <Icon name={ch.icon} className="h-7 w-7" />
+                  <Icon name={ch.icon} className="h-10 w-10" />
                 </span>
                 <h3 className="mt-4 text-sm font-bold text-heading">
                   {ch.title}
@@ -216,46 +332,74 @@ function Contact() {
                     {ch.highlight}
                   </p>
                 )}
-                <p className="mt-1 text-xs text-brand-muted">{ch.line1}</p>
-                <p className="text-xs text-brand-muted">{ch.line2}</p>
+                <p className="mt-1 text-xs text-text-gray">{ch.line1}</p>
+                <p className="text-xs text-text-gray">{ch.line2}</p>
                 {ch.line3 && (
-                  <p className="text-xs text-brand-muted">{ch.line3}</p>
+                  <p className="text-xs text-text-gray">{ch.line3}</p>
                 )}
-              </a>
+              </motion.a>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Our Office Locations */}
-      <section className="bg-white py-12 lg:py-14">
+      <section className="bg-white py-2 lg:py-4">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h2 className="text-2xl font-bold text-heading sm:text-3xl">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="text-center"
+          >
+            <h2 className="text-2xl font-bold text-heading sm:text-[30px]">
               Our Office Locations
             </h2>
-            <p className="mt-1.5 text-xs text-brand-muted sm:text-sm">
+            <p className="mt-1.5 text-sm text-text-gray">
               We have multiple offices to serve you better.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="mt-9 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
             {/* Left Office Cards */}
-            <div className="space-y-4 lg:col-span-5">
+            <motion.div
+              variants={staggerContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportConfig}
+              className="space-y-4 lg:col-span-4"
+            >
               {OFFICE_LOCATIONS.map((loc) => (
-                <article
+                <motion.article
                   key={loc.id}
-                  className="rounded-xl border border-slate-100 bg-white p-5 shadow-2xs transition hover:border-blue-200 hover:shadow-sm"
+                  variants={cardItem}
+                  className="rounded-xl border border-slate-100 bg-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.06)] transition hover:border-blue-200 hover:shadow-sm"
                 >
                   <div className="flex items-start gap-3">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600">
-                      <Icon name="mapPin" className="h-4 w-4" />
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-4 w-4"
+                        aria-hidden="true"
+                      >
+                        <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
                     </span>
                     <div>
                       <h3 className="text-sm font-bold text-heading">
                         {loc.title}
                       </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-brand-muted">
+                      <p className="mt-1.5 text-xs leading-relaxed text-text-gray">
                         {loc.address}
                       </p>
                       <p className="mt-2 text-xs font-semibold text-heading">
@@ -263,20 +407,26 @@ function Contact() {
                       </p>
                     </div>
                   </div>
-                </article>
+                </motion.article>
               ))}
-            </div>
+            </motion.div>
 
             {/* Right Office Map Illustration */}
-            <div className="lg:col-span-7">
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={viewportConfig}
+              transition={{ duration: 0.75, ease: smoothEase }}
+              className="lg:col-span-8"
+            >
               <div className="overflow-hidden rounded-2xl border border-slate-100 shadow-sm">
                 <img
                   src={OFFICE_MAP_IMAGE}
                   alt="FounderCode Office Locations in Lucknow and Noida"
-                  className="h-auto w-full object-contain"
+                  className="h-full w-full object-fill lg:h-[380px]"
                 />
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -286,40 +436,72 @@ function Contact() {
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* Left Illustration */}
-            <div className="flex justify-center lg:col-span-4">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={viewportConfig}
+              transition={{ duration: 0.7, ease: smoothEase }}
+              className="flex justify-center lg:col-span-4"
+            >
               <img
                 src={SUPPORT_TEAM_IMAGE}
                 alt="FounderCode support specialists"
                 className="max-h-56 w-auto object-contain"
               />
-            </div>
+            </motion.div>
 
             {/* Middle Checklist */}
-            <div className="lg:col-span-4">
-              <h2 className="text-xl font-bold text-heading sm:text-2xl">
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportConfig}
+              className="lg:col-span-4"
+            >
+              <h2 className="text-2xl font-bold text-heading sm:text-[28px]">
                 Why Contact FounderCode?
               </h2>
               <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {WHY_CONTACT_POINTS.map((point) => (
                   <div key={point} className="flex items-center gap-2.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-accent-green">
-                      <Icon name="check" className="h-3 w-3" />
-                    </span>
-                    <span className="text-xs font-medium text-heading">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-4 w-4 shrink-0 text-accent-green"
+                      aria-hidden="true"
+                    >
+                      <path d="M21.801 10A10 10 0 1 1 17 3.335" />
+                      <path d="m9 11 3 3L22 4" />
+                    </svg>
+                    <span className="text-xs font-medium text-text-gray sm:text-sm">
                       {point}
                     </span>
                   </div>
                 ))}
               </div>
-            </div>
+            </motion.div>
 
             {/* Right CTA Card */}
-            <div className="lg:col-span-4">
-              <div className="rounded-2xl border border-slate-100 bg-slate-50/80 p-6 shadow-2xs">
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportConfig}
+              custom={0.12}
+              className="lg:col-span-4"
+            >
+              <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.06)]">
                 <h3 className="text-base font-bold text-heading">
                   Let&apos;s discuss your idea!
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-brand-muted">
+                <p className="mt-2 text-xs leading-relaxed text-text-gray sm:text-sm">
                   Share your requirements and our experts will get back to you
                   with the best solution.
                 </p>
@@ -331,35 +513,43 @@ function Contact() {
                   <Icon name="arrowRight" className="h-3.5 w-3.5" />
                 </a>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* Stay Updated Newsletter Banner */}
-      <section className="bg-white pb-14">
+      <section className="bg-white pb-12">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-emerald-500 px-6 py-7 text-white shadow-lg sm:px-10">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-emerald-500 px-6 py-7 text-white shadow-lg sm:px-10"
+          >
             <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
               <div className="flex items-center gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/10">
-                  <Icon name="mail" className="h-5 w-5" />
-                </span>
+                <img
+                  src={contactMail}
+                  alt="Newsletter mail"
+                  className="h-14 w-14 shrink-0 object-contain"
+                />
                 <div>
-                  <h2 className="text-base font-bold sm:text-lg">
+                  <h2 className="text-lg font-extrabold sm:text-xl">
                     Stay Updated with FounderCode
                   </h2>
-                  <p className="mt-0.5 text-xs text-blue-50">
+                  <p className="mt-0.5 text-xs text-blue-50 sm:text-sm">
                     Subscribe to get the latest updates on our services, blogs,
                     and technology trends.
                   </p>
                 </div>
               </div>
 
-              <div className="flex w-full items-center gap-4 lg:w-auto">
+              <div className="flex w-full items-center gap-5 lg:w-auto">
                 <form
                   onSubmit={handleNewsletter}
-                  className="flex w-full max-w-md items-center rounded-xl bg-white p-1.5 shadow-sm lg:w-96"
+                  className="flex w-full max-w-md items-center rounded-xl bg-white p-1.5 shadow-sm lg:w-[420px]"
                 >
                   <input
                     type="email"
@@ -368,25 +558,25 @@ function Contact() {
                     onChange={(e) => setNewsletterEmail(e.target.value)}
                     placeholder="Enter your email"
                     aria-label="Email address for newsletter"
-                    className="w-full bg-transparent px-3 text-xs text-heading placeholder-slate-400 focus:outline-none sm:text-sm"
+                    className="w-full bg-transparent px-3.5 text-xs text-heading placeholder-slate-400 focus:outline-none sm:text-sm"
                   />
                   <button
                     type="submit"
-                    className="shrink-0 cursor-pointer rounded-lg bg-accent-green px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-600"
+                    className="shrink-0 cursor-pointer rounded-lg bg-accent-green px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-emerald-600 sm:text-sm"
                   >
                     {subscribed ? 'Subscribed' : 'Subscribe'}
                   </button>
                 </form>
 
-                <span
-                  className="hidden shrink-0 text-white/75 sm:inline-flex"
+                <img
+                  src={contactTely}
+                  alt=""
                   aria-hidden="true"
-                >
-                  <Icon name="send" className="h-10 w-10" />
-                </span>
+                  className="hidden h-16 w-auto shrink-0 object-contain sm:block"
+                />
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
     </div>

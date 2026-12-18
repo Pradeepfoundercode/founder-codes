@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+import { animate, motion, useInView } from 'framer-motion';
 import Breadcrumb from '../components/common/Breadcrumb';
 import Icon from '../components/common/Icon';
 import {
@@ -9,22 +11,118 @@ import {
   LEGAL_EXPERTS,
 } from '../constants/expertsData';
 
+const silkyEase = [0.16, 1, 0.3, 1];
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 22 },
+  visible: (delay = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.85, delay, ease: silkyEase },
+  }),
+};
+
+const fadeRight = {
+  hidden: { opacity: 0, x: 44 },
+  visible: (delay = 0) => ({
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.95, delay, ease: silkyEase },
+  }),
+};
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.06,
+    },
+  },
+};
+
+const smoothCard = {
+  hidden: { opacity: 0, y: 22, scale: 0.985 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.75, ease: silkyEase },
+  },
+};
+
+const viewportConfig = { once: true, amount: 0.12 };
+
+function AnimatedStatValue({ value }) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const strValue = String(value);
+  const match = strValue.match(/^([^0-9]*)(\d+(?:\.\d+)?)(.*)$/);
+
+  useEffect(() => {
+    if (!isInView || !match || !ref.current) return;
+
+    const [, prefix, numStr, suffix] = match;
+    const target = parseFloat(numStr);
+    const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
+
+    const controls = animate(0, target, {
+      duration: 2.1,
+      ease: silkyEase,
+      onUpdate: (latest) => {
+        if (ref.current) {
+          ref.current.textContent = `${prefix}${latest.toFixed(decimals)}${suffix}`;
+        }
+      },
+    });
+
+    return () => controls.stop();
+  }, [isInView, strValue]);
+
+  if (!match) {
+    return <span>{value}</span>;
+  }
+
+  return (
+    <span ref={ref}>
+      {match[1]}0{match[3]}
+    </span>
+  );
+}
+
 function Experts() {
   return (
-    <>
-      {/* Breadcrumb */}
-      <Breadcrumb current="Experts" />
+    <div className="overflow-x-clip">
+      <motion.div
+        initial={{ opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: silkyEase }}
+      >
+        <Breadcrumb current="Experts" />
+      </motion.div>
 
-      {/* Hero Section */}
       <section className="bg-gradient-to-b from-slate-50/60 to-white pt-3 pb-10 lg:pt-4 lg:pb-12">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[33px]">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6 lg:pt-3 lg:pl-[2px]">
-              <p className="text-xs font-bold tracking-[0.14em] text-accent-green uppercase">
+              <motion.p
+                variants={fadeUp}
+                initial="hidden"
+                animate="visible"
+                custom={0.04}
+                className="text-xs font-bold tracking-[0.14em] text-accent-green uppercase"
+              >
                 {EXPERTS_HERO.eyebrow}
-              </p>
+              </motion.p>
 
-              <h1 className="mt-2.5 mb-5 text-3xl leading-[1.05] font-semibold text-heading md:text-4xl lg:text-[40px]">
+              <motion.h1
+                variants={fadeUp}
+                initial="hidden"
+                animate="visible"
+                custom={0.14}
+                className="mt-2.5 mb-5 text-3xl leading-[1.05] font-semibold text-heading md:text-4xl lg:text-[40px]"
+              >
                 {EXPERTS_HERO.titleLine1}
                 <br />
                 <span className="text-accent-green">
@@ -32,24 +130,42 @@ function Experts() {
                 </span>
                 <br />
                 {EXPERTS_HERO.titleLine3}
-              </h1>
+              </motion.h1>
 
-              <p className="max-w-lg text-[16px] leading-relaxed text-brand-muted">
+              <motion.p
+                variants={fadeUp}
+                initial="hidden"
+                animate="visible"
+                custom={0.25}
+                className="max-w-lg text-[16px] leading-relaxed text-brand-muted"
+              >
                 {EXPERTS_HERO.subtitle}
-              </p>
+              </motion.p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <a
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                animate="visible"
+                custom={0.36}
+                className="mt-6 flex flex-wrap items-center gap-3"
+              >
+                <motion.a
+                  whileHover={{ scale: 1.03, y: -1 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.3, ease: silkyEase }}
                   href="#mentors"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-[26px] py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-[26px] py-3 text-sm font-semibold text-white shadow-sm transition-colors duration-300 hover:bg-blue-700"
                 >
                   <Icon name="users" className="h-4 w-4" />
                   <span>{EXPERTS_HERO.primaryCta}</span>
-                </a>
+                </motion.a>
 
-                <a
+                <motion.a
+                  whileHover={{ scale: 1.03, y: -1 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.3, ease: silkyEase }}
                   href="#contact"
-                  className="inline-flex items-center gap-2 rounded-lg border-2 border-[#2563EB] bg-white px-[26px] py-3 text-sm font-semibold text-[#2563EB] transition hover:bg-[#2563EB] hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-lg border-2 border-[#2563EB] bg-white px-[26px] py-3 text-sm font-semibold text-[#2563EB] transition-colors duration-300 hover:bg-[#2563EB] hover:text-white"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -70,119 +186,190 @@ function Experts() {
                     <path d="M3 10h18" />
                   </svg>
                   <span>{EXPERTS_HERO.secondaryCta}</span>
-                </a>
-              </div>
+                </motion.a>
+              </motion.div>
             </div>
 
-            <div className="relative lg:col-span-6 lg:-mt-7">
-              <img
-                src={EXPERTS_HERO.heroImage}
-                alt="FounderCode leadership, advisors and legal experts"
-                className="w-full rounded-2xl object-contain lg:scale-105"
-              />
+            <div className="relative hidden lg:col-span-6 lg:-mt-7 lg:block">
+  <motion.div
+    variants={fadeRight}
+    initial="hidden"
+    animate="visible"
+    custom={0.16}
+  >
+    <motion.img
+      initial={{ scale: 1.04 }}
+      animate={{ scale: 1 }}
+      transition={{ duration: 1.15, delay: 0.16, ease: silkyEase }}
+      src={EXPERTS_HERO.heroImage}
+      alt="FounderCode leadership, advisors and legal experts"
+      className="w-full rounded-2xl object-contain lg:scale-105"
+    />
+  </motion.div>
 
-              {/* Floating Card 1: Innovation Driven */}
-              <div className="absolute -top-2 left-[58%] hidden -translate-x-1/4 items-center gap-2.5 rounded-xl border border-slate-100 bg-white px-3.5 py-2 shadow-md sm:flex">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-50">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-4 w-4 text-blue-600"
-                    aria-hidden="true"
-                  >
-                    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
-                    <path d="M9 18h6" />
-                    <path d="M10 22h4" />
-                  </svg>
-                </div>
-                <span className="text-xs leading-tight font-bold text-heading">
-                  Innovation
-                  <br />
-                  Driven
-                </span>
-              </div>
+  <motion.div
+    initial={{ opacity: 0, x: 24 }}
+    animate={{ opacity: 1, x: 0, y: [0, -5, 0] }}
+    transition={{
+      opacity: { duration: 0.7, delay: 0.5 },
+      x: { duration: 0.7, delay: 0.5, ease: silkyEase },
+      y: {
+        duration: 4.5,
+        repeat: Infinity,
+        ease: 'easeInOut',
+        delay: 1.2,
+      },
+    }}
+    className="absolute -top-2 left-[58%] hidden -translate-x-1/4 items-center gap-2.5 rounded-xl border border-slate-100 bg-white px-3.5 py-2 shadow-md sm:flex"
+  >
+    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-50">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-4 w-4 text-blue-600"
+        aria-hidden="true"
+      >
+        <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+        <path d="M9 18h6" />
+        <path d="M10 22h4" />
+      </svg>
+    </div>
+    <span className="text-xs leading-tight font-bold text-heading">
+      Innovation
+      <br />
+      Driven
+    </span>
+  </motion.div>
 
-              {/* Floating Card 2: Expert Guidance */}
-              <div className="absolute top-1/2 -left-2 hidden -translate-y-1/2 items-center gap-2.5 rounded-xl border border-slate-100 bg-white px-3.5 py-2 shadow-md sm:flex">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-50">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-4 w-4 text-accent-green"
-                    aria-hidden="true"
-                  >
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                  </svg>
-                </div>
-                <span className="text-xs leading-tight font-bold text-heading">
-                  Expert
-                  <br />
-                  Guidance
-                </span>
-              </div>
+  <motion.div
+    initial={{ opacity: 0, x: -24 }}
+    animate={{ opacity: 1, x: 0, y: [0, 5, 0] }}
+    transition={{
+      opacity: { duration: 0.7, delay: 0.62 },
+      x: { duration: 0.7, delay: 0.62, ease: silkyEase },
+      y: {
+        duration: 5,
+        repeat: Infinity,
+        ease: 'easeInOut',
+        delay: 1.35,
+      },
+    }}
+    className="absolute top-1/2 -left-2 hidden -translate-y-1/2 items-center gap-2.5 rounded-xl border border-slate-100 bg-white px-3.5 py-2 shadow-md sm:flex"
+  >
+    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-50">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-4 w-4 text-accent-green"
+        aria-hidden="true"
+      >
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      </svg>
+    </div>
+    <span className="text-xs leading-tight font-bold text-heading">
+      Expert
+      <br />
+      Guidance
+    </span>
+  </motion.div>
 
-              {/* Floating Card 3: Trusted Partnership */}
-              <div className="absolute right-4 bottom-3 hidden items-center gap-2.5 rounded-xl border border-slate-100 bg-white px-3.5 py-2 shadow-md sm:flex">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-50">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-4 w-4 text-blue-500"
-                    aria-hidden="true"
-                  >
-                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
-                  </svg>
-                </div>
-                <span className="text-xs leading-tight font-bold text-heading">
-                  Trusted
-                  <br />
-                  Partnership
-                </span>
-              </div>
-            </div>
+  <motion.div
+    initial={{ opacity: 0, x: 24 }}
+    animate={{ opacity: 1, x: 0, y: [0, -4, 0] }}
+    transition={{
+      opacity: { duration: 0.7, delay: 0.74 },
+      x: { duration: 0.7, delay: 0.74, ease: silkyEase },
+      y: {
+        duration: 4.8,
+        repeat: Infinity,
+        ease: 'easeInOut',
+        delay: 1.5,
+      },
+    }}
+    className="absolute right-4 bottom-3 hidden items-center gap-2.5 rounded-xl border border-slate-100 bg-white px-3.5 py-2 shadow-md sm:flex"
+  >
+    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-50">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-4 w-4 text-blue-500"
+        aria-hidden="true"
+      >
+        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+      </svg>
+    </div>
+    <span className="text-xs leading-tight font-bold text-heading">
+      Trusted
+      <br />
+      Partnership
+    </span>
+  </motion.div>
+</div>
           </div>
         </div>
       </section>
 
-      {/* Industry Mentors & Advisors */}
-      <section id="mentors" className="bg-slate-50/50 ">
+      <section id="mentors" className="bg-slate-50/50">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h2 className="text-2xl font-bold text-heading sm:text-3xl">
+            <motion.h2
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportConfig}
+              className="text-2xl font-bold text-heading sm:text-3xl"
+            >
               Industry Mentors &amp; Advisors
-            </h2>
-            <div className="mx-auto mt-2.5 h-1 w-14 rounded-full bg-accent-green" />
+            </motion.h2>
+            <motion.div
+              initial={{ scaleX: 0, opacity: 0 }}
+              whileInView={{ scaleX: 1, opacity: 1 }}
+              viewport={viewportConfig}
+              transition={{ duration: 0.65, delay: 0.15, ease: silkyEase }}
+              className="mx-auto mt-2.5 h-1 w-14 origin-center rounded-full bg-accent-green"
+            />
           </div>
 
-          <div className="mx-auto mt-8 grid max-w-7xl grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="mx-auto mt-8 flex max-w-7xl snap-x snap-mandatory gap-3.5 overflow-x-auto pb-3 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-6 lg:overflow-visible lg:pb-0"
+          >
             {INDUSTRY_MENTORS.map((mentor) => (
-              <article
+              <motion.article
                 key={mentor.id}
-                className="relative flex flex-col items-center justify-between rounded-2xl border border-slate-100 bg-white px-3.5 py-4 text-center shadow-[0_2px_10px_rgba(15,23,42,0.06)] transition hover:-translate-y-0.5 hover:shadow-md"
+                variants={smoothCard}
+                whileHover={{
+                  y: -5,
+                  transition: { duration: 0.35, ease: silkyEase },
+                }}
+                className="relative flex w-[72%] shrink-0 snap-start flex-col items-center justify-between rounded-2xl border border-slate-100 bg-white px-3.5 py-4 text-center shadow-[0_2px_10px_rgba(15,23,42,0.06)] transition-shadow duration-300 hover:shadow-md sm:w-[44%] md:w-[30%] lg:w-auto lg:shrink"
               >
                 <span
                   className="absolute top-3 right-3 flex h-6 w-6 items-center justify-center rounded-full bg-accent-green/15 text-accent-green"
@@ -233,27 +420,49 @@ function Experts() {
                     />
                   ))}
                 </div>
-              </article>
+              </motion.article>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Legal & Compliance Experts */}
       <section className="bg-white py-8">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-5 lg:px-4">
           <div className="text-center">
-            <h2 className="text-2xl font-bold text-heading sm:text-3xl">
+            <motion.h2
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportConfig}
+              className="text-2xl font-bold text-heading sm:text-3xl"
+            >
               Legal &amp; Compliance Experts
-            </h2>
-            <div className="mx-auto mt-2.5 h-1 w-14 rounded-full bg-accent-green" />
+            </motion.h2>
+            <motion.div
+              initial={{ scaleX: 0, opacity: 0 }}
+              whileInView={{ scaleX: 1, opacity: 1 }}
+              viewport={viewportConfig}
+              transition={{ duration: 0.65, delay: 0.15, ease: silkyEase }}
+              className="mx-auto mt-2.5 h-1 w-14 origin-center rounded-full bg-accent-green"
+            />
           </div>
 
-          <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-3"
+          >
             {LEGAL_EXPERTS.map((expert) => (
-              <article
+              <motion.article
                 key={expert.id}
-                className="relative flex flex-col items-start gap-4 rounded-2xl border border-slate-100 bg-white px-4 py-6 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md sm:flex-row"
+                variants={smoothCard}
+                whileHover={{
+                  y: -5,
+                  transition: { duration: 0.35, ease: silkyEase },
+                }}
+                className="relative flex flex-col items-start gap-4 rounded-2xl border border-slate-100 bg-white px-4 py-6 shadow-xs transition-shadow duration-300 hover:shadow-md sm:flex-row"
               >
                 <span
                   className={`absolute top-3 left-3 z-10 flex h-8 w-8 items-center justify-center rounded-md text-white shadow-xs ${expert.badgeBg}`}
@@ -306,29 +515,53 @@ function Experts() {
                     ))}
                   </ul>
                 </div>
-              </article>
+              </motion.article>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Our Expertise Network */}
       <section className="bg-[#f8fafc]">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 lg:py-4">
           <div className="text-center">
-            <h2 className="text-2xl font-bold text-heading sm:text-3xl">
+            <motion.h2
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportConfig}
+              className="text-2xl font-bold text-heading sm:text-3xl"
+            >
               Our Expertise Network
-            </h2>
-            <div className="mx-auto mt-2.5 h-1 w-14 rounded-full bg-accent-green" />
+            </motion.h2>
+            <motion.div
+              initial={{ scaleX: 0, opacity: 0 }}
+              whileInView={{ scaleX: 1, opacity: 1 }}
+              viewport={viewportConfig}
+              transition={{ duration: 0.65, delay: 0.15, ease: silkyEase }}
+              className="mx-auto mt-2.5 h-1 w-14 origin-center rounded-full bg-accent-green"
+            />
           </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8"
+          >
             {EXPERTISE_NETWORK.map((item) => (
-              <div
+              <motion.div
                 key={item.id}
-                className="flex flex-col items-center justify-center rounded-xl border border-slate-100 bg-white px-3 py-5 text-center shadow-[0_2px_8px_rgba(15,23,42,0.05)] transition hover:-translate-y-0.5 hover:border-blue-100 hover:shadow-sm"
+                variants={smoothCard}
+                whileHover={{
+                  y: -4,
+                  transition: { duration: 0.3, ease: silkyEase },
+                }}
+                className="flex flex-col items-center justify-center rounded-xl border border-slate-100 bg-white px-3 py-5 text-center shadow-[0_2px_8px_rgba(15,23,42,0.05)] transition-colors duration-300 hover:border-blue-100 hover:shadow-sm"
               >
-                <img
+                <motion.img
+                  whileHover={{ scale: 1.08 }}
+                  transition={{ duration: 0.3, ease: silkyEase }}
                   src={item.iconImg}
                   alt={item.title}
                   className="h-10 w-10 object-contain"
@@ -337,25 +570,46 @@ function Experts() {
                 <span className="mt-3 text-xs font-semibold text-black">
                   {item.title}
                 </span>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Why Clients Trust FounderCode & 2x2 Stats */}
       <section className="bg-white py-8 lg:py-8">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-2">
-            {/* Left Trust Card */}
-            <div className="relative h-full overflow-hidden rounded-2xl border border-slate-100 bg-[#f4f7fe] p-6 sm:min-h-[276px] sm:p-4">
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportConfig}
+              className="relative h-full overflow-hidden rounded-2xl border border-slate-100 bg-[#f4f7fe] p-6 sm:min-h-[276px] sm:p-4"
+            >
               <h2 className="relative z-10 mb-2 text-2xl font-bold text-heading md:text-3xl">
                 {EXPERTS_TRUST.title}
               </h2>
 
-              <ul className="relative z-10 space-y-3">
+              <motion.ul
+                variants={staggerContainer}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportConfig}
+                className="relative z-10 space-y-3"
+              >
                 {EXPERTS_TRUST.points.map((point) => (
-                  <li key={point} className="flex items-center gap-2">
+                  <motion.li
+                    key={point}
+                    variants={{
+                      hidden: { opacity: 0, x: -14 },
+                      visible: {
+                        opacity: 1,
+                        x: 0,
+                        transition: { duration: 0.6, ease: silkyEase },
+                      },
+                    }}
+                    className="flex items-center gap-2"
+                  >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="24"
@@ -375,24 +629,40 @@ function Experts() {
                     <span className="text-sm font-medium text-text-gray">
                       {point}
                     </span>
-                  </li>
+                  </motion.li>
                 ))}
-              </ul>
+              </motion.ul>
 
-              <img
+              <motion.img
+                animate={{ y: [0, -5, 0] }}
+                transition={{
+                  duration: 5,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
                 src={EXPERTS_TRUST.illustration}
                 alt="Why clients trust FounderCode"
                 className="pointer-events-none mt-4 ml-auto block h-36 w-auto object-contain mix-blend-multiply sm:absolute sm:right-0 sm:bottom-0 sm:mt-0 sm:h-[175px]"
                 loading="lazy"
               />
-            </div>
+            </motion.div>
 
-            {/* Right 2x2 Stats */}
-            <div className="grid h-full grid-cols-1 gap-4 rounded-2xl bg-[#f4f7fe] p-5 sm:grid-cols-2">
+            <motion.div
+              variants={staggerContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportConfig}
+              className="grid h-full grid-cols-1 gap-4 rounded-2xl bg-[#f4f7fe] p-5 sm:grid-cols-2"
+            >
               {EXPERTS_TRUST.stats.map((stat) => (
-                <div
+                <motion.div
                   key={stat.id}
-                  className="flex items-center gap-4 rounded-xl border border-slate-100 bg-white px-5 py-6 shadow-[0_2px_10px_rgba(15,23,42,0.05)] transition hover:shadow-md"
+                  variants={smoothCard}
+                  whileHover={{
+                    y: -4,
+                    transition: { duration: 0.35, ease: silkyEase },
+                  }}
+                  className="flex items-center gap-4 rounded-xl border border-slate-100 bg-white px-5 py-6 shadow-[0_2px_10px_rgba(15,23,42,0.05)] transition-shadow duration-300 hover:shadow-md"
                 >
                   <div
                     className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${stat.circleClass}`}
@@ -401,85 +671,106 @@ function Experts() {
                   </div>
                   <div>
                     <p className="text-2xl font-extrabold text-heading">
-                      {stat.value}
+                      <AnimatedStatValue value={stat.value} />
                     </p>
                     <p className="text-xs font-medium text-brand-muted">
                       {stat.label}
                     </p>
                   </div>
-                </div>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Bottom Blue CTA Banner */}
       <section id="contact" className="bg-white pb-10">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-2xl bg-[radial-gradient(ellipse_85%_120%_at_95%_100%,#e3eeff_0%,#93bbfc_22%,#3a76f4_48%,#1d63ed_75%)] px-6 py-9 text-white shadow-lg sm:px-10">
-            <div
-              className="pointer-events-none absolute -bottom-16 left-[43%] h-44 w-44 rounded-full bg-white/[0.03]"
+  <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+    <motion.div
+      initial={{ opacity: 0, y: 24, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={viewportConfig}
+      transition={{ duration: 0.8, ease: silkyEase }}
+      className="relative overflow-hidden rounded-2xl bg-[radial-gradient(ellipse_85%_120%_at_95%_100%,#e3eeff_0%,#93bbfc_22%,#3a76f4_48%,#1d63ed_75%)] px-6 py-5 text-white shadow-lg sm:px-10 sm:py-6"
+    >
+      <div
+        className="pointer-events-none absolute -bottom-16 left-[43%] h-44 w-44 rounded-full bg-white/[0.03]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -top-12 -right-8 h-52 w-52 rounded-full bg-white/[0.03]"
+        aria-hidden="true"
+      />
+      <div className="relative z-10 grid grid-cols-1 items-center gap-5 lg:grid-cols-12">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportConfig}
+          custom={0.08}
+          className="lg:col-span-5"
+        >
+          <h2 className="text-xl font-extrabold sm:text-2xl">
+            {EXPERTS_CTA.title}
+          </h2>
+          <p className="mt-1 text-sm text-blue-100">
+            {EXPERTS_CTA.subtitle}
+          </p>
+        </motion.div>
+
+        <div className="flex justify-start lg:col-span-3 lg:justify-center">
+          <motion.a
+            whileHover={{ scale: 1.04, y: -2 }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ duration: 0.25, ease: silkyEase }}
+            href="tel:+917705015444"
+            className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-blue-600 shadow-sm transition-colors duration-250 hover:bg-blue-50"
+          >
+            <span>{EXPERTS_CTA.ctaLabel}</span>
+            <Icon name="arrowRight" className="h-4 w-4" />
+          </motion.a>
+        </div>
+
+        <div className="flex items-center justify-between gap-4 lg:col-span-4">
+          <div className="flex items-center gap-4">
+            <span
+              className="hidden h-10 w-px bg-white/25 lg:block"
               aria-hidden="true"
             />
-            <div
-              className="pointer-events-none absolute -top-12 -right-8 h-52 w-52 rounded-full bg-white/[0.03]"
-              aria-hidden="true"
-            />
-            <div className="relative z-10 grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-              <div className="lg:col-span-5">
-                <h2 className="text-xl font-extrabold sm:text-2xl">
-                  {EXPERTS_CTA.title}
-                </h2>
-                <p className="mt-1.5 text-sm text-blue-100">
-                  {EXPERTS_CTA.subtitle}
-                </p>
-              </div>
-
-              <div className="flex justify-start lg:col-span-3 lg:justify-center">
-                <a
-                  href="tel:+917705015444"
-                  className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-blue-600 shadow-sm transition hover:bg-blue-50"
-                >
-                  <span>{EXPERTS_CTA.ctaLabel}</span>
-                  <Icon name="arrowRight" className="h-4 w-4" />
-                </a>
-              </div>
-
-              <div className="flex items-center justify-between gap-4 lg:col-span-4">
-                <div className="flex items-center gap-4">
-                  <span
-                    className="hidden h-10 w-px bg-white/25 lg:block"
-                    aria-hidden="true"
-                  />
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-white/10">
-                    <span className="text-lg leading-none" aria-hidden="true">
-                      ☎
-                    </span>
-                  </span>
-                  <div>
-                    <p className="text-xs text-blue-100">Call Us Now</p>
-                    <a
-                      href="tel:+917705015444"
-                      className="text-base font-extrabold text-white hover:underline"
-                    >
-                      {EXPERTS_CTA.phone}
-                    </a>
-                  </div>
-                </div>
-
-                <img
-                  src={EXPERTS_CTA.targetImage}
-                  alt="Expert guidance target"
-                  className="h-16 w-16 shrink-0 object-contain"
-                  loading="lazy"
-                />
-              </div>
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-white/10">
+              <span className="text-lg leading-none" aria-hidden="true">
+                ☎
+              </span>
+            </span>
+            <div>
+              <p className="text-xs text-blue-100">Call Us Now</p>
+              <a
+                href="tel:+917705015444"
+                className="text-base font-extrabold text-white hover:underline"
+              >
+                {EXPERTS_CTA.phone}
+              </a>
             </div>
           </div>
+
+          <motion.img
+            animate={{ y: [0, -4, 0] }}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            }}
+            src={EXPERTS_CTA.targetImage}
+            alt="Expert guidance target"
+            className="h-14 w-14 shrink-0 object-contain"
+            loading="lazy"
+          />
         </div>
-      </section>
-    </>
+      </div>
+    </motion.div>
+  </div>
+</section>
+    </div>
   );
 }
 

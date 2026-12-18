@@ -1,17 +1,61 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import fcLogo from '../../assets/fcLogo.png';
 import { NAV_LINKS } from '../../constants/navigation';
 
+const silkyEase = [0.16, 1, 0.3, 1];
+
+const mobileMenuVariants = {
+  hidden: { opacity: 0, height: 0 },
+  visible: {
+    opacity: 1,
+    height: 'auto',
+    transition: {
+      duration: 0.38,
+      ease: silkyEase,
+      when: 'beforeChildren',
+      staggerChildren: 0.05,
+    },
+  },
+  exit: {
+    opacity: 0,
+    height: 0,
+    transition: {
+      duration: 0.28,
+      ease: silkyEase,
+    },
+  },
+};
+
+const mobileItemVariants = {
+  hidden: { opacity: 0, x: -12 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.32, ease: silkyEase },
+  },
+  exit: {
+    opacity: 0,
+    x: -8,
+    transition: { duration: 0.18 },
+  },
+};
+
 function BrandLogo() {
   return (
-    <Link to="/" className="flex items-center gap-2.5 focus:outline-none">
-      <img
-        src={fcLogo}
-        alt="Founder Code"
-        className="h-auto w-[160px] object-contain"
-      />
-    </Link>
+    <motion.div
+      whileHover={{ scale: 1.02 }}
+      transition={{ duration: 0.25, ease: silkyEase }}
+    >
+      <Link to="/" className="flex items-center gap-2.5 focus:outline-none">
+        <img
+          src={fcLogo}
+          alt="Founder Code"
+          className="h-auto w-[160px] object-contain"
+        />
+      </Link>
+    </motion.div>
   );
 }
 
@@ -19,41 +63,82 @@ function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur-md">
+    <motion.header
+      initial={{ y: -20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.65, ease: silkyEase }}
+      className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur-md"
+    >
       <div className="mx-auto flex h-18 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-9">
         <BrandLogo />
 
-        {/* Desktop navigation */}
-        <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
-          {NAV_LINKS.map((link) => (
-            <NavLink
+        <nav
+          aria-label="Main navigation"
+          className="hidden items-center gap-7 lg:flex"
+        >
+          {NAV_LINKS.map((link, index) => (
+            <motion.div
               key={link.label}
-              to={link.to}
-              end={link.to === '/'}
-              className={({ isActive }) =>
-                `pb-1 text-sm font-medium transition-colors duration-200 ${
-                  isActive && !link.to.includes('#')
-                    ? 'border-b-2 border-blue-600 text-blue-600'
-                    : 'text-heading hover:text-blue-600'
-                }`
-              }
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.5,
+                delay: 0.08 + index * 0.05,
+                ease: silkyEase,
+              }}
             >
-              {link.label}
-            </NavLink>
+              <NavLink
+                to={link.to}
+                end={link.to === '/'}
+                className={({ isActive }) =>
+                  `relative pb-1 text-sm font-medium transition-colors duration-200 ${
+                    isActive && !link.to.includes('#')
+                      ? 'text-blue-600'
+                      : 'text-heading hover:text-blue-600'
+                  }`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <span>{link.label}</span>
+                    {isActive && !link.to.includes('#') && (
+                      <motion.span
+                        layoutId="desktopNavUnderline"
+                        transition={{
+                          type: 'spring',
+                          stiffness: 380,
+                          damping: 32,
+                        }}
+                        className="absolute right-0 bottom-0 left-0 h-0.5 rounded-full bg-blue-600"
+                      />
+                    )}
+                  </>
+                )}
+              </NavLink>
+            </motion.div>
           ))}
         </nav>
 
-        {/* Desktop CTA & Mobile menu toggle */}
         <div className="flex items-center gap-3">
-          <Link
-            to="/contact"
-            className="hidden items-center justify-center rounded-lg bg-[#2563EB] px-5.5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 lg:inline-flex"
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.25, ease: silkyEase }}
+            whileHover={{ scale: 1.03, y: -1 }}
+            whileTap={{ scale: 0.97 }}
+            className="hidden lg:inline-flex"
           >
-            Contact Us
-          </Link>
+            <Link
+              to="/contact"
+              className="inline-flex items-center justify-center rounded-lg bg-[#2563EB] px-5.5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-blue-700"
+            >
+              Contact Us
+            </Link>
+          </motion.div>
 
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.92 }}
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
@@ -81,45 +166,53 @@ function Navbar() {
                 />
               )}
             </svg>
-          </button>
+          </motion.button>
         </div>
       </div>
 
-      {/* Mobile navigation drawer */}
-      {mobileOpen ? (
-        <nav
-          aria-label="Mobile navigation"
-          className="border-t border-slate-100 bg-white px-4 pt-2 pb-4 lg:hidden"
-        >
-          <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
-              <NavLink
-                key={link.label}
-                to={link.to}
-                end={link.to === '/'}
-                onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `rounded-md px-3 py-2 text-sm font-medium ${
-                    isActive && !link.to.includes('#')
-                      ? 'bg-blue-50 font-semibold text-blue-600'
-                      : 'text-black hover:bg-slate-50'
-                  }`
-                }
-              >
-                {link.label}
-              </NavLink>
-            ))}
-            <Link
-              to="/contact"
-              onClick={() => setMobileOpen(false)}
-              className="mt-2 rounded-md bg-blue-600 px-3 py-2 text-center text-sm font-semibold text-white hover:bg-blue-700"
-            >
-              Contact Us
-            </Link>
-          </div>
-        </nav>
-      ) : null}
-    </header>
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.nav
+            variants={mobileMenuVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            aria-label="Mobile navigation"
+            className="overflow-hidden border-t border-slate-100 bg-white px-4 lg:hidden"
+          >
+            <div className="flex flex-col gap-1 pt-2 pb-4">
+              {NAV_LINKS.map((link) => (
+                <motion.div key={link.label} variants={mobileItemVariants}>
+                  <NavLink
+                    to={link.to}
+                    end={link.to === '/'}
+                    onClick={() => setMobileOpen(false)}
+                    className={({ isActive }) =>
+                      `block rounded-md px-3 py-2 text-[14px] font-medium transition-colors ${
+                        isActive && !link.to.includes('#')
+                          ? 'bg-blue-50 font-semibold text-blue-600'
+                          : 'text-[#6B7280] hover:bg-slate-50 hover:text-blue-600'
+                      }`
+                    }
+                  >
+                    {link.label}
+                  </NavLink>
+                </motion.div>
+              ))}
+              <motion.div variants={mobileItemVariants}>
+                <Link
+                  to="/contact"
+                  onClick={() => setMobileOpen(false)}
+                  className="mt-2 block rounded-md bg-blue-600 px-3 py-2 text-center text-[14px] font-semibold text-white transition-colors hover:bg-blue-700"
+                >
+                  Contact Us
+                </Link>
+              </motion.div>
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 }
 
