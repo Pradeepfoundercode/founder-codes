@@ -545,7 +545,7 @@ function Gallery() {
               <motion.a
                 whileHover={{ y: -3, scale: 1.08 }}
                 whileTap={{ scale: 0.94 }}
-                href="#linkedin"
+                href="https://www.linkedin.com/company/founder-codes/posts/"
                 aria-label="LinkedIn"
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-600 bg-[#3b4469] text-white transition-colors hover:border-blue-500 hover:bg-blue-600"
               >
@@ -570,7 +570,7 @@ function Gallery() {
               <motion.a
                 whileHover={{ y: -3, scale: 1.08 }}
                 whileTap={{ scale: 0.94 }}
-                href="#instagram"
+                href="https://www.instagram.com/foundercodeofficial?igsh=NjM1bTB4Z2w2M2N4"
                 aria-label="Instagram"
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-600 bg-[#3b4469] text-white transition-colors hover:border-blue-500 hover:bg-blue-600"
               >
@@ -595,7 +595,7 @@ function Gallery() {
               <motion.a
                 whileHover={{ y: -3, scale: 1.08 }}
                 whileTap={{ scale: 0.94 }}
-                href="#facebook"
+                href="https://www.facebook.com/people/Founder-Code/100092416011310/"
                 aria-label="Facebook"
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-600 bg-[#3b4469] text-white transition-colors hover:border-blue-500 hover:bg-blue-600"
               >
@@ -618,7 +618,7 @@ function Gallery() {
               <motion.a
                 whileHover={{ y: -3, scale: 1.08 }}
                 whileTap={{ scale: 0.94 }}
-                href="#twitter"
+                href="https://x.com/foundercodetech"
                 aria-label="Twitter"
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-600 bg-[#3b4469] text-white transition-colors hover:border-blue-500 hover:bg-blue-600"
               >
@@ -641,7 +641,7 @@ function Gallery() {
               <motion.a
                 whileHover={{ y: -3, scale: 1.08 }}
                 whileTap={{ scale: 0.94 }}
-                href="#youtube"
+                href="https://www.youtube.com/@FounderCode/shorts"
                 aria-label="YouTube"
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-600 bg-[#3b4469] text-white transition-colors hover:border-blue-500 hover:bg-blue-600"
               >

@@ -7,6 +7,7 @@ import nodeLogo from '../assets/technology/nodeLogo.png';
 import Breadcrumb from '../components/common/Breadcrumb';
 import DevelopmentProcess from '../components/common/DevelopmentProcess';
 import Icon from '../components/common/Icon';
+import { Link } from 'react-router-dom';
 import { TESTIMONIALS_DATA } from '../constants/homeData';
 import {
   PORTFOLIO_CATEGORIES,
@@ -643,23 +644,25 @@ function Portfolio() {
             </motion.div>
 
             <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewportConfig}
-              custom={0.18}
-              className="flex flex-col items-center lg:-translate-x-4 lg:items-start"
-            >
-              <motion.a
-                whileHover={{ scale: 1.03, y: -1 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.25, ease: silkyEase }}
-                href="tel:+917705015444"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-7 py-3 text-[15px] font-semibold text-white shadow-sm transition-colors duration-250 hover:bg-blue-700"
-              >
-                <span>Book Free Consultation</span>
-                <Icon name="arrowRight" className="h-4 w-4" />
-              </motion.a>
+  initial="hidden"
+  whileInView="visible"
+  viewport={viewportConfig}
+  custom={0.18}
+  className="flex flex-col items-center lg:-translate-x-4 lg:items-start"
+>
+  <motion.div
+    whileHover={{ scale: 1.03, y: -1 }}
+    whileTap={{ scale: 0.98 }}
+    transition={{ duration: 0.25, ease: silkyEase }}
+  >
+    <Link
+      to="/contact"
+      className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-7 py-3 text-[15px] font-semibold text-white shadow-sm transition-colors duration-250 hover:bg-blue-700"
+    >
+      <span>Book Free Consultation</span>
+      <Icon name="arrowRight" className="h-4 w-4" />
+    </Link>
+  </motion.div>
 
               <div className="mt-3 space-y-1.5 text-sm text-[#374151]">
                 <a

@@ -106,43 +106,51 @@ function Services() {
                 {SERVICES_HERO.subtitle}
               </motion.p>
 
-              <motion.div
-                variants={fadeUp}
-                initial="hidden"
-                animate="visible"
-                custom={0.32}
-                className="mt-6 flex flex-wrap items-center gap-3"
-              >
-                <motion.a
-                  whileHover={{ scale: 1.03, y: -1 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ duration: 0.3, ease: silkyEase }}
-                  href="#contact"
-                  className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-7 py-[9px] text-[15.5px] font-semibold text-white shadow-sm transition-colors duration-300 hover:bg-blue-700"
-                >
-                  <span>{SERVICES_HERO.primaryCta}</span>
-                  <Icon name="arrowRight" className="h-4 w-4" />
-                </motion.a>
+              
+<motion.div
+  variants={fadeUp}
+  initial="hidden"
+  animate="visible"
+  custom={0.32}
+  className="mt-6 flex flex-wrap items-center gap-3"
+>
+  {/* Get Free Consultation */}
+  <motion.div
+    whileHover={{ scale: 1.03, y: -1 }}
+    whileTap={{ scale: 0.98 }}
+    transition={{ duration: 0.3, ease: silkyEase }}
+  >
+    <Link
+      to="/contact"
+      className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-7 py-[9px] text-[15.5px] font-semibold text-white shadow-sm transition-colors duration-300 hover:bg-blue-700"
+    >
+      <span>{SERVICES_HERO.primaryCta}</span>
+      <Icon name="arrowRight" className="h-4 w-4" />
+    </Link>
+  </motion.div>
 
-                <motion.div
-                  whileHover={{ scale: 1.03, y: -1 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ duration: 0.3, ease: silkyEase }}
-                >
-                  <Link
-                    to="/#portfolio"
-                    className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-7 py-[9px] text-[15.5px] font-semibold text-black shadow-2xs transition-colors duration-300 hover:border-slate-300 hover:bg-slate-50"
-                  >
-                    <span>{SERVICES_HERO.secondaryCta}</span>
-                    <span
-                      className="flex h-4 w-4 items-center justify-center rounded-full border border-slate-400 text-[9px]"
-                      aria-hidden="true"
-                    >
-                      ▶
-                    </span>
-                  </Link>
-                </motion.div>
-              </motion.div>
+  {/* View Portfolio */}
+  <motion.div
+    whileHover={{ scale: 1.03, y: -1 }}
+    whileTap={{ scale: 0.98 }}
+    transition={{ duration: 0.3, ease: silkyEase }}
+  >
+    <Link
+      to="/portfolio"
+      className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-7 py-[9px] text-[15.5px] font-semibold text-black shadow-2xs transition-colors duration-300 hover:border-slate-300 hover:bg-slate-50"
+    >
+      <span>{SERVICES_HERO.secondaryCta}</span>
+
+      <span
+        className="flex h-4 w-4 items-center justify-center rounded-full border border-slate-400 text-[9px]"
+        aria-hidden="true"
+      >
+        ▶
+      </span>
+    </Link>
+  </motion.div>
+</motion.div>
+
             </div>
 
             <motion.div
@@ -375,49 +383,53 @@ function Services() {
                   </div>
                 </div>
 
-                <div className="px-4 pt-2 pb-5">
-                  <motion.div
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.98 }}
-                    transition={{ duration: 0.25, ease: silkyEase }}
-                    className="inline-block"
-                  >
-                    <Link
-                      to="/#portfolio"
-                      className="inline-flex items-center gap-2 rounded-md border-2 border-blue-500 px-4 py-2 text-sm font-semibold text-blue-600 transition-colors duration-250 hover:bg-blue-50"
-                    >
-                      <span>View Case Study</span>
-                      <Icon name="arrowRight" className="h-4 w-4" />
-                    </Link>
-                  </motion.div>
-                </div>
+                
+<div className="px-4 pt-2 pb-5">
+  <motion.div
+    whileHover={{ scale: 1.03 }}
+    whileTap={{ scale: 0.98 }}
+    transition={{ duration: 0.25, ease: silkyEase }}
+    className="inline-block"
+  >
+    <Link
+      to="/portfolio"
+      className="inline-flex items-center gap-2 rounded-md border-2 border-blue-500 px-4 py-2 text-sm font-semibold text-blue-600 transition-all duration-300 hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+    >
+      <span>View Case Study</span>
+      <Icon name="arrowRight" className="h-4 w-4" />
+    </Link>
+  </motion.div>
+</div>
+
               </motion.article>
             ))}
           </motion.div>
 
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportConfig}
-            custom={0.12}
-            className="mt-5 text-center"
-          >
-            <motion.div
-              whileHover={{ scale: 1.03, y: -1 }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ duration: 0.25, ease: silkyEase }}
-              className="inline-block"
-            >
-              <Link
-                to="/#portfolio"
-                className="inline-flex items-center gap-2 rounded-md border-2 border-slate-300 px-6 py-2 text-[15px] font-semibold text-blue-600 transition-colors duration-250 hover:bg-blue-600 hover:text-white"
-              >
-                <span>View All Projects</span>
-                <Icon name="arrowRight" className="h-4 w-4" />
-              </Link>
-            </motion.div>
-          </motion.div>
+          
+<motion.div
+  variants={fadeUp}
+  initial="hidden"
+  whileInView="visible"
+  viewport={viewportConfig}
+  custom={0.12}
+  className="mt-5 text-center"
+>
+  <motion.div
+    whileHover={{ scale: 1.03, y: -1 }}
+    whileTap={{ scale: 0.98 }}
+    transition={{ duration: 0.25, ease: silkyEase }}
+    className="inline-block"
+  >
+    <Link
+      to="/portfolio"
+      className="inline-flex items-center gap-2 rounded-md border-2 border-slate-300 px-6 py-2 text-[15px] font-semibold text-blue-600 transition-all duration-300 hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+    >
+      <span>View All Projects</span>
+      <Icon name="arrowRight" className="h-4 w-4" />
+    </Link>
+  </motion.div>
+</motion.div>
+
         </div>
       </section>
 

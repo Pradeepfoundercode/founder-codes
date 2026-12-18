@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { animate, motion, useInView } from 'framer-motion';
 import Breadcrumb from '../components/common/Breadcrumb';
 import Icon from '../components/common/Icon';
+import { Link } from 'react-router-dom';
 import {
   EXPERTISE_NETWORK,
   EXPERTS_CTA,
@@ -142,52 +143,60 @@ function Experts() {
                 {EXPERTS_HERO.subtitle}
               </motion.p>
 
-              <motion.div
-                variants={fadeUp}
-                initial="hidden"
-                animate="visible"
-                custom={0.36}
-                className="mt-6 flex flex-wrap items-center gap-3"
-              >
-                <motion.a
-                  whileHover={{ scale: 1.03, y: -1 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ duration: 0.3, ease: silkyEase }}
-                  href="#mentors"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-[26px] py-3 text-sm font-semibold text-white shadow-sm transition-colors duration-300 hover:bg-blue-700"
-                >
-                  <Icon name="users" className="h-4 w-4" />
-                  <span>{EXPERTS_HERO.primaryCta}</span>
-                </motion.a>
+              
+<motion.div
+  variants={fadeUp}
+  initial="hidden"
+  animate="visible"
+  custom={0.36}
+  className="mt-6 flex flex-wrap items-center gap-3"
+>
+  {/* Explore Mentors */}
+  <motion.a
+    whileHover={{ scale: 1.03, y: -1 }}
+    whileTap={{ scale: 0.98 }}
+    transition={{ duration: 0.3, ease: silkyEase }}
+    href="#mentors"
+    className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-[26px] py-3 text-base font-semibold text-white shadow-sm transition-colors duration-300 hover:bg-blue-700"
+  >
+    <Icon name="users" className="h-4 w-4" />
+    <span>{EXPERTS_HERO.primaryCta}</span>
+  </motion.a>
 
-                <motion.a
-                  whileHover={{ scale: 1.03, y: -1 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ duration: 0.3, ease: silkyEase }}
-                  href="#contact"
-                  className="inline-flex items-center gap-2 rounded-lg border-2 border-[#2563EB] bg-white px-[26px] py-3 text-sm font-semibold text-[#2563EB] transition-colors duration-300 hover:bg-[#2563EB] hover:text-white"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-4 w-4"
-                    aria-hidden="true"
-                  >
-                    <path d="M8 2v4" />
-                    <path d="M16 2v4" />
-                    <rect width="18" height="18" x="3" y="4" rx="2" />
-                    <path d="M3 10h18" />
-                  </svg>
-                  <span>{EXPERTS_HERO.secondaryCta}</span>
-                </motion.a>
-              </motion.div>
+  {/* Book a Consultation */}
+  <motion.div
+    whileHover={{ scale: 1.03, y: -1 }}
+    whileTap={{ scale: 0.98 }}
+    transition={{ duration: 0.3, ease: silkyEase }}
+  >
+    <Link
+      to="/contact"
+      className="inline-flex items-center gap-2 rounded-lg border-2 border-[#2563EB] bg-white px-[26px] py-3 text-base font-semibold text-[#2563EB] transition-colors duration-300 hover:bg-[#2563EB] hover:text-white"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-4 w-4"
+        aria-hidden="true"
+      >
+        <path d="M8 2v4" />
+        <path d="M16 2v4" />
+        <rect width="18" height="18" x="3" y="4" rx="2" />
+        <path d="M3 10h18" />
+      </svg>
+
+      <span>{EXPERTS_HERO.secondaryCta}</span>
+    </Link>
+  </motion.div>
+</motion.div>
+
             </div>
 
             <div className="relative hidden lg:col-span-6 lg:-mt-7 lg:block">
@@ -719,17 +728,20 @@ function Experts() {
         </motion.div>
 
         <div className="flex justify-start lg:col-span-3 lg:justify-center">
-          <motion.a
-            whileHover={{ scale: 1.04, y: -2 }}
-            whileTap={{ scale: 0.97 }}
-            transition={{ duration: 0.25, ease: silkyEase }}
-            href="tel:+917705015444"
-            className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-blue-600 shadow-sm transition-colors duration-250 hover:bg-blue-50"
-          >
-            <span>{EXPERTS_CTA.ctaLabel}</span>
-            <Icon name="arrowRight" className="h-4 w-4" />
-          </motion.a>
-        </div>
+  <motion.div
+    whileHover={{ scale: 1.04, y: -2 }}
+    whileTap={{ scale: 0.97 }}
+    transition={{ duration: 0.25, ease: silkyEase }}
+  >
+    <Link
+      to="/contact"
+      className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-blue-600 shadow-sm transition-colors duration-250 hover:bg-blue-50"
+    >
+      <span>{EXPERTS_CTA.ctaLabel}</span>
+      <Icon name="arrowRight" className="h-4 w-4" />
+    </Link>
+  </motion.div>
+</div>
 
         <div className="flex items-center justify-between gap-4 lg:col-span-4">
           <div className="flex items-center gap-4">

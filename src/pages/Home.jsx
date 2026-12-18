@@ -7,6 +7,7 @@ import Icon from '../components/common/Icon';
 import ImagePlaceholder from '../components/common/ImagePlaceholder';
 import SectionHeader from '../components/common/SectionHeader';
 import TechMarquee from '../components/common/TechMarquee';
+import { Link } from 'react-router-dom';
 import {
   GALLERY_IMAGES,
   HERO_DATA,
@@ -180,51 +181,60 @@ function Home() {
                 {HERO_DATA.subtitle}
               </motion.p>
 
-              <motion.div
-                variants={fadeUp}
-                initial="hidden"
-                animate="visible"
-                custom={0.36}
-                className="mt-6 flex flex-wrap items-center gap-3"
-              >
-                <motion.a
-                  whileHover={{ scale: 1.03, y: -1 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ duration: 0.3, ease: silkyEase }}
-                  href="#contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-7 py-2.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-blue-700"
-                >
-                  <span>{HERO_DATA.primaryCta}</span>
-                  <Icon name="arrowRight" className="h-4 w-4" />
-                </motion.a>
+           
+<motion.div
+  variants={fadeUp}
+  initial="hidden"
+  animate="visible"
+  custom={0.36}
+  className="mt-6 flex flex-wrap items-center gap-3"
+>
+  {/* Get Free Estimate */}
+  <motion.div
+    whileHover={{ scale: 1.03, y: -1 }}
+    whileTap={{ scale: 0.98 }}
+    transition={{ duration: 0.3, ease: silkyEase }}
+  >
+    <Link
+      to="/contact"
+      className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-7 py-2.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-blue-700"
+    >
+      <span>{HERO_DATA.primaryCta}</span>
+      <Icon name="arrowRight" className="h-4 w-4" />
+    </Link>
+  </motion.div>
 
-                <motion.a
-                  whileHover={{ scale: 1.03, y: -1 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ duration: 0.3, ease: silkyEase }}
-                  href="#portfolio"
-                  className="inline-flex items-center justify-center rounded-lg border-2 border-gray-300 bg-white px-7 py-2 text-base font-semibold text-heading transition-colors duration-300 hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white"
-                >
-                  <span>{HERO_DATA.secondaryCta}</span>
-                  <span className="ml-2 flex h-4 w-4 items-center justify-center rounded-full border border-current">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="ml-0.5 h-3 w-3"
-                      aria-hidden="true"
-                    >
-                      <polygon points="6 3 20 12 6 21 6 3" />
-                    </svg>
-                  </span>
-                </motion.a>
-              </motion.div>
+  {/* View Our Portfolio */}
+  <motion.div
+    whileHover={{ scale: 1.03, y: -1 }}
+    whileTap={{ scale: 0.98 }}
+    transition={{ duration: 0.3, ease: silkyEase }}
+  >
+    <Link
+      to="/portfolio"
+      className="inline-flex items-center justify-center rounded-lg border-2 border-gray-300 bg-white px-7 py-2 text-base font-semibold text-heading transition-colors duration-300 hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white"
+    >
+      <span>{HERO_DATA.secondaryCta}</span>
+
+      <span className="ml-2 flex h-4 w-4 items-center justify-center rounded-full border border-current">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="ml-0.5 h-3 w-3"
+          aria-hidden="true"
+        >
+          <polygon points="6 3 20 12 6 21 6 3" />
+        </svg>
+      </span>
+    </Link>
+  </motion.div>
+</motion.div>
+
 
               <motion.div
                 variants={fadeUp}
@@ -391,14 +401,14 @@ function Home() {
                 </div>
 
                 <div className="mt-5 flex justify-end">
-                  <a
-                    href="#contact"
-                    aria-label={`Learn more about ${service.title}`}
-                    className="text-blue-600 transition-transform duration-300 group-hover:translate-x-1"
-                  >
-                    <Icon name="arrowRight" className="h-3.5 w-3.5" />
-                  </a>
-                </div>
+  <Link
+    to="/services"
+    aria-label={`Learn more about ${service.title}`}
+    className="text-blue-600 transition-transform duration-300 group-hover:translate-x-1"
+  >
+    <Icon name="arrowRight" className="h-3.5 w-3.5" />
+  </Link>
+</div>
               </motion.article>
             ))}
           </motion.div>
@@ -422,15 +432,18 @@ function Home() {
               title="Recent Projects"
               titleClassName="mt-1.5 text-2xl md:text-2xl font-semibold text-heading"
             />
-            <motion.a
-              whileHover={{ x: 3 }}
-              transition={{ duration: 0.25, ease: silkyEase }}
-              href="#portfolio"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700"
-            >
-              <span>View All Projects</span>
-              <Icon name="arrowRight" className="h-4 w-4" />
-            </motion.a>
+            <motion.div
+  whileHover={{ x: 3 }}
+  transition={{ duration: 0.25, ease: silkyEase }}
+>
+  <Link
+    to="/portfolio"
+    className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700"
+  >
+    <span>View All Projects</span>
+    <Icon name="arrowRight" className="h-4 w-4" />
+  </Link>
+</motion.div>
           </motion.div>
 
           <motion.div
@@ -440,36 +453,43 @@ function Home() {
             viewport={viewportConfig}
             className="mt-3.5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0"
           >
-            {RECENT_PROJECTS.map((project) => (
-              <motion.article
-                key={project.id}
-                variants={smoothCard}
-                whileHover={{
-                  y: -5,
-                  transition: { duration: 0.35, ease: silkyEase },
-                }}
-                className="group w-[82%] shrink-0 snap-start overflow-hidden rounded-xl border border-slate-100 bg-white shadow-2xs transition-shadow duration-300 hover:shadow-md sm:w-[46%] md:w-[32%] lg:w-auto lg:shrink"
-              >
-                <div className="h-56 w-full overflow-hidden border-b border-slate-100 bg-slate-50 sm:h-60">
-                  <motion.img
-                    whileHover={{ scale: 1.05 }}
-                    transition={{ duration: 0.6, ease: silkyEase }}
-                    src={project.image}
-                    alt={project.title}
-                    className="h-full w-full object-fill"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="p-4">
-                  <h3 className="text-sm font-bold text-slate-900">
-                    {project.title}
-                  </h3>
-                  <p className="mt-1 text-xs text-brand-muted">
-                    {project.tech}
-                  </p>
-                </div>
-              </motion.article>
-            ))}
+           {RECENT_PROJECTS.map((project) => (
+  <motion.div
+    key={project.id}
+    variants={smoothCard}
+    whileHover={{
+      y: -5,
+      transition: { duration: 0.35, ease: silkyEase },
+    }}
+    className="w-[82%] shrink-0 snap-start sm:w-[46%] md:w-[32%] lg:w-auto lg:shrink"
+  >
+    <Link
+      to="/portfolio"
+      className="group block overflow-hidden rounded-xl border border-slate-100 bg-white shadow-2xs transition-shadow duration-300 hover:shadow-md"
+    >
+      <div className="h-56 w-full overflow-hidden border-b border-slate-100 bg-slate-50 sm:h-60">
+        <motion.img
+          whileHover={{ scale: 1.05 }}
+          transition={{ duration: 0.6, ease: silkyEase }}
+          src={project.image}
+          alt={project.title}
+          className="h-full w-full object-fill"
+          loading="lazy"
+        />
+      </div>
+
+      <div className="p-4">
+        <h3 className="text-sm font-bold text-slate-900">
+          {project.title}
+        </h3>
+
+        <p className="mt-1 text-xs text-brand-muted">
+          {project.tech}
+        </p>
+      </div>
+    </Link>
+  </motion.div>
+))}
           </motion.div>
         </div>
       </section>
@@ -819,17 +839,20 @@ function Home() {
                       loading="lazy"
                     />
                   </motion.div>
-                  <motion.a
-                    variants={smoothCard}
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.98 }}
-                    transition={{ duration: 0.25, ease: silkyEase }}
-                    href="#gallery"
-                    className="flex h-12 items-center justify-center gap-1.5 rounded-xl bg-brand-badge px-2 text-xs font-semibold text-blue-600 transition-colors hover:bg-blue-100"
-                  >
-                    <span>View More Photos</span>
-                    <Icon name="arrowRight" className="h-3.5 w-3.5" />
-                  </motion.a>
+                  <motion.div
+  variants={smoothCard}
+  whileHover={{ scale: 1.03 }}
+  whileTap={{ scale: 0.98 }}
+  transition={{ duration: 0.25, ease: silkyEase }}
+>
+  <Link
+    to="/gallery"
+    className="flex h-12 items-center justify-center gap-1.5 rounded-xl bg-brand-badge px-2 text-xs font-semibold text-blue-600 transition-colors hover:bg-blue-100"
+  >
+    <span>View More Photos</span>
+    <Icon name="arrowRight" className="h-3.5 w-3.5" />
+  </Link>
+</motion.div>
                 </div>
               </motion.div>
             </div>

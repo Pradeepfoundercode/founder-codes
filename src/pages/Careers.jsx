@@ -3,6 +3,7 @@ import { motion, AnimatePresence, animate, useInView } from 'framer-motion';
 import Breadcrumb from '../components/common/Breadcrumb';
 import Icon from '../components/common/Icon';
 import personIcon from '../assets/personIcon.png';
+import { Link } from 'react-router-dom';
 import {
   CAREERS_CTA,
   CAREERS_HERO,
@@ -157,7 +158,7 @@ function Careers() {
                   whileHover={{ scale: 1.03, y: -1 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ duration: 0.25, ease: smoothEase }}
-                  href="#life-at-fc"
+                 
                   className="group inline-flex items-center gap-2.5 rounded-md border border-slate-200 bg-white px-6 py-2.5 text-[16px] font-semibold text-black shadow-xs transition-all duration-300 hover:border-blue-600 hover:bg-blue-600 hover:text-white hover:shadow-sm"
                 >
                   <span>{CAREERS_HERO.secondaryCta}</span>
@@ -395,11 +396,11 @@ function Careers() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setSelectedDept(dept)}
-                className={`relative shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors duration-250 sm:px-[17px] sm:py-[9px] sm:text-[14px] ${
-                  isActive
-                    ? 'text-white'
-                    : 'border border-slate-200 bg-white text-brand-muted hover:border-blue-400 hover:text-blue-600'
-                }`}
+                className={`relative shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-all duration-250 sm:px-[17px] sm:py-[9px] sm:text-[14px] ${
+  isActive
+    ? 'text-white'
+    : 'border border-slate-200 bg-white text-brand-muted hover:border-blue-600 hover:bg-blue-600 hover:text-white'
+}`}
               >
                 {isActive && (
                   <motion.span
@@ -628,31 +629,33 @@ function Careers() {
         </motion.div>
 
         <div className="flex justify-center lg:col-span-3 lg:justify-end">
-          <motion.a
-  whileHover={{ scale: 1.04, y: -2 }}
-  whileTap={{ scale: 0.97 }}
+          <motion.div
   transition={{ duration: 0.25, ease: smoothEase }}
-  href="mailto:info@foundercodes.com?subject=Resume Submission"
-  className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-heading shadow-sm transition hover:bg-slate-50"
 >
-  <span>{CAREERS_CTA.ctaLabel}</span>
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className="lucide lucide-upload h-4 w-4 text-blue-600"
+  <Link
+    to="/contact"
+    className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-heading shadow-sm transition hover:bg-slate-50"
   >
-    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-    <polyline points="17 8 12 3 7 8" />
-    <line x1="12" x2="12" y1="3" y2="15" />
-  </svg>
-</motion.a>
+    <span>{CAREERS_CTA.ctaLabel}</span>
+
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="lucide lucide-upload h-4 w-4 text-blue-600"
+    >
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="17 8 12 3 7 8" />
+      <line x1="12" x2="12" y1="3" y2="15" />
+    </svg>
+  </Link>
+</motion.div>
         </div>
       </div>
     </motion.div>

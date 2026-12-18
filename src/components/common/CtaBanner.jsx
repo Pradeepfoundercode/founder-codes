@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import ctaPeopleImg from '../../assets/ctaPeople.png';
 import flyRocketGif from '../../assets/gif/home/flyRocket.gif';
+import { Link } from 'react-router-dom';
 import Icon from './Icon';
 
 const silkyEase = [0.16, 1, 0.3, 1];
@@ -52,16 +53,19 @@ function CtaBanner({
               {title}
             </h2>
             <div>
-              <motion.a
-                whileHover={{ scale: 1.03, y: -1 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.25, ease: silkyEase }}
-                href={telHref}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors duration-250 hover:bg-blue-700 sm:w-auto"
-              >
-                <span>{ctaLabel}</span>
-                <Icon name="arrowRight" className="h-4 w-4" />
-              </motion.a>
+              <motion.div
+  whileHover={{ scale: 1.03, y: -1 }}
+  whileTap={{ scale: 0.98 }}
+  transition={{ duration: 0.25, ease: silkyEase }}
+>
+  <Link
+    to="/contact"
+    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors duration-250 hover:bg-blue-700 sm:w-auto"
+  >
+    <span>{ctaLabel}</span>
+    <Icon name="arrowRight" className="h-4 w-4" />
+  </Link>
+</motion.div>
             </div>
           </motion.div>
 

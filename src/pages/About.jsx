@@ -7,6 +7,7 @@ import CtaBanner from '../components/common/CtaBanner';
 import Icon from '../components/common/Icon';
 import SectionHeader from '../components/common/SectionHeader';
 import TechIcon from '../components/common/TechIcon';
+
 import {
   ABOUT_CTA,
   ABOUT_HERO,
@@ -149,54 +150,60 @@ function About() {
                 ))}
               </motion.div>
 
-              <motion.div
-                variants={fadeUp}
-                initial="hidden"
-                animate="visible"
-                custom={0.36}
-                className="mt-6 flex flex-wrap items-center gap-3"
-              >
-                <motion.a
-                  whileHover={{ scale: 1.03, y: -1 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ duration: 0.3, ease: silkyEase }}
-                  href="#contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-7 py-2.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-blue-700"
-                >
-                  <span>{ABOUT_HERO.primaryCta}</span>
-                  <Icon name="arrowRight" className="h-4 w-4" />
-                </motion.a>
+              
+<motion.div
+  variants={fadeUp}
+  initial="hidden"
+  animate="visible"
+  custom={0.36}
+  className="mt-6 flex flex-wrap items-center gap-3"
+>
+  {/* Get Free Estimate */}
+  <motion.div
+    whileHover={{ scale: 1.03, y: -1 }}
+    whileTap={{ scale: 0.98 }}
+    transition={{ duration: 0.3, ease: silkyEase }}
+  >
+    <Link
+      to="/contact"
+      className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-7 py-2.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-blue-700"
+    >
+      <span>{ABOUT_HERO.primaryCta}</span>
+      <Icon name="arrowRight" className="h-4 w-4" />
+    </Link>
+  </motion.div>
 
-                <motion.div
-                  whileHover={{ scale: 1.03, y: -1 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ duration: 0.3, ease: silkyEase }}
-                >
-                  <Link
-                    to="/#portfolio"
-                    className="inline-flex items-center justify-center rounded-lg border-2 border-gray-300 bg-white px-7 py-2 text-base font-semibold text-heading transition-colors duration-300 hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white"
-                  >
-                    <span>{ABOUT_HERO.secondaryCta}</span>
-                    <span className="ml-2 flex h-4 w-4 items-center justify-center rounded-full border border-current">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="ml-0.5 h-3 w-3"
-                        aria-hidden="true"
-                      >
-                        <polygon points="6 3 20 12 6 21 6 3" />
-                      </svg>
-                    </span>
-                  </Link>
-                </motion.div>
-              </motion.div>
+  {/* View Our Work */}
+  <motion.div
+    whileHover={{ scale: 1.03, y: -1 }}
+    whileTap={{ scale: 0.98 }}
+    transition={{ duration: 0.3, ease: silkyEase }}
+  >
+    <Link
+      to="/portfolio"
+      className="inline-flex items-center justify-center rounded-lg border-2 border-gray-300 bg-white px-7 py-2 text-base font-semibold text-heading transition-colors duration-300 hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white"
+    >
+      <span>{ABOUT_HERO.secondaryCta}</span>
+
+      <span className="ml-2 flex h-4 w-4 items-center justify-center rounded-full border border-current">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="ml-0.5 h-3 w-3"
+          aria-hidden="true"
+        >
+          <polygon points="6 3 20 12 6 21 6 3" />
+        </svg>
+      </span>
+    </Link>
+  </motion.div>
+</motion.div>
+
             </div>
 
             <div className="relative hidden lg:col-span-6 lg:-mt-12 lg:block">
