@@ -74,6 +74,11 @@ const smoothCard = {
 
 // Replays whenever an animated section enters the viewport.
 const viewportConfig = { once: false, amount: 0.2 };
+const portfolioViewport = {
+  once: false,
+  amount: 0.4,
+  margin: '0px 0px -40px 0px',
+};
 
 function AnimatedStatValue({ value }) {
   const ref = useRef(null);
@@ -471,59 +476,57 @@ function Home() {
     [&::-webkit-scrollbar]:hidden
   "
 >
-  {RECENT_PROJECTS.map((project) => (
-    <motion.div
-      key={project.id}
-      variants={smoothCard}
-      whileHover={{
-        y: -5,
-        transition: {
-          duration: 0.35,
-          ease: silkyEase,
-        },
-      }}
+ 
+{RECENT_PROJECTS.map((project, index) => (
+  <motion.div
+    key={project.id}
+    variants={smoothCard}
+    whileHover={{
+      y: -5,
+      transition: {
+        duration: 0.35,
+        ease: silkyEase,
+      },
+    }}
+    className="
+      w-[82%] shrink-0 snap-start
+      sm:w-[46%] md:w-[32%] lg:w-[276px]
+    "
+  >
+    <Link
+      to="/portfolio"
       className="
-        w-[82%] shrink-0 snap-start
-        sm:w-[46%] md:w-[32%] lg:w-[276px]
+        group flex h-full flex-col overflow-hidden
+        rounded-xl border border-slate-100
+        bg-white shadow-[0_6px_24px_rgba(15,23,42,0.05)]
+        transition-shadow duration-300
+        hover:shadow-blue-100
       "
     >
-      <Link
-        to="/portfolio"
-        className="
-          group flex h-full flex-col overflow-hidden
-          rounded-xl border border-slate-100
-          bg-white shadow-[0_6px_24px_rgba(15,23,42,0.05)]
-          transition-shadow duration-300
-          hover:shadow-blue-100
-        "
-      >
-        {/* Image - Animates together with card */}
-        <div className="h-[228px] w-full shrink-0 overflow-hidden bg-slate-100 sm:h-[244px]">
-          <img
-            src={project.image}
-            alt={project.title}
-            loading="eager"
-            decoding="async"
-            className="
-  h-full w-full object-fill
-  transition-none
-"
-          />
-        </div>
+      <div className="h-[228px] w-full shrink-0 overflow-hidden bg-slate-100 sm:h-[244px]">
+        <img
+  src={project.image}
+  alt={project.title}
+  loading="eager"
+  fetchPriority="high"
+  decoding="async"
+  className="h-full w-full object-fill"
+/>
+      </div>
 
-        {/* Project Details */}
-        <div className="flex flex-1 flex-col justify-center border-t border-slate-100 p-[19px]">
-          <h3 className="text-[16px] font-bold text-slate-900 transition-colors duration-300 group-hover:text-blue-600">
-            {project.title}
-          </h3>
+      <div className="flex flex-1 flex-col justify-center border-t border-slate-100 p-[19px]">
+        <h3 className="text-[16px] font-bold text-slate-900 transition-colors duration-300 group-hover:text-blue-600">
+          {project.title}
+        </h3>
 
-          <p className="mt-1 text-xs text-brand-muted">
-            {project.tech}
-          </p>
-        </div>
-      </Link>
-    </motion.div>
-  ))}
+        <p className="mt-1 text-xs text-brand-muted">
+          {project.tech}
+        </p>
+      </div>
+    </Link>
+  </motion.div>
+))}
+
 </motion.div>
 
 

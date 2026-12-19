@@ -1,22 +1,54 @@
+
 @import "tailwindcss";
 
 @theme {
+  /* Fonts */
   --font-sans: "Inter", "Poppins", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Poppins", system-ui, sans-serif;
+
+  /* Brand Colors */
   --color-brand-primary: #1d63ed;
   --color-brand-primary-hover: #1550c8;
   --color-brand-accent: #22c55e;
   --color-accent-green: #22c55e;
+
+  /* Text Colors */
   --color-heading: #111827;
   --color-brand-muted: #64748b;
   --color-text-gray: #6b7280;
+
+  /* Background Colors */
   --color-brand-surface: #f8fafc;
   --color-brand-badge: #e3ebfa;
 }
 
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+html,
+body {
+  background-color: #ffffff;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
     font-family: var(--font-sans);
   }
 
@@ -26,12 +58,26 @@
   h4 {
     font-family: var(--font-display);
   }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+  }
 }
+
 
 @keyframes marquee-rtl {
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -45,11 +91,6 @@
   animation-play-state: paused;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee-rtl {
-    animation: none;
-  }
-}
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -58,4 +99,16 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee-rtl {
+    animation: none;
+  }
 }
