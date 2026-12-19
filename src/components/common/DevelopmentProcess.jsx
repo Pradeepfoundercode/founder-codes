@@ -1,5 +1,7 @@
-import { useRef, useState } from 'react';
+
+import { useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
+
 import step1Icon from '../../assets/development/step1.png';
 import step2Icon from '../../assets/development/step2.png';
 import step3Icon from '../../assets/development/step3.png';
@@ -7,6 +9,7 @@ import step4Icon from '../../assets/development/step4.png';
 import step5Icon from '../../assets/development/step5.png';
 import step6Icon from '../../assets/development/step6.png';
 import step7Icon from '../../assets/development/step7.png';
+
 import Icon from './Icon';
 import SectionHeader from './SectionHeader';
 
@@ -66,19 +69,32 @@ function DevelopmentProcess({
   steps = DEFAULT_DEVELOPMENT_STEPS,
 }) {
   const containerRef = useRef(null);
-  const isInView = useInView(containerRef, { once: true, amount: 0.25 });
+
+  const isInView = useInView(containerRef, {
+    once: false,
+    amount: 0.25,
+  });
+
   const [visibleStep, setVisibleStep] = useState(0);
+
+  // Reset animation whenever section leaves viewport
+  useEffect(() => {
+    if (!isInView) {
+      setVisibleStep(0);
+    }
+  }, [isInView]);
 
   if (!steps.length) return null;
 
   const totalIntervals = Math.max(steps.length - 1, 1);
   const halfColPercent = `${50 / steps.length}%`;
+
   const gridColsClass =
     steps.length === 6 ? 'grid-cols-6' : 'grid-cols-7';
 
   const content = (
-    <div ref={compact ? containerRef : undefined}>
-      {showHeader ? (
+    <div>
+      {showHeader && (
         <SectionHeader
           eyebrow={eyebrow}
           title={title}
@@ -86,39 +102,52 @@ function DevelopmentProcess({
           titleClassName={titleClassName}
           align={compact ? 'left' : 'center'}
         />
-      ) : null}
+      )}
 
-      {/* Desktop horizontal timeline with single continuous line */}
+      {/* Desktop Horizontal Timeline */}
       <div
         className={`relative hidden lg:block ${
           showHeader ? (compact ? 'mt-8' : 'mt-12') : 'mt-2'
         }`}
       >
-        {/* Single continuous dashed line from 1st icon center to last icon center */}
+        {/* Continuous Animated Line */}
         <div
-          className={`pointer-events-none absolute z-0 h-[3px] ${
-            compact ? 'top-[26px]' : 'top-8'
-          }`}
-          style={{ left: halfColPercent, right: halfColPercent }}
-        >
+  className={`pointer-events-none absolute z-0 h-[3px] ${
+    compact ? 'top-[26px]' : 'top-8'
+  }`}
+  style={{
+    left: halfColPercent,
+    right: halfColPercent,
+  }}
+>
           <motion.div
+            key={isInView ? 'active' : 'inactive'}
             className="h-full"
             initial={{ width: '0%' }}
-            animate={isInView ? { width: '100%' } : { width: '0%' }}
-            transition={{ duration: 4.5, ease: 'linear' }}
+            animate={{
+              width: isInView ? '100%' : '0%',
+            }}
+            transition={{
+              duration: 4.5,
+              ease: 'linear',
+            }}
             onUpdate={(latest) => {
               if (!isInView) return;
+
               const progress = parseFloat(latest.width);
+
               if (Number.isNaN(progress)) return;
 
               const stepPercent = 100 / totalIntervals;
+
               const touchedIndex = Math.min(
                 steps.length - 1,
-                Math.floor((progress + 2.5) / stepPercent),
+                Math.floor((progress + 8) / stepPercent),
               );
-              if (touchedIndex > visibleStep) {
-                setVisibleStep(touchedIndex);
-              }
+
+              setVisibleStep((previous) =>
+                Math.max(previous, touchedIndex),
+              );
             }}
             style={{
               backgroundImage:
@@ -127,9 +156,11 @@ function DevelopmentProcess({
           />
         </div>
 
+        {/* Steps */}
         <div className={`relative z-10 grid ${gridColsClass}`}>
           {steps.map((item, index) => {
-            const isStepShown = isInView && visibleStep >= index;
+            const isStepShown =
+              isInView && visibleStep >= index;
 
             return (
               <div
@@ -139,18 +170,35 @@ function DevelopmentProcess({
                 }`}
               >
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.85, y: 8 }}
+                  initial={{
+                    opacity: 0,
+                    scale: 0.85,
+                    y: 8,
+                  }}
                   animate={
                     isStepShown
-                      ? { opacity: 1, scale: 1, y: 0 }
-                      : { opacity: 0, scale: 0.85, y: 8 }
+                      ? {
+                          opacity: 1,
+                          scale: 1,
+                          y: 0,
+                        }
+                      : {
+                          opacity: 0,
+                          scale: 0.85,
+                          y: 8,
+                        }
                   }
-                  transition={{ duration: 0.22, ease: 'easeOut' }}
+                  transition={{
+                    duration: 0.3,
+                    ease: 'easeOut',
+                  }}
                   className="flex flex-col items-center"
                 >
                   <div
                     className={`flex items-center justify-center bg-indigo-50 text-blue-600 shadow-xs ${
-                      compact ? 'h-[52px] w-12' : 'h-16 w-16'
+                      compact
+                        ? 'h-[52px] w-12'
+                        : 'h-16 w-16'
                     }`}
                     style={{
                       clipPath:
@@ -158,7 +206,10 @@ function DevelopmentProcess({
                     }}
                   >
                     {item.icon ? (
-                      <Icon name={item.icon} className="h-[19px] w-[19px]" />
+                      <Icon
+                        name={item.icon}
+                        className="h-[19px] w-[19px]"
+                      />
                     ) : (
                       <img
                         src={item.iconImg}
@@ -171,21 +222,29 @@ function DevelopmentProcess({
 
                   <span
                     className={`font-extrabold text-blue-600 ${
-                      compact ? 'mt-3 text-[10px]' : 'mt-4 text-xs'
+                      compact
+                        ? 'mt-3 text-[10px]'
+                        : 'mt-4 text-xs'
                     }`}
                   >
                     {item.step}
                   </span>
+
                   <h3
                     className={`mt-1 font-bold text-slate-900 ${
-                      compact ? 'text-[13px] leading-snug' : 'text-[15px]'
+                      compact
+                        ? 'text-[13px] leading-snug'
+                        : 'text-[15px]'
                     }`}
                   >
                     {item.title}
                   </h3>
+
                   <p
                     className={`mt-1 leading-relaxed text-[#6B7280] ${
-                      compact ? 'text-[11px]' : 'mt-1.5 text-[11.5px]'
+                      compact
+                        ? 'text-[11px]'
+                        : 'mt-1.5 text-[11.5px]'
                     }`}
                   >
                     {item.description}
@@ -197,7 +256,7 @@ function DevelopmentProcess({
         </div>
       </div>
 
-      {/* Mobile / Tablet responsive grid */}
+      {/* Mobile / Tablet Responsive Grid */}
       <div
         className={`grid grid-cols-1 gap-4 sm:grid-cols-2 lg:hidden ${
           showHeader ? 'mt-7' : 'mt-2'
@@ -205,10 +264,26 @@ function DevelopmentProcess({
       >
         {steps.map((item, index) => (
           <motion.div
-            key={item.step}
-            initial={{ opacity: 0, y: 12 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-            transition={{ duration: 0.4, delay: index * 0.12 }}
+            key={`${isInView}-${item.step}`}
+            initial={{
+              opacity: 0,
+              y: 12,
+            }}
+            animate={
+              isInView
+                ? {
+                    opacity: 1,
+                    y: 0,
+                  }
+                : {
+                    opacity: 0,
+                    y: 12,
+                  }
+            }
+            transition={{
+              duration: 0.4,
+              delay: isInView ? index * 0.12 : 0,
+            }}
             className="flex flex-col items-center rounded-xl border border-slate-100 bg-slate-50/50 p-5 text-center"
           >
             <div
@@ -219,7 +294,10 @@ function DevelopmentProcess({
               }}
             >
               {item.icon ? (
-                <Icon name={item.icon} className="h-[19px] w-[19px]" />
+                <Icon
+                  name={item.icon}
+                  className="h-[19px] w-[19px]"
+                />
               ) : (
                 <img
                   src={item.iconImg}
@@ -229,12 +307,15 @@ function DevelopmentProcess({
                 />
               )}
             </div>
+
             <span className="mt-3 text-xs font-extrabold text-blue-600">
               {item.step}
             </span>
+
             <h3 className="mt-1 text-[15px] font-bold text-slate-900">
               {item.title}
             </h3>
+
             <p className="mt-1.5 text-[13px] leading-relaxed text-[#6B7280]">
               {item.description}
             </p>
@@ -245,11 +326,18 @@ function DevelopmentProcess({
   );
 
   if (compact) {
-    return content;
+    return (
+      <div ref={containerRef}>
+        {content}
+      </div>
+    );
   }
 
   return (
-    <section ref={containerRef} className={sectionClassName}>
+    <section
+      ref={containerRef}
+      className={sectionClassName}
+    >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         {content}
       </div>

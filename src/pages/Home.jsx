@@ -22,61 +22,62 @@ import {
   WHY_CHOOSE_DATA,
 } from '../constants/homeData';
 
-const silkyEase = [0.16, 1, 0.3, 1];
+const silkyEase = [0.22, 1, 0.36, 1];
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 22 },
+  hidden: { opacity: 0, y: 35 },
   visible: (delay = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.85, delay, ease: silkyEase },
+    transition: { duration: 1.15, delay, ease: silkyEase },
   }),
 };
 
 const fadeLeft = {
-  hidden: { opacity: 0, x: -28 },
+  hidden: { opacity: 0, x: -40 },
   visible: (delay = 0) => ({
     opacity: 1,
     x: 0,
-    transition: { duration: 0.85, delay, ease: silkyEase },
+    transition: { duration: 1.15, delay, ease: silkyEase },
   }),
 };
 
 const fadeRight = {
-  hidden: { opacity: 0, x: 44 },
+  hidden: { opacity: 0, x: 55 },
   visible: (delay = 0) => ({
     opacity: 1,
     x: 0,
-    transition: { duration: 0.95, delay, ease: silkyEase },
+    transition: { duration: 1.3, delay, ease: silkyEase },
   }),
 };
 
 const staggerContainer = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 1 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.09,
-      delayChildren: 0.08,
+      staggerChildren: 0.16,
+      delayChildren: 0.12,
     },
   },
 };
 
 const smoothCard = {
-  hidden: { opacity: 0, y: 22, scale: 0.985 },
+  hidden: { opacity: 0, y: 35, scale: 0.98 },
   visible: {
     opacity: 1,
     y: 0,
     scale: 1,
-    transition: { duration: 0.75, ease: silkyEase },
+    transition: { duration: 1, ease: silkyEase },
   },
 };
 
-const viewportConfig = { once: true, amount: 0.12 };
+// Replays whenever an animated section enters the viewport.
+const viewportConfig = { once: false, amount: 0.2 };
 
 function AnimatedStatValue({ value }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const isInView = useInView(ref, { once: false, amount: 0.3 });
   const strValue = String(value);
   const match = strValue.match(/^([^0-9]*)(\d+(?:\.\d+)?)(.*)$/);
 
@@ -87,8 +88,11 @@ function AnimatedStatValue({ value }) {
     const target = parseFloat(numStr);
     const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
 
+    // Reset before each entrance so the counter can replay on scroll.
+    ref.current.textContent = `${prefix}0${suffix}`;
+
     const controls = animate(0, target, {
-      duration: 2.1,
+      duration: 2.5,
       ease: silkyEase,
       onUpdate: (latest) => {
         if (ref.current) {
@@ -281,27 +285,27 @@ function Home() {
             </div>
 
             <motion.div
-              variants={fadeRight}
-              initial="hidden"
-              animate="visible"
-              custom={0.18}
+              initial={{ opacity: 0, x: 90 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 1.5, delay: 0.25, ease: silkyEase }}
               className="hidden lg:col-span-6 lg:block"
             >
               <motion.img
-                initial={{ scale: 1.04 }}
-                animate={{ scale: 1, y: [0, -6, 0] }}
+                animate={{ y: [0, -5, 0] }}
                 transition={{
-                  scale: { duration: 1.15, delay: 0.18, ease: silkyEase },
                   y: {
-                    duration: 5.5,
+                    duration: 7,
                     repeat: Infinity,
+                    repeatType: 'loop',
                     ease: 'easeInOut',
-                    delay: 1.2,
                   },
                 }}
                 src={HERO_DATA.heroImage}
                 alt="Founder Code web and mobile product showcase"
-                className="w-full rounded-2xl object-contain"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="h-auto w-full rounded-2xl object-contain"
               />
             </motion.div>
           </div>
@@ -378,7 +382,7 @@ function Home() {
                   y: -5,
                   transition: { duration: 0.35, ease: silkyEase },
                 }}
-                className="group flex min-h-[265px] flex-col justify-between rounded-xl border border-slate-100 bg-white px-5 py-7 shadow-[0_6px_24px_rgba(15,23,42,0.05)] transition-colors duration-300 hover:border-blue-100 hover:shadow-md"
+                className="group flex min-h-[260px] flex-col justify-between rounded-xl border border-slate-100 bg-white px-5 py-5 shadow-[0_6px_24px_rgba(15,23,42,0.05)] transition-colors duration-300 hover:border-blue-50  hover:shadow-blue-100"
               >
                 <div>
                   <motion.div
@@ -389,7 +393,7 @@ function Home() {
                     <img
                       src={service.iconImg}
                       alt={service.title}
-                      className="h-10 w-10 object-contain"
+                      className="h-8 w-8 object-contain"
                     />
                   </motion.div>
                   <h3 className="mt-4 text-[15px] font-bold text-slate-900">
@@ -415,84 +419,118 @@ function Home() {
         </div>
       </section>
 
-      <section
-        id="portfolio"
-        className="bg-slate-50/70 pt-4 pb-6 lg:pt-5 lg:pb-8"
-      >
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportConfig}
-            className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
-          >
-            <SectionHeader
-              eyebrow="OUR WORK"
-              title="Recent Projects"
-              titleClassName="mt-1.5 text-2xl md:text-2xl font-semibold text-heading"
-            />
-            <motion.div
-  whileHover={{ x: 3 }}
-  transition={{ duration: 0.25, ease: silkyEase }}
+    
+<section
+  id="portfolio"
+  className="overflow-hidden bg-slate-50/70 pt-4 pb-6 lg:pt-5 lg:pb-8"
 >
-  <Link
-    to="/portfolio"
-    className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700"
-  >
-    <span>View All Projects</span>
-    <Icon name="arrowRight" className="h-4 w-4" />
-  </Link>
-</motion.div>
-          </motion.div>
+  <div className="mx-auto max-w-[1442px] px-4 sm:px-6 lg:px-9">
 
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportConfig}
-            className="mt-3.5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0"
-          >
-           {RECENT_PROJECTS.map((project) => (
-  <motion.div
-    key={project.id}
-    variants={smoothCard}
-    whileHover={{
-      y: -5,
-      transition: { duration: 0.35, ease: silkyEase },
-    }}
-    className="w-[82%] shrink-0 snap-start sm:w-[46%] md:w-[32%] lg:w-auto lg:shrink"
-  >
-    <Link
-      to="/portfolio"
-      className="group block overflow-hidden rounded-xl border border-slate-100 bg-white shadow-2xs transition-shadow duration-300 hover:shadow-md"
+    {/* Section Header */}
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{
+        duration: 0.55,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
     >
-      <div className="h-56 w-full overflow-hidden border-b border-slate-100 bg-slate-50 sm:h-60">
-        <motion.img
-          whileHover={{ scale: 1.05 }}
-          transition={{ duration: 0.6, ease: silkyEase }}
-          src={project.image}
-          alt={project.title}
-          className="h-full w-full object-fill"
-          loading="lazy"
-        />
-      </div>
+      <SectionHeader
+        eyebrow="OUR WORK"
+        title="Recent Projects"
+        titleClassName="mt-1.5 text-2xl md:text-2xl font-semibold text-heading"
+      />
 
-      <div className="p-4">
-        <h3 className="text-sm font-bold text-slate-900">
-          {project.title}
-        </h3>
+      <motion.div
+        whileHover={{ x: 4 }}
+        transition={{ duration: 0.25 }}
+      >
+        <Link
+          to="/portfolio"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700"
+        >
+          <span>View All Projects</span>
+          <Icon name="arrowRight" className="h-4 w-4" />
+        </Link>
+      </motion.div>
+    </motion.div>
 
-        <p className="mt-1 text-xs text-brand-muted">
-          {project.tech}
-        </p>
-      </div>
-    </Link>
-  </motion.div>
-))}
-          </motion.div>
+   
+{/* Project Cards - Same animation as Services section */}
+<motion.div
+  variants={staggerContainer}
+  initial="hidden"
+  whileInView="visible"
+  viewport={viewportConfig}
+  className="
+    mt-5 flex snap-x snap-mandatory items-stretch
+    gap-4 overflow-x-auto pb-3 pt-5 scroll-smooth
+    [scrollbar-width:none]
+    [&::-webkit-scrollbar]:hidden
+  "
+>
+  {RECENT_PROJECTS.map((project) => (
+    <motion.div
+      key={project.id}
+      variants={smoothCard}
+      whileHover={{
+        y: -5,
+        transition: {
+          duration: 0.35,
+          ease: silkyEase,
+        },
+      }}
+      className="
+        w-[82%] shrink-0 snap-start
+        sm:w-[46%] md:w-[32%] lg:w-[276px]
+      "
+    >
+      <Link
+        to="/portfolio"
+        className="
+          group flex h-full flex-col overflow-hidden
+          rounded-xl border border-slate-100
+          bg-white shadow-[0_6px_24px_rgba(15,23,42,0.05)]
+          transition-shadow duration-300
+          hover:shadow-blue-100
+        "
+      >
+        {/* Image - Animates together with card */}
+        <div className="h-[228px] w-full shrink-0 overflow-hidden bg-slate-100 sm:h-[244px]">
+          <img
+            src={project.image}
+            alt={project.title}
+            loading="eager"
+            decoding="async"
+            className="
+  h-full w-full object-fill
+  transition-none
+"
+          />
         </div>
-      </section>
+
+        {/* Project Details */}
+        <div className="flex flex-1 flex-col justify-center border-t border-slate-100 p-[19px]">
+          <h3 className="text-[16px] font-bold text-slate-900 transition-colors duration-300 group-hover:text-blue-600">
+            {project.title}
+          </h3>
+
+          <p className="mt-1 text-xs text-brand-muted">
+            {project.tech}
+          </p>
+        </div>
+      </Link>
+    </motion.div>
+  ))}
+</motion.div>
+
+
+
+  </div>
+</section>
+
 
       <motion.div
         variants={fadeUp}
@@ -536,7 +574,7 @@ function Home() {
                 <SectionHeader
                   eyebrow="WHY CHOOSE US"
                   eyebrowClassName="inline-block rounded-full bg-brand-badge px-[14.5px] py-[4.5px] text-xs font-bold tracking-[0.12em] text-blue-600 uppercase"
-                  titleClassName="mt-1.5 text-[23px] font-bold tracking-tight text-slate-900 sm:text-[29px] lg:text-[33px]"
+                  titleClassName="mt-1.5 text-[23px] leading-[1.1] font-bold tracking-tight text-slate-900 sm:text-[29px] lg:text-[33px]"
                   title={
                     <>
                       Why Clients Choose
@@ -547,7 +585,7 @@ function Home() {
                 />
               </motion.div>
 
-              <div className="mt-6 grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
+              <div className="mt-3 grid grid-cols-1 items-start gap-6 sm:grid-cols-12">
                 <motion.ul
                   variants={staggerContainer}
                   initial="hidden"
@@ -582,33 +620,33 @@ function Home() {
                 </motion.ul>
 
                 <motion.div
-                  variants={fadeRight}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={viewportConfig}
-                  custom={0.12}
-                  className="sm:col-span-5"
-                >
-                  <motion.img
-                    animate={{ y: [0, -5, 0] }}
-                    transition={{
-                      duration: 5,
-                      repeat: Infinity,
-                      ease: 'easeInOut',
-                    }}
-                    src={WHY_CHOOSE_DATA.illustration}
-                    alt="Founder Code collaborative engineering team illustration"
-                    className="w-full rounded-xl object-contain"
-                    loading="lazy"
-                  />
-                </motion.div>
+  variants={fadeRight}
+  initial="hidden"
+  whileInView="visible"
+  viewport={viewportConfig}
+  custom={0.12}
+  className="sm:col-span-5 sm:-mt-28"
+>
+  <motion.img
+    animate={{ y: [0, -5, 0] }}
+    transition={{
+      duration: 5,
+      repeat: Infinity,
+      ease: 'easeInOut',
+    }}
+    src={WHY_CHOOSE_DATA.illustration}
+    alt="Founder Code collaborative engineering team illustration"
+    className="h-[340px] w-full rounded-xl object-contain sm:h-[370px] lg:h-[400px]"
+    loading="lazy"
+  />
+</motion.div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-slate-50/60 pt-2 pb-4 lg:pt-3 lg:pb-6">
+      <section className="relative -mt-8 bg-slate-50/60 pt-2 pb-4 lg:-mt-12 lg:pt-2 lg:pb-6">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
           <motion.h2
             variants={fadeUp}
@@ -635,7 +673,7 @@ function Home() {
                   y: -4,
                   transition: { duration: 0.3, ease: silkyEase },
                 }}
-                className="flex flex-col items-center justify-center rounded-xl border border-slate-100 bg-white px-3 py-5 text-center shadow-2xs transition-colors duration-300 hover:border-blue-100 hover:shadow-sm"
+                className="flex flex-col items-center justify-center rounded-xl border border-slate-100 bg-white px-3 py-5 text-center  transition-colors duration-300 hover:border-blue-100 hover:shadow-blue-200 shadow-md"
               >
                 <motion.div
                   whileHover={{ scale: 1.08 }}
@@ -689,7 +727,7 @@ function Home() {
                     y: -4,
                     transition: { duration: 0.35, ease: silkyEase },
                   }}
-                  className="flex w-[84%] shrink-0 snap-start flex-col justify-between rounded-xl border border-slate-100 bg-white p-5 shadow-[0_4px_16px_rgba(15,23,42,0.04)] transition-shadow duration-300 hover:shadow-md sm:w-[48%] lg:w-auto lg:shrink"
+                  className="flex w-[84%] shrink-0 snap-start flex-col justify-between rounded-xl border border-slate-100 bg-white p-5  transition-shadow duration-300 hover:shadow-lg sm:w-[48%] lg:w-auto lg:shrink hover:shadow-blue-100"
                 >
                   <div>
                     <div className="flex items-center gap-3">
@@ -698,7 +736,7 @@ function Home() {
                         alt={item.name}
                         label=""
                         className="h-12 w-12 shrink-0 rounded-full"
-                        imgClassName="h-12 w-12 rounded-full object-cover"
+                        imgClassName="h-10 w-10 rounded-full object-cover"
                       />
                       <div className="min-w-0">
                         <h3 className="truncate text-[15px] font-bold text-slate-900">
@@ -710,19 +748,34 @@ function Home() {
                       </div>
                     </div>
 
-                    <div
-                      className="mt-3 flex items-center gap-0.5 text-sm text-amber-400"
-                      aria-label="5 out of 5 stars"
-                    >
-                      <span>★</span>
-                      <span>★</span>
-                      <span>★</span>
-                      <span>★</span>
-                      <span>★</span>
-                    </div>
+                    
+<div
+  className="mt-3 flex items-center gap-0.5 text-yellow-400"
+  aria-label="5 out of 5 stars"
+>
+  {[1, 2, 3, 4, 5].map((star) => (
+    <svg
+      key={star}
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400"
+      aria-hidden="true"
+    >
+      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+    </svg>
+  ))}
+</div>
+
 
                     <p
-                      className={`mt-2.5 text-[13.5px] leading-relaxed text-brand-muted ${
+                      className={`mt-2.5 text-[14px] leading-relaxed text-brand-muted ${
                         isExpanded ? '' : 'line-clamp-3'
                       }`}
                     >
@@ -747,115 +800,112 @@ function Home() {
       <section id="life" className="bg-slate-50/70 pt-5 pb-2 lg:pt-6 lg:pb-2">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <motion.div
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={viewportConfig}
-              >
-                <span className="inline-block rounded-full bg-brand-badge px-[14.5px] py-[4.5px] text-xs font-bold tracking-wider text-blue-600 uppercase">
-                  LIFE AT FOUNDERCODE
-                </span>
-                <h2 className="mt-3 mb-4 text-2xl font-semibold text-heading md:text-sm lg:text-xl">
-                  We build products and create amazing memories
-                </h2>
-              </motion.div>
-
-              <motion.div
-                variants={staggerContainer}
-                initial="hidden"
-                whileInView="visible"
-                viewport={viewportConfig}
-                className="mt-5 grid grid-cols-3 gap-2.5"
-              >
-                <motion.div
-                  variants={smoothCard}
-                  className="col-span-1 row-span-2 overflow-hidden rounded-xl"
-                >
-                  <motion.img
-                    whileHover={{ scale: 1.06 }}
-                    transition={{ duration: 0.55, ease: silkyEase }}
-                    src={GALLERY_IMAGES[0].src}
-                    alt={GALLERY_IMAGES[0].label}
-                    className="h-full min-h-[190px] w-full object-fill"
-                    loading="lazy"
-                  />
-                </motion.div>
-
-                <div className="col-span-1 flex flex-col gap-2.5">
-                  <motion.div
-                    variants={smoothCard}
-                    className="h-[100px] overflow-hidden rounded-xl"
-                  >
-                    <motion.img
-                      whileHover={{ scale: 1.06 }}
-                      transition={{ duration: 0.55, ease: silkyEase }}
-                      src={GALLERY_IMAGES[1].src}
-                      alt={GALLERY_IMAGES[1].label}
-                      className="h-full w-full object-fill"
-                      loading="lazy"
-                    />
-                  </motion.div>
-                  <motion.div
-                    variants={smoothCard}
-                    className="h-[100px] overflow-hidden rounded-xl"
-                  >
-                    <motion.img
-                      whileHover={{ scale: 1.06 }}
-                      transition={{ duration: 0.55, ease: silkyEase }}
-                      src={GALLERY_IMAGES[2].src}
-                      alt={GALLERY_IMAGES[2].label}
-                      className="h-full w-full object-fill"
-                      loading="lazy"
-                    />
-                  </motion.div>
-                </div>
-
-                <div className="col-span-1 flex flex-col gap-2.5">
-                  <motion.div
-                    variants={smoothCard}
-                    className="h-[70px] overflow-hidden rounded-xl"
-                  >
-                    <motion.img
-                      whileHover={{ scale: 1.06 }}
-                      transition={{ duration: 0.55, ease: silkyEase }}
-                      src={GALLERY_IMAGES[3].src}
-                      alt={GALLERY_IMAGES[3].label}
-                      className="h-full w-full object-fill"
-                      loading="lazy"
-                    />
-                  </motion.div>
-                  <motion.div
-                    variants={smoothCard}
-                    className="h-[70px] overflow-hidden rounded-xl"
-                  >
-                    <motion.img
-                      whileHover={{ scale: 1.06 }}
-                      transition={{ duration: 0.55, ease: silkyEase }}
-                      src={GALLERY_IMAGES[4].src}
-                      alt={GALLERY_IMAGES[4].label}
-                      className="h-full w-full object-fill"
-                      loading="lazy"
-                    />
-                  </motion.div>
-                  <motion.div
-  variants={smoothCard}
-  whileHover={{ scale: 1.03 }}
-  whileTap={{ scale: 0.98 }}
-  transition={{ duration: 0.25, ease: silkyEase }}
->
-  <Link
-    to="/gallery"
-    className="flex h-12 items-center justify-center gap-1.5 rounded-xl bg-brand-badge px-2 text-xs font-semibold text-blue-600 transition-colors hover:bg-blue-100"
+            
+<div className="lg:col-span-5">
+  <motion.div
+    variants={fadeUp}
+    initial="hidden"
+    whileInView="visible"
+    viewport={viewportConfig}
   >
-    <span>View More Photos</span>
-    <Icon name="arrowRight" className="h-3.5 w-3.5" />
-  </Link>
-</motion.div>
-                </div>
-              </motion.div>
-            </div>
+    <span className="inline-block rounded-full bg-brand-badge px-[14.5px] py-[4.5px] text-xs font-bold tracking-wider text-blue-600 uppercase">
+      LIFE AT FOUNDERCODE
+    </span>
+
+    <h2 className="mt-3 mb-4 text-2xl font-semibold text-heading md:text-sm lg:text-xl">
+      We build products and create amazing memories
+    </h2>
+  </motion.div>
+
+  <motion.div
+    variants={staggerContainer}
+    initial="hidden"
+    whileInView="visible"
+    viewport={viewportConfig}
+    className="mt-5 grid grid-cols-3 gap-2.5"
+  >
+    {/* First Large Image */}
+    <motion.div
+      variants={smoothCard}
+      className="col-span-1 row-span-2 overflow-hidden rounded-xl"
+    >
+      <img
+        src={GALLERY_IMAGES[0].src}
+        alt={GALLERY_IMAGES[0].label}
+        className="h-full min-h-[190px] w-full object-fill"
+        loading="lazy"
+      />
+    </motion.div>
+
+    {/* Middle Images */}
+    <div className="col-span-1 flex flex-col gap-2.5">
+      <motion.div
+        variants={smoothCard}
+        className="h-[100px] overflow-hidden rounded-xl"
+      >
+        <img
+          src={GALLERY_IMAGES[1].src}
+          alt={GALLERY_IMAGES[1].label}
+          className="h-full w-full object-fill"
+          loading="lazy"
+        />
+      </motion.div>
+
+      <motion.div
+        variants={smoothCard}
+        className="h-[100px] overflow-hidden rounded-xl"
+      >
+        <img
+          src={GALLERY_IMAGES[2].src}
+          alt={GALLERY_IMAGES[2].label}
+          className="h-full w-full object-fill"
+          loading="lazy"
+        />
+      </motion.div>
+    </div>
+
+    {/* Right Images */}
+    <div className="col-span-1 flex flex-col gap-2.5">
+      <motion.div
+        variants={smoothCard}
+        className="h-[70px] overflow-hidden rounded-xl"
+      >
+        <img
+          src={GALLERY_IMAGES[3].src}
+          alt={GALLERY_IMAGES[3].label}
+          className="h-full w-full object-fill"
+          loading="lazy"
+        />
+      </motion.div>
+
+      <motion.div
+        variants={smoothCard}
+        className="h-[70px] overflow-hidden rounded-xl"
+      >
+        <img
+          src={GALLERY_IMAGES[4].src}
+          alt={GALLERY_IMAGES[4].label}
+          className="h-full w-full object-fill"
+          loading="lazy"
+        />
+      </motion.div>
+
+      {/* View More Button */}
+      <motion.div
+        variants={smoothCard}
+      >
+        <Link
+          to="/gallery"
+          className="flex h-12 items-center justify-center gap-1.5 rounded-xl bg-brand-badge px-2 text-xs font-semibold text-blue-600 transition-colors hover:bg-blue-100"
+        >
+          <span>View More Photos</span>
+          <Icon name="arrowRight" className="h-3.5 w-3.5" />
+        </Link>
+      </motion.div>
+    </div>
+  </motion.div>
+</div>
+
 
             <div id="leadership" className="lg:col-span-7">
               <motion.span
@@ -883,7 +933,7 @@ function Home() {
                       y: -5,
                       transition: { duration: 0.35, ease: silkyEase },
                     }}
-                    className="flex min-h-[240px] flex-col items-center justify-center rounded-2xl border border-slate-100 bg-white px-4 py-5 text-center shadow-xs transition-shadow duration-300 hover:shadow-md"
+                    className="flex min-h-[240px] flex-col items-center justify-center rounded-2xl border border-slate-100 bg-white px-4 py-5 text-center shadow-xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100"
                   >
                     <ImagePlaceholder
                       src={member.avatar}
@@ -899,7 +949,7 @@ function Home() {
                       {member.role}
                     </p>
 
-                    <div className="mt-4 flex items-center gap-3 text-black">
+                    <div className="mt-4 flex items-center gap-5 text-black">
                       <a
                         href={member.linkedin}
                         aria-label={`${member.name} LinkedIn`}

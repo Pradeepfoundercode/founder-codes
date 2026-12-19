@@ -28,6 +28,7 @@ import taxiPortfolio from '../assets/taxibookingPortfolio.png';
 import fantasyPortfolio from '../assets/fantasySportsPortfolio.png';
 import ottPortfolio from '../assets/ottPortfolio.png';
 import crmPortfolio from '../assets/crmPotfolio.png';
+import logisticsPortfolio from '../assets/logisticsPortfolio.png';
 
 import flutterLogo from '../assets/technology/flutterlogo.png';
 import reactLogo from '../assets/technology/reactLogo.png';
@@ -78,7 +79,7 @@ export const SERVICES_DATA = [
     description:
       'Native & Cross-Platform Android & iOS Apps built with Flutter & native technologies.',
     iconImg: phoneIcon,
-    accentBg: 'bg-blue-50',
+   accentBg: 'bg-[#dbeafe]',
   },
   {
     id: 'web-dev',
@@ -86,7 +87,7 @@ export const SERVICES_DATA = [
     description:
       'Scalable websites & modern web applications using latest frameworks and technologies.',
     iconImg: laptopIcon,
-    accentBg: 'bg-purple-50',
+    accentBg: 'bg-[#f3e8ff]',
   },
   {
     id: 'crm-erp',
@@ -94,7 +95,7 @@ export const SERVICES_DATA = [
     description:
       'Custom CRM and ERP solutions to automate your business processes.',
     iconImg: gridIcon,
-    accentBg: 'bg-emerald-50',
+    accentBg: 'bg-[#ccfbf1]',
   },
   {
     id: 'ai-solutions',
@@ -102,7 +103,7 @@ export const SERVICES_DATA = [
     description:
       'AI powered solutions for automation, chatbots, prediction and smart business decisions.',
     iconImg: aiIcon,
-    accentBg: 'bg-indigo-50',
+    accentBg: 'bg-[#e0e7ff]',
   },
   {
     id: 'cloud-devops',
@@ -110,7 +111,7 @@ export const SERVICES_DATA = [
     description:
       'Cloud infrastructure, DevOps, CI/CD and server management services.',
     iconImg: cloudIcon,
-    accentBg: 'bg-sky-50',
+    accentBg: 'bg-[#dbeafe]',
   },
   {
     id: 'seo',
@@ -118,7 +119,7 @@ export const SERVICES_DATA = [
     description:
       'Boost your online visibility with SEO strategies that improve search rankings, drive organic traffic, and grow your business.',
     iconImg: uiUxIcon,
-    accentBg: 'bg-amber-50',
+    accentBg: 'bg-[#ffedd5]',
   },
 ];
 
@@ -152,6 +153,12 @@ export const RECENT_PROJECTS = [
     title: 'CRM Dashboard',
     tech: 'React, Laravel, MySQL',
     image: crmPortfolio,
+  },
+  {
+    id: 'logisticsPortfolio',
+    title: 'Logistics Platform',
+    tech: 'React, Node.js, MongoDB',
+    image: logisticsPortfolio,
   },
 ];
 
@@ -286,31 +293,31 @@ export const LEADERSHIP_TEAM = [
     name: 'Sahil Jaiswal',
     role: 'Founder & CEO',
     avatar: sahilSir,
-    linkedin: '#',
+    linkedin: 'https://www.linkedin.com/in/sahil-jaiswal-29828a18a/',
     email: 'mailto:info@foundercodes.com',
   },
   {
     id: 'l2',
     name: 'Harsh Singh',
-    role: 'Co-Founder & CTO',
+    role: 'Co-Founder',
     avatar: harshSir,
-    linkedin: '#',
+    linkedin: 'https://www.linkedin.com/in/harsh-singh-aa1632232/',
     email: 'mailto:info@foundercodes.com',
   },
   {
     id: 'l3',
     name: 'Ajay Kumar',
-    role: 'Engineering Lead',
+    role: 'Co-Founder',
     avatar: ajaySir,
-    linkedin: '#',
+    linkedin: 'https://www.linkedin.com/in/ajay-kumar-33ba30110/',
     email: 'mailto:info@foundercodes.com',
   },
   {
     id: 'l4',
     name: 'Atul Sharma',
-    role: 'Product Manager',
+    role: 'Branch Manager Noida',
     avatar: atulSir,
-    linkedin: '#',
+    linkedin: 'https://www.linkedin.com/in/atul-sharma-257b96a7/',
     email: 'mailto:info@foundercodes.com',
   },
 ];
