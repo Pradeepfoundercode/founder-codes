@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { BrowserRouter } from 'react-router-dom';
 
 import AppRoutes from './routes/AppRoutes';
@@ -13,45 +13,42 @@ import {
 } from './utils/imagePreloader';
 
 function App() {
-  const [isReady, setIsReady] = useState(false);
-
   useEffect(() => {
     let mounted = true;
 
-    const initialize = async () => {
+    const initializePreloader = async () => {
+      // Get homepage important images.
       const criticalImages = getCriticalImages();
 
-      // Download and decode homepage's important images first.
+      // Preload critical images first.
       await Promise.allSettled(
-        criticalImages.map((src) => preloadImage(src, 'high'))
+        criticalImages.map((src) =>
+          preloadImage(src, 'high')
+        )
       );
 
       if (!mounted) return;
 
-      // Reveal homepage after critical images are ready.
-      setIsReady(true);
+      // Get all local website images.
+      const allImages = getAllPageImages();
 
-      // Exclude already-preloaded critical images.
+      // Remove already loaded critical images.
       const criticalSet = new Set(criticalImages);
 
-      const remainingImages = getAllPageImages().filter(
+      const remainingImages = allImages.filter(
         (src) => !criticalSet.has(src)
       );
 
-      // Preload other page images when browser is idle.
+      // Preload remaining images in background.
       preloadInBackground(remainingImages);
     };
 
-    void initialize();
+    void initializePreloader();
 
     return () => {
       mounted = false;
     };
   }, []);
-
-  if (!isReady) {
-    return <div className="min-h-screen bg-white" />;
-  }
 
   return (
     <BrowserRouter>
