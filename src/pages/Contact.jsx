@@ -16,6 +16,8 @@ import {
   SUPPORT_TEAM_IMAGE,
   WHY_CONTACT_POINTS,
 } from '../constants/contactData';
+import SEO from '../components/seo/SEO';
+import { SEO_DATA } from '../constants/seoData';
 
 const smoothEase = [0.22, 1, 0.36, 1];
 
@@ -103,7 +105,9 @@ function Contact() {
   };
 
   return (
-    <div className="bg-white">
+    <>
+    <SEO {...SEO_DATA.contact} />
+      <div className="bg-white">
       {/* Breadcrumb */}
       <Breadcrumb current="Contact Us" className="pt-8" />
 
@@ -580,6 +584,7 @@ function Contact() {
         </div>
       </section>
     </div>
+    </>
   );
 }
 

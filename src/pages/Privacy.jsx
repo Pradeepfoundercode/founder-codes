@@ -11,6 +11,8 @@ import {
   PRIVACY_SCOPE,
   PRIVACY_STANDARDS,
 } from '../constants/privacyData';
+import SEO from '../components/seo/SEO';
+import { SEO_DATA } from '../constants/seoData';
 
 const silkyEase = [0.16, 1, 0.3, 1];
 
@@ -44,13 +46,15 @@ const smoothCard = {
   },
 };
 
-const viewportConfig = { once: true, amount: 0.12 };
+const viewportConfig = { once: false, amount: 0.12 };
 
 function Privacy() {
   const [openFaqId, setOpenFaqId] = useState(PRIVACY_FAQS[0].id);
 
   return (
-    <div className="overflow-x-clip bg-white">
+    <>
+    <SEO {...SEO_DATA.privacy} />
+      <div className="overflow-x-clip bg-white">
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-b from-slate-50/70 to-white pt-6 pb-12 lg:pb-14">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
@@ -133,7 +137,7 @@ function Privacy() {
                 >
                   <Link
                     to="/portfolio"
-                    className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-xs font-semibold text-heading transition-colors duration-250 hover:border-blue-400 hover:text-blue-600 sm:text-sm"
+                    className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-xs font-semibold text-heading transition-colors duration-250 hover:border-blue-400 hover:bg-blue-600 hover:text-white sm:text-sm"
                   >
                     {PRIVACY_HERO.secondaryCta}
                   </Link>
@@ -514,6 +518,7 @@ function Privacy() {
         </div>
       </section>
     </div>
+    </>
   );
 }
 

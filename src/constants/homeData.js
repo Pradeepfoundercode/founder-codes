@@ -23,12 +23,12 @@ import buildingIcon from '../assets/buildingIcon.png';
 import gameIcon from '../assets/gameIcon.png';
 import logisticIcon from '../assets/logisticicon.png';
 
-import groceryPortfolio from '../assets/groceryPortfolio.png';
-import taxiPortfolio from '../assets/taxibookingPortfolio.png';
-import fantasyPortfolio from '../assets/fantasySportsPortfolio.png';
-import ottPortfolio from '../assets/ottPortfolio.png';
-import crmPortfolio from '../assets/crmPotfolio.png';
-import logisticsPortfolio from '../assets/logisticsPortfolio.png';
+import groceryPortfolio from '../assets/groceryPortfolio.webp';
+import taxiPortfolio from '../assets/taxibookingPortfolio.webp';
+import fantasyPortfolio from '../assets/fantasySportsPortfolio.webp';
+import ottPortfolio from '../assets/ottPortfolio.webp';
+import crmPortfolio from '../assets/crmPotfolio.webp';
+import logisticsPortfolio from '../assets/logisticsPortfolio.webp';
 
 import flutterLogo from '../assets/technology/flutterlogo.png';
 import reactLogo from '../assets/technology/reactLogo.png';

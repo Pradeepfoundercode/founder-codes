@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import WhatsAppContact from '../footer/WhatsAppContact';
 
 const silkyEase = [0.16, 1, 0.3, 1];
 
@@ -135,6 +136,8 @@ function AskAiWidget() {
           </motion.div>
         ) : null}
       </AnimatePresence>
+
+      <WhatsAppContact />
 
       {/* Floating Ask AI Button */}
       <motion.button

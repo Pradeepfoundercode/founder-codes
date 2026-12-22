@@ -21,6 +21,8 @@ import {
   TESTIMONIALS_DATA,
   WHY_CHOOSE_DATA,
 } from '../constants/homeData';
+import SEO from '../components/seo/SEO';
+import { SEO_DATA } from '../constants/seoData';
 
 const silkyEase = [0.22, 1, 0.36, 1];
 
@@ -131,7 +133,11 @@ function Home() {
   };
 
   return (
-    <div className="overflow-x-clip">
+    <>
+
+
+   <SEO {...SEO_DATA.home} />
+      <div className="overflow-x-clip">
       <section
         id="home"
         className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-blue-50/30 to-white pt-6 pb-6 lg:pt-8 lg:pb-8"
@@ -1006,6 +1012,7 @@ function Home() {
         <CtaBanner />
       </motion.div>
     </div>
+    </>
   );
 }
 

@@ -11,24 +11,26 @@ import {
   INDUSTRY_MENTORS,
   LEGAL_EXPERTS,
 } from '../constants/expertsData';
+import SEO from '../components/seo/SEO';
+import { SEO_DATA } from '../constants/seoData';
 
-const silkyEase = [0.16, 1, 0.3, 1];
+const silkyEase = [0.22, 1, 0.36, 1];
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 22 },
+  hidden: { opacity: 0, y: 35 },
   visible: (delay = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.85, delay, ease: silkyEase },
+    transition: { duration: 1.15, delay, ease: silkyEase },
   }),
 };
 
 const fadeRight = {
-  hidden: { opacity: 0, x: 44 },
+  hidden: { opacity: 0, x: 55 },
   visible: (delay = 0) => ({
     opacity: 1,
     x: 0,
-    transition: { duration: 0.95, delay, ease: silkyEase },
+    transition: { duration: 1.3, delay, ease: silkyEase },
   }),
 };
 
@@ -37,27 +39,27 @@ const staggerContainer = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.06,
+      staggerChildren: 0.16,
+      delayChildren: 0.12,
     },
   },
 };
 
 const smoothCard = {
-  hidden: { opacity: 0, y: 22, scale: 0.985 },
+  hidden: { opacity: 0, y: 35, scale: 0.98 },
   visible: {
     opacity: 1,
     y: 0,
     scale: 1,
-    transition: { duration: 0.75, ease: silkyEase },
+    transition: { duration: 1, ease: silkyEase },
   },
 };
 
-const viewportConfig = { once: true, amount: 0.12 };
+const viewportConfig = { once: false, amount: 0.2 };
 
 function AnimatedStatValue({ value }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const isInView = useInView(ref, { once: false, amount: 0.3 });
   const strValue = String(value);
   const match = strValue.match(/^([^0-9]*)(\d+(?:\.\d+)?)(.*)$/);
 
@@ -65,11 +67,12 @@ function AnimatedStatValue({ value }) {
     if (!isInView || !match || !ref.current) return;
 
     const [, prefix, numStr, suffix] = match;
+    ref.current.textContent = `${prefix}0${suffix}`;
     const target = parseFloat(numStr);
     const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
 
     const controls = animate(0, target, {
-      duration: 2.1,
+      duration: 2.5,
       ease: silkyEase,
       onUpdate: (latest) => {
         if (ref.current) {
@@ -94,7 +97,10 @@ function AnimatedStatValue({ value }) {
 
 function Experts() {
   return (
-    <div className="overflow-x-clip">
+    <>
+
+    <SEO {...SEO_DATA.experts} />
+      <div className="overflow-x-clip">
       <motion.div
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -157,7 +163,7 @@ function Experts() {
     whileTap={{ scale: 0.98 }}
     transition={{ duration: 0.3, ease: silkyEase }}
     href="#mentors"
-    className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-[26px] py-3 text-base font-semibold text-white shadow-sm transition-colors duration-300 hover:bg-blue-700"
+    className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-[26px] py-2 text-base font-semibold text-white shadow-sm transition-colors duration-300 hover:bg-blue-700"
   >
     <Icon name="users" className="h-4 w-4" />
     <span>{EXPERTS_HERO.primaryCta}</span>
@@ -171,7 +177,7 @@ function Experts() {
   >
     <Link
       to="/contact"
-      className="inline-flex items-center gap-2 rounded-lg border-2 border-[#2563EB] bg-white px-[26px] py-3 text-base font-semibold text-[#2563EB] transition-colors duration-300 hover:bg-[#2563EB] hover:text-white"
+      className="inline-flex items-center gap-2 rounded-lg border-2 border-[#2563EB] bg-white px-[26px] py-2 text-base font-semibold text-[#2563EB] transition-colors duration-300 hover:bg-[#2563EB] hover:text-white"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -217,7 +223,7 @@ function Experts() {
   </motion.div>
 
   <motion.div
-    initial={{ opacity: 0, x: 24 }}
+    initial={{ opacity: 0, x: 55 }}
     animate={{ opacity: 1, x: 0, y: [0, -5, 0] }}
     transition={{
       opacity: { duration: 0.7, delay: 0.5 },
@@ -258,7 +264,7 @@ function Experts() {
   </motion.div>
 
   <motion.div
-    initial={{ opacity: 0, x: -24 }}
+    initial={{ opacity: 0, x: -40 }}
     animate={{ opacity: 1, x: 0, y: [0, 5, 0] }}
     transition={{
       opacity: { duration: 0.7, delay: 0.62 },
@@ -300,7 +306,7 @@ function Experts() {
   </motion.div>
 
   <motion.div
-    initial={{ opacity: 0, x: 24 }}
+    initial={{ opacity: 0, x: 55 }}
     animate={{ opacity: 1, x: 0, y: [0, -4, 0] }}
     transition={{
       opacity: { duration: 0.7, delay: 0.74 },
@@ -342,98 +348,132 @@ function Experts() {
         </div>
       </section>
 
-      <section id="mentors" className="bg-slate-50/50">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <motion.h2
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewportConfig}
-              className="text-2xl font-bold text-heading sm:text-3xl"
+     
+
+<section id="mentors" className="overflow-hidden bg-slate-50/50">
+  <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+
+    {/* Section Header */}
+    <div className="text-center">
+      <motion.h2
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportConfig}
+        className="text-2xl font-bold text-heading sm:text-3xl"
+      >
+        Industry Mentors &amp; Advisors
+      </motion.h2>
+
+      <motion.div
+        initial={{ scaleX: 0, opacity: 0 }}
+        whileInView={{ scaleX: 1, opacity: 1 }}
+        viewport={viewportConfig}
+        transition={{
+          duration: 0.65,
+          delay: 0.15,
+          ease: silkyEase,
+        }}
+        className="mx-auto mt-2.5 h-1 w-14 origin-center rounded-full bg-accent-green"
+      />
+    </div>
+
+    {/* Mentor Cards - Horizontal Scroll */}
+    <motion.div
+      variants={staggerContainer}
+      initial="hidden"
+      whileInView="visible"
+      viewport={viewportConfig}
+      className="
+        mt-5 flex snap-x snap-mandatory items-stretch
+        gap-4 overflow-x-auto pb-3 pt-3 scroll-smooth
+        [scrollbar-width:none]
+        [&::-webkit-scrollbar]:hidden
+      "
+    >
+      {INDUSTRY_MENTORS.map((mentor) => (
+        <motion.article
+          key={mentor.id}
+          variants={smoothCard}
+          whileHover={{
+            y: -5,
+            transition: {
+              duration: 0.35,
+              ease: silkyEase,
+            },
+          }}
+          className="
+            relative flex w-[72%] shrink-0 snap-start
+            flex-col items-center justify-between
+            rounded-2xl border border-slate-100
+            bg-white px-4 py-3.5 text-center
+            shadow-[0_2px_10px_rgba(15,23,42,0.06)]
+            transition-shadow duration-300 hover:shadow-md
+            sm:w-[35%] md:w-[24%] lg:w-[19%]
+          "
+        >
+          {/* Settings Icon */}
+          <span
+            className="absolute top-3 right-3 flex h-6 w-6 items-center justify-center rounded-full bg-accent-green/15 text-accent-green"
+            aria-hidden="true"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-3 w-3 text-accent-green"
             >
-              Industry Mentors &amp; Advisors
-            </motion.h2>
-            <motion.div
-              initial={{ scaleX: 0, opacity: 0 }}
-              whileInView={{ scaleX: 1, opacity: 1 }}
-              viewport={viewportConfig}
-              transition={{ duration: 0.65, delay: 0.15, ease: silkyEase }}
-              className="mx-auto mt-2.5 h-1 w-14 origin-center rounded-full bg-accent-green"
-            />
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </span>
+
+          {/* Mentor Details */}
+          <div className="flex flex-col items-center">
+            <div className="h-20 w-20 overflow-hidden rounded-full border-2 border-slate-100 bg-slate-50">
+              <img
+                src={mentor.avatar}
+                alt={mentor.name}
+                className="h-full w-full object-fill"
+                loading="lazy"
+              />
+            </div>
+
+            <h3 className="mt-2 text-sm font-bold text-heading whitespace-normal">
+              {mentor.name}
+            </h3>
+
+            <p className="mt-0.5 text-xs font-medium text-blue-600">
+              {mentor.role}
+            </p>
           </div>
 
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportConfig}
-            className="mx-auto mt-8 flex max-w-7xl snap-x snap-mandatory gap-3.5 overflow-x-auto pb-3 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-6 lg:overflow-visible lg:pb-0"
-          >
-            {INDUSTRY_MENTORS.map((mentor) => (
-              <motion.article
-                key={mentor.id}
-                variants={smoothCard}
-                whileHover={{
-                  y: -5,
-                  transition: { duration: 0.35, ease: silkyEase },
-                }}
-                className="relative flex w-[72%] shrink-0 snap-start flex-col items-center justify-between rounded-2xl border border-slate-100 bg-white px-3.5 py-4 text-center shadow-[0_2px_10px_rgba(15,23,42,0.06)] transition-shadow duration-300 hover:shadow-md sm:w-[44%] md:w-[30%] lg:w-auto lg:shrink"
-              >
-                <span
-                  className="absolute top-3 right-3 flex h-6 w-6 items-center justify-center rounded-full bg-accent-green/15 text-accent-green"
-                  aria-hidden="true"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-3 w-3 text-accent-green"
-                  >
-                    <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                </span>
-
-                <div className="flex flex-col items-center">
-                  <div className="h-16 w-16 overflow-hidden rounded-full border-2 border-slate-100 bg-slate-50">
-                    <img
-                      src={mentor.avatar}
-                      alt={mentor.name}
-                      className="h-full w-full object-cover"
-                      loading="lazy"
-                    />
-                  </div>
-                  <h3 className="mt-2.5 text-sm font-bold text-heading">
-                    {mentor.name}
-                  </h3>
-                  <p className="mt-1 text-xs font-medium text-blue-600">
-                    {mentor.role}
-                  </p>
-                </div>
-
-                <div className="mt-3 flex flex-wrap items-center justify-center gap-2 border-t border-slate-100 pt-2.5">
-                  {mentor.orgs.map((orgLogo, idx) => (
-                    <img
-                      key={idx}
-                      src={orgLogo}
-                      alt="Organization logo"
-                      className="h-5 w-auto object-contain"
-                      loading="lazy"
-                    />
-                  ))}
-                </div>
-              </motion.article>
+          {/* Organization Logos */}
+          <div className="mt-2 flex w-full flex-wrap items-center justify-center gap-2 border-t border-slate-100 pt-2">
+            {mentor.orgs.map((orgLogo, idx) => (
+              <img
+                key={idx}
+                src={orgLogo}
+                alt="Organization logo"
+                className="h-5 w-auto object-contain"
+                loading="lazy"
+              />
             ))}
-          </motion.div>
-        </div>
-      </section>
+          </div>
+        </motion.article>
+      ))}
+    </motion.div>
+
+  </div>
+</section>
+
+
 
       <section className="bg-white py-8">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-5 lg:px-4">
@@ -471,7 +511,7 @@ function Experts() {
                   y: -5,
                   transition: { duration: 0.35, ease: silkyEase },
                 }}
-                className="relative flex flex-col items-start gap-4 rounded-2xl border border-slate-100 bg-white px-4 py-6 shadow-xs transition-shadow duration-300 hover:shadow-md sm:flex-row"
+                className="relative flex flex-col items-start gap-4 rounded-2xl border border-slate-100 bg-white px-4 py-4 shadow-xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 sm:flex-row"
               >
                 <span
                   className={`absolute top-3 left-3 z-10 flex h-8 w-8 items-center justify-center rounded-md text-white shadow-xs ${expert.badgeBg}`}
@@ -480,7 +520,7 @@ function Experts() {
                   <Icon name={expert.badgeIcon} className="h-4 w-4" />
                 </span>
 
-                <div className="mx-auto flex h-40 w-28 shrink-0 items-center justify-center sm:mx-0 sm:ml-6">
+                <div className="mx-auto flex h-38 w-30 shrink-0 items-center justify-center sm:mx-0 sm:ml-6">
                   <img
                     src={expert.avatar}
                     alt={expert.name}
@@ -696,10 +736,10 @@ function Experts() {
       <section id="contact" className="bg-white pb-10">
   <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
     <motion.div
-      initial={{ opacity: 0, y: 24, scale: 0.985 }}
+      initial={{ opacity: 0, y: 35, scale: 0.98 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={viewportConfig}
-      transition={{ duration: 0.8, ease: silkyEase }}
+      transition={{ duration: 1.15, ease: silkyEase }}
       className="relative overflow-hidden rounded-2xl bg-[radial-gradient(ellipse_85%_120%_at_95%_100%,#e3eeff_0%,#93bbfc_22%,#3a76f4_48%,#1d63ed_75%)] px-6 py-5 text-white shadow-lg sm:px-10 sm:py-6"
     >
       <div
@@ -783,6 +823,7 @@ function Experts() {
   </div>
 </section>
     </div>
+    </>
   );
 }
 

@@ -8,6 +8,8 @@ import {
   GALLERY_STATS,
   GALLERY_TOPICS,
 } from '../constants/galleryData';
+import SEO from '../components/seo/SEO';
+import { SEO_DATA } from '../constants/seoData';
 
 const silkyEase = [0.16, 1, 0.3, 1];
 
@@ -50,7 +52,54 @@ const smoothCard = {
   },
 };
 
-const viewportConfig = { once: true, amount: 0.12 };
+const viewportConfig = { once: false, amount: 0.12 };
+const collageCard = {
+  hidden: { opacity: 0, x: 200, rotate: 0 },
+  visible: ({ delay, rotate }) => ({
+    opacity: 1,
+    x: [200, -30, 20, -11, 5, -2, 0],
+    rotate: [
+      rotate + 12,
+      rotate - 5,
+      rotate + 3.5,
+      rotate - 2,
+      rotate + 1,
+      rotate - 0.3,
+      rotate,
+    ],
+    transition: {
+      opacity: { duration: 0.35, delay },
+      x: {
+        duration: 1.05,
+        delay,
+        times: [0, 0.4, 0.58, 0.73, 0.86, 0.94, 1],
+        ease: 'easeOut',
+      },
+      rotate: {
+        duration: 1.05,
+        delay,
+        times: [0, 0.4, 0.58, 0.73, 0.86, 0.94, 1],
+        ease: 'easeOut',
+      },
+    },
+  }),
+};
+
+const collagePop = {
+  hidden: { opacity: 0, scale: 0 },
+  visible: (delay = 0) => ({
+    opacity: 1,
+    scale: [0, 1.3, 0.9, 1.05, 1],
+    transition: {
+      duration: 0.6,
+      delay,
+      times: [0, 0.45, 0.7, 0.88, 1],
+      ease: 'easeOut',
+    },
+  }),
+};
+
+
 
 const INITIAL_COUNT = 9;
 
@@ -173,6 +222,7 @@ function AnimatedStatValue({ value }) {
 function Gallery() {
   const [selectedCategory, setSelectedCategory] = useState('All Photos');
   const [showAll, setShowAll] = useState(false);
+  const [collageKey, setCollageKey] = useState(0);
 
   const filteredPhotos =
     selectedCategory === 'All Photos'
@@ -191,7 +241,9 @@ function Gallery() {
   };
 
   return (
-    <div className="overflow-x-clip">
+    <>
+    <SEO {...SEO_DATA.gallery} />
+      <div className="overflow-x-clip">
       <motion.div
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -226,67 +278,93 @@ function Gallery() {
               </motion.p>
             </div>
 
-            <motion.div
-              variants={fadeRight}
-              initial="hidden"
-              animate="visible"
-              custom={0.16}
-              className="hidden justify-center lg:col-span-6 lg:-mt-16 lg:flex lg:justify-end"
-            >
-              <div className="relative h-60 w-full max-w-[380px] sm:h-72 sm:max-w-[430px]">
-                <motion.img
-                  initial={{ opacity: 0, x: 26, rotate: 2 }}
-                  animate={{ opacity: 1, x: 0, rotate: 2 }}
-                  transition={{ duration: 0.85, delay: 0.22, ease: silkyEase }}
-                  src={GALLERY_HERO.collageImages[2]}
-                  alt="FounderCode gallery highlight"
-                  className="absolute top-0 right-0 h-36 w-36 rounded-2xl border-4 border-white object-fill shadow-lg sm:h-44 sm:w-44"
-                />
-                <motion.img
-                  initial={{ opacity: 0, x: 22, rotate: -1 }}
-                  animate={{ opacity: 1, x: 0, rotate: -1 }}
-                  transition={{ duration: 0.85, delay: 0.34, ease: silkyEase }}
-                  src={GALLERY_HERO.collageImages[1]}
-                  alt="FounderCode team celebration"
-                  className="absolute top-12 right-24 z-10 h-36 w-36 rounded-2xl border-4 border-white object-fill shadow-xl sm:top-14 sm:right-28 sm:h-44 sm:w-44"
-                />
-                <motion.img
-                  initial={{ opacity: 0, y: 20, rotate: 1 }}
-                  animate={{ opacity: 1, y: 0, rotate: 1 }}
-                  transition={{ duration: 0.85, delay: 0.46, ease: silkyEase }}
-                  src={GALLERY_HERO.collageImages[0]}
-                  alt="FounderCode team group"
-                  className="absolute bottom-0 left-2 z-20 h-36 w-36 rounded-2xl border-4 border-white object-fill shadow-xl sm:left-4 sm:h-44 sm:w-44"
-                />
-                <motion.span
-                  animate={{ y: [0, -5, 0] }}
-                  transition={{
-                    duration: 4.5,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                    delay: 1.1,
-                  }}
-                  className="absolute top-28 right-36 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-white shadow-xl sm:top-32 sm:right-44 sm:h-14 sm:w-14"
-                >
-                  <svg
-                    className="h-6 w-6 sm:h-7 sm:w-7"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    aria-hidden="true"
-                  >
-                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
-                    <circle cx="9" cy="9" r="2" />
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"
-                    />
-                  </svg>
-                </motion.span>
-              </div>
-            </motion.div>
+         <motion.div
+  variants={fadeRight}
+  initial="hidden"
+  animate="visible"
+  custom={0.1}
+  className="hidden justify-center lg:col-span-6 lg:-mt-24 lg:flex lg:justify-end"
+>
+  <div
+    key={collageKey}
+    className="relative aspect-[530/356] w-full max-w-[400px]"
+  >
+    {/* Top-right card (pehle aata hai) */}
+    <motion.img
+      variants={collageCard}
+      initial="hidden"
+      animate="visible"
+      custom={{ delay: 0.2, rotate: 3 }}
+      src={GALLERY_HERO.collageImages[2]}
+      alt="FounderCode gallery highlight"
+      className="absolute top-0 left-[52.5%] z-0 h-[56%] w-[50%] rounded-lg border-2 border-white object-cover shadow-md"
+    />
+
+    {/* Middle card (dusra) */}
+    <motion.img
+      variants={collageCard}
+      initial="hidden"
+      animate="visible"
+      custom={{ delay: 0.65, rotate: -0.5 }}
+      src={GALLERY_HERO.collageImages[1]}
+      alt="FounderCode team celebration"
+      className="absolute top-[20.5%] left-[31.7%] z-10 h-[57.6%] w-[52.6%] rounded-lg border-2 border-white object-cover shadow-lg"
+    />
+
+    {/* Bottom-left card (teesra) */}
+    <motion.img
+      variants={collageCard}
+      initial="hidden"
+      animate="visible"
+      custom={{ delay: 1.1, rotate: 3 }}
+      src={GALLERY_HERO.collageImages[0]}
+      alt="FounderCode team group"
+      className="absolute top-[50.8%] left-0 z-20 h-[49%] w-[45%] rounded-lg border-2 border-white object-cover shadow-lg"
+    />
+
+    {/* Center blue icon circle (click karke replay) */}
+    <motion.button
+      type="button"
+      aria-label="Replay gallery animation"
+      onClick={() => setCollageKey((k) => k + 1)}
+      variants={collagePop}
+     
+      animate="visible"
+      custom={1.9}
+      whileHover={{ scale: 1.1 }}
+      whileTap={{ scale: 0.9 }}
+      className="absolute top-[40.6%] left-[49.8%] z-30 w-[15%] cursor-pointer"
+    >
+      <motion.span
+        animate={{ y: [0, -5, 0] }}
+        transition={{
+          duration: 4.5,
+          repeat: Infinity,
+          ease: 'easeInOut',
+          delay: 2.6,
+        }}
+        className="flex aspect-square w-full items-center justify-center rounded-full bg-blue-600 text-white shadow-lg"
+      >
+        <svg
+          className="h-1/2 w-1/2"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={2}
+          aria-hidden="true"
+        >
+          <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+          <circle cx="9" cy="9" r="2" />
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"
+          />
+        </svg>
+      </motion.span>
+    </motion.button>
+  </div>
+</motion.div>
           </div>
         </div>
       </section>
@@ -666,6 +744,7 @@ function Gallery() {
         </div>
       </section>
     </div>
+    </>
   );
 }
 

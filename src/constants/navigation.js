@@ -40,7 +40,7 @@ export const FOOTER_SECTIONS = {
   corporateInfo: [
     { label: 'About Us', href: '/about' },
     { label: 'Careers', href: '/careers' },
-    { label: 'Privacy', href: '/privacy' },
+    { label: 'Privacy', href: '/privacy-policy' },
     { label: 'Contact Us', href: '/contact' },
     { label: 'Service Offering', href: '/services' },
   ],

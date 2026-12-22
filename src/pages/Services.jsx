@@ -17,49 +17,52 @@ import {
   SERVICES_HERO,
   SERVICES_WHY_CHOOSE,
 } from '../constants/servicesData';
+import { SEO_DATA } from '../constants/seoData';
+import SEO from '../components/seo/SEO';
 
-const silkyEase = [0.16, 1, 0.3, 1];
+const silkyEase = [0.22, 1, 0.36, 1];
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 22 },
+  hidden: { opacity: 0, y: 35 },
   visible: (delay = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.85, delay, ease: silkyEase },
+    transition: { duration: 1.15, delay, ease: silkyEase },
   }),
 };
 
 const fadeRight = {
-  hidden: { opacity: 0, x: 44 },
+  hidden: { opacity: 0, x: 55 },
   visible: (delay = 0) => ({
     opacity: 1,
     x: 0,
-    transition: { duration: 0.95, delay, ease: silkyEase },
+    transition: { duration: 1.3, delay, ease: silkyEase },
   }),
 };
 
 const staggerContainer = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 1 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.09,
-      delayChildren: 0.08,
+      staggerChildren: 0.16,
+      delayChildren: 0.12,
     },
   },
 };
 
 const smoothCard = {
-  hidden: { opacity: 0, y: 22, scale: 0.985 },
+  hidden: { opacity: 0, y: 35, scale: 0.98 },
   visible: {
     opacity: 1,
     y: 0,
     scale: 1,
-    transition: { duration: 0.75, ease: silkyEase },
+    transition: { duration: 1, ease: silkyEase },
   },
 };
 
-const viewportConfig = { once: true, amount: 0.12 };
+// Replays smoothly whenever an animated section re-enters the viewport.
+const viewportConfig = { once: false, amount: 0.2 };
 
 function Services() {
   const [openFaqId, setOpenFaqId] = useState(null);
@@ -69,7 +72,9 @@ function Services() {
   };
 
   return (
-    <div className="overflow-x-clip">
+    <>
+    <SEO {...SEO_DATA.services} />
+      <div className="overflow-x-clip">
       <motion.div
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -87,7 +92,7 @@ function Services() {
                 initial="hidden"
                 animate="visible"
                 custom={0.08}
-                className="mb-5 text-3xl leading-tight font-semibold tracking-tight text-[#111827] md:text-4xl lg:text-[48.5px] lg:leading-[40px]"
+                className="mb-5 text-3xl leading-tight font-semibold tracking-tight text-[#111827] md:text-4xl lg:text-[48px] lg:leading-[40px]"
               >
                 {SERVICES_HERO.titleLine1}
                 <br />
@@ -212,7 +217,7 @@ function Services() {
                   y: -5,
                   transition: { duration: 0.35, ease: silkyEase },
                 }}
-                className="rounded-xl border border-slate-100 bg-white p-5 shadow-2xs transition-colors duration-300 hover:border-blue-100 hover:shadow-md"
+                className="rounded-xl border border-slate-100 bg-white p-5 shadow-2xs transition-colors duration-300 hover:border-blue-100 hover:shadow-md hover:shadow-blue-100"
               >
                 <div className="flex items-start gap-5">
                   <motion.div
@@ -357,12 +362,12 @@ function Services() {
                   y: -5,
                   transition: { duration: 0.35, ease: silkyEase },
                 }}
-                className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-100 bg-white shadow-2xs transition-shadow duration-300 hover:shadow-md"
+                className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-100 bg-white shadow-2xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100"
               >
                 <div>
                   <div className="h-48 w-full overflow-hidden border-b border-slate-100 bg-slate-50">
                     <motion.img
-                      whileHover={{ scale: 1.05 }}
+                      
                       transition={{ duration: 0.6, ease: silkyEase }}
                       src={study.image}
                       alt={study.title}
@@ -383,7 +388,6 @@ function Services() {
                   </div>
                 </div>
 
-                
 <div className="px-4 pt-2 pb-5">
   <motion.div
     whileHover={{ scale: 1.03 }}
@@ -405,7 +409,7 @@ function Services() {
             ))}
           </motion.div>
 
-          
+      
 <motion.div
   variants={fadeUp}
   initial="hidden"
@@ -517,6 +521,7 @@ function Services() {
         <CtaBanner leftImage={SERVICES_CTA.leftImage} />
       </motion.div>
     </div>
+    </>
   );
 }
 

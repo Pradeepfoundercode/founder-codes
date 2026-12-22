@@ -16,24 +16,26 @@ import {
   PORTFOLIO_PROJECTS,
   PORTFOLIO_STATS,
 } from '../constants/portfolioData';
+import { SEO_DATA } from '../constants/seoData';
+import SEO from '../components/seo/SEO';
 
-const silkyEase = [0.16, 1, 0.3, 1];
+const silkyEase = [0.22, 1, 0.36, 1];
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 22 },
+  hidden: { opacity: 0, y: 35 },
   visible: (delay = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.85, delay, ease: silkyEase },
+    transition: { duration: 1.15, delay, ease: silkyEase },
   }),
 };
 
 const fadeRight = {
-  hidden: { opacity: 0, x: 44 },
+  hidden: { opacity: 0, x: 55 },
   visible: (delay = 0) => ({
     opacity: 1,
     x: 0,
-    transition: { duration: 0.95, delay, ease: silkyEase },
+    transition: { duration: 1.3, delay, ease: silkyEase },
   }),
 };
 
@@ -42,23 +44,23 @@ const staggerContainer = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.06,
+      staggerChildren: 0.16,
+      delayChildren: 0.12,
     },
   },
 };
 
 const smoothCard = {
-  hidden: { opacity: 0, y: 22, scale: 0.985 },
+  hidden: { opacity: 0, y: 35, scale: 0.98 },
   visible: {
     opacity: 1,
     y: 0,
     scale: 1,
-    transition: { duration: 0.7, ease: silkyEase },
+    transition: { duration: 1, ease: silkyEase },
   },
 };
 
-const viewportConfig = { once: true, amount: 0.12 };
+const viewportConfig = { once: false, amount: 0.2 };
 
 const CARD_TECH_LOGOS = [
   { name: 'Flutter', logo: flutterLogo },
@@ -68,7 +70,7 @@ const CARD_TECH_LOGOS = [
 
 function AnimatedStatValue({ value }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const isInView = useInView(ref, { once: false, amount: 0.3 });
   const strValue = String(value);
   const match = strValue.match(/^([^0-9]*)(\d+(?:\.\d+)?)(.*)$/);
 
@@ -76,11 +78,12 @@ function AnimatedStatValue({ value }) {
     if (!isInView || !match || !ref.current) return;
 
     const [, prefix, numStr, suffix] = match;
+    ref.current.textContent = `${prefix}0${suffix}`;
     const target = parseFloat(numStr);
     const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
 
     const controls = animate(0, target, {
-      duration: 2.1,
+      duration: 2.5,
       ease: silkyEase,
       onUpdate: (latest) => {
         if (ref.current) {
@@ -173,7 +176,9 @@ function Portfolio() {
         : PORTFOLIO_PROJECTS.filter((item) => item.category === activeCategory);
 
   return (
-    <div className="overflow-x-clip">
+    <>
+    <SEO {...SEO_DATA.portfolio} />
+      <div className="overflow-x-clip">
       <motion.div
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -292,7 +297,7 @@ function Portfolio() {
                   whileTap={{ scale: 0.97 }}
                   transition={{ duration: 0.25, ease: silkyEase }}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`group inline-flex shrink-0 cursor-pointer items-center gap-2.5 rounded-xl border px-[18px] py-[11px] text-sm font-semibold whitespace-nowrap transition-colors duration-250 ${
+                  className={`group inline-flex shrink-0 cursor-pointer items-center gap-2.5 rounded-xl border px-[16px] py-[5px] text-sm font-semibold whitespace-nowrap transition-colors duration-250 ${
                     isActive
                       ? 'border-blue-600 bg-blue-600 text-white shadow-sm'
                       : 'border-slate-200 bg-white text-brand-muted hover:border-blue-600 hover:bg-blue-600 hover:text-white hover:shadow-sm'
@@ -323,17 +328,17 @@ function Portfolio() {
                 <motion.article
                   layout
                   key={project.id}
-                  initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                  initial={{ opacity: 0, y: 35, scale: 0.98 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{
                     opacity: 0,
                     scale: 0.96,
                     transition: { duration: 0.25 },
                   }}
-                  viewport={{ once: true, amount: 0.08 }}
+                  viewport={{ once: false, amount: 0.2 }}
                   transition={{
-                    duration: 0.6,
-                    delay: Math.min(index * 0.05, 0.25),
+                    duration: 1,
+                    delay: Math.min(index * 0.08, 0.4),
                     ease: silkyEase,
                   }}
                   whileHover={{
@@ -350,11 +355,10 @@ function Portfolio() {
                         {project.badge}
                       </span>
                       <motion.img
-                        whileHover={{ scale: 1.05 }}
                         transition={{ duration: 0.55, ease: silkyEase }}
                         src={project.image}
                         alt={project.title}
-                        className="h-full w-full object-fill"
+                        className="h-full w-full object-cover"
                         loading="lazy"
                       />
                     </div>
@@ -605,17 +609,17 @@ function Portfolio() {
       <section id="contact" className="bg-white pt-0 pb-12 lg:pb-14">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.985 }}
+            initial={{ opacity: 0, y: 35, scale: 0.98 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={viewportConfig}
-            transition={{ duration: 0.8, ease: silkyEase }}
+            transition={{ duration: 1.15, ease: silkyEase }}
             className="flex flex-col items-center justify-between gap-6 rounded-2xl border border-blue-100/70 bg-[#eef4ff] px-6 py-5 shadow-2xs sm:px-10 lg:flex-row"
           >
             <motion.div
-              initial={{ opacity: 0, x: -24 }}
+              initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={viewportConfig}
-              transition={{ duration: 0.8, delay: 0.1, ease: silkyEase }}
+              transition={{ duration: 1.15, delay: 0.12, ease: silkyEase }}
               className="hidden shrink-0 lg:block"
             >
               <img
@@ -689,10 +693,10 @@ function Portfolio() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 24 }}
+              initial={{ opacity: 0, x: 55 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={viewportConfig}
-              transition={{ duration: 0.8, delay: 0.16, ease: silkyEase }}
+              transition={{ duration: 1.3, delay: 0.16, ease: silkyEase }}
               className="hidden shrink-0 lg:block"
             >
               <img
@@ -706,6 +710,7 @@ function Portfolio() {
         </div>
       </section>
     </div>
+    </>
   );
 }
 

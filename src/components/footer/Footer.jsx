@@ -363,7 +363,7 @@ function Footer() {
         >
           <p>© {new Date().getFullYear()} FounderCode. All Rights Reserved.</p>
           <div className="flex items-center gap-6">
-            <Link to="/privacy" className="hover:text-gray-600">
+            <Link to="/privacy-policy" className="hover:text-gray-600">
               Privacy Policy
             </Link>
             <a href="#terms" className="hover:text-gray-600">

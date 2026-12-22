@@ -11,6 +11,10 @@ import Contact from '../pages/Contact';
 import Gallery from '../pages/Gallery';
 import TechnologyDetail from '../pages/TechnologyDetail';
 import ServiceCityPage from '../pages/ServiceCityPage';
+import SoftwareDevelopment from '../pages/SoftwareDevelopment';
+import Blockchain from '../pages/Blockchain';
+import ExperienceDesign from '../pages/ExperienceDesign';
+import SeoServices from '../pages/SeoServices';
 
 export default function AppRoutes() {
   return (
@@ -22,9 +26,14 @@ export default function AppRoutes() {
         <Route path="portfolio" element={<Portfolio />} />
         <Route path="experts" element={<Experts />} />
         <Route path="careers" element={<Careers />} />
-        <Route path="privacy" element={<Privacy />} />
+        <Route path="privacy-policy" element={<Privacy />} />
         <Route path="contact" element={<Contact />} />
         <Route path="gallery" element={<Gallery />} />
+        <Route path="software-development" element={<SoftwareDevelopment />} />
+        <Route path="blockchain" element={<Blockchain />} />
+        <Route path="enterprices" element={<ExperienceDesign />} />
+        <Route path="experience-design" element={<ExperienceDesign />} />
+        <Route path="marketing" element={<SeoServices />} />
         <Route
           path="technology/php-developer"
           element={<TechnologyDetail slug="php-developer" />}

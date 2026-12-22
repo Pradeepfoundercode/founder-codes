@@ -18,53 +18,55 @@ import {
   ABOUT_WHY_CHOOSE,
   JOURNEY_MILESTONES,
 } from '../constants/aboutData';
+import SEO from '../components/seo/SEO';
+import { SEO_DATA } from '../constants/seoData';
 
-const silkyEase = [0.16, 1, 0.3, 1];
+const silkyEase = [0.22, 1, 0.36, 1];
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 22 },
+  hidden: { opacity: 0, y: 35 },
   visible: (delay = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.85, delay, ease: silkyEase },
+    transition: { duration: 1.15, delay, ease: silkyEase },
   }),
 };
 
 const fadeRight = {
-  hidden: { opacity: 0, x: 44 },
+  hidden: { opacity: 0, x: 55 },
   visible: (delay = 0) => ({
     opacity: 1,
     x: 0,
-    transition: { duration: 0.95, delay, ease: silkyEase },
+    transition: { duration: 1.3, delay, ease: silkyEase },
   }),
 };
 
 const staggerContainer = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 1 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.09,
-      delayChildren: 0.08,
+      staggerChildren: 0.16,
+      delayChildren: 0.12,
     },
   },
 };
 
 const smoothCard = {
-  hidden: { opacity: 0, y: 22, scale: 0.985 },
+  hidden: { opacity: 0, y: 35, scale: 0.98 },
   visible: {
     opacity: 1,
     y: 0,
     scale: 1,
-    transition: { duration: 0.75, ease: silkyEase },
+    transition: { duration: 1, ease: silkyEase },
   },
 };
 
-const viewportConfig = { once: true, amount: 0.12 };
+const viewportConfig = { once: false, amount: 0.2 };
 
 function AnimatedStatValue({ value }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const isInView = useInView(ref, { once: false, amount: 0.3 });
   const strValue = String(value);
   const match = strValue.match(/^([^0-9]*)(\d+(?:\.\d+)?)(.*)$/);
 
@@ -75,8 +77,11 @@ function AnimatedStatValue({ value }) {
     const target = parseFloat(numStr);
     const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
 
+    // Reset before each entrance so the counter can replay on scroll.
+    ref.current.textContent = `${prefix}0${suffix}`;
+
     const controls = animate(0, target, {
-      duration: 2.1,
+      duration: 2.5,
       ease: silkyEase,
       onUpdate: (latest) => {
         if (ref.current) {
@@ -101,7 +106,11 @@ function AnimatedStatValue({ value }) {
 
 function About() {
   return (
-    <div className="overflow-x-clip">
+    <>
+
+
+    <SEO {...SEO_DATA.about} />
+      <div className="overflow-x-clip">
       <motion.div
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -489,7 +498,7 @@ function About() {
                     >
                       <div className="aspect-square w-full overflow-hidden bg-slate-100">
                         <motion.img
-                          whileHover={{ scale: 1.06 }}
+                          
                           transition={{ duration: 0.55, ease: silkyEase }}
                           src={member.avatar}
                           alt={member.name}
@@ -695,6 +704,7 @@ function About() {
         <CtaBanner leftImage={ABOUT_CTA.leftImage} />
       </motion.div>
     </div>
+    </>
   );
 }
 
