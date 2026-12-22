@@ -1,6 +1,8 @@
 import expertHeroImg from '../assets/expert/hero.png';
 import clientTrustImg from '../assets/expert/clientTrust.png';
+import client_trust_handshake from '../assets/expert/client_trust_handshake.svga';
 import targetImg from '../assets/expert/target.png';
+import target_hit_v2 from '../assets/expert/target_hit_v2.svga';
 
 import advSarveshImg from '../assets/expert/Adv.Suresh.png';
 import advRajeevImg from '../assets/expert/Adv.Rajeev.png';
@@ -27,6 +29,7 @@ import innovationHubLogo from '../assets/mentor/innovationHub.png';
 import kalamCenterLogo from '../assets/mentor/kalamCenter.png';
 import nittibLogo from '../assets/mentor/nittib.png';
 import upInvestLogo from '../assets/mentor/upInvest.png';
+import aadhar from '../assets/mentor/aadhar.png';
 
 export const EXPERTS_HERO = {
   eyebrow: 'OUR EXPERTS',
@@ -50,7 +53,7 @@ export const INDUSTRY_MENTORS = [
   },
   {
     id: 'm2',
-    name: 'Mr. Mahip Singh',
+    name: 'Dr. Mahip Singh',
     role: 'CEO, Innovation Hub, UP',
     avatar: mrMahipImg,
     orgs: [aktuLogo, innovationHubLogo],
@@ -81,7 +84,7 @@ export const INDUSTRY_MENTORS = [
     name: 'Dr. Praveen Singh',
     role: 'Core Mentor',
     avatar: drPraveenImg,
-    orgs: [aktuLogo],
+    orgs: [aadhar],
   },
 ];
 
@@ -151,7 +154,7 @@ export const EXPERTS_TRUST = {
     '100% Confidentiality & NDA',
     'Result-Oriented Approach',
   ],
-  illustration: clientTrustImg,
+  illustration: client_trust_handshake,
   stats: [
     {
       id: 's1',
@@ -190,5 +193,5 @@ export const EXPERTS_CTA = {
     "Let's discuss your ideas with our leadership, mentors, and legal experts.",
   ctaLabel: 'Book Free Consultation',
   phone: '+91-7705015444',
-  targetImage: targetImg,
+  targetImage: target_hit_v2,
 };

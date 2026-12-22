@@ -51,7 +51,7 @@ const cardItem = {
   },
 };
 
-const viewportConfig = { once: true, amount: 0.12 };
+const viewportConfig = { once: false, amount: 0.12 };
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, 'Please enter your name'),

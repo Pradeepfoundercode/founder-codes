@@ -18,6 +18,7 @@ import {
 } from '../constants/portfolioData';
 import { SEO_DATA } from '../constants/seoData';
 import SEO from '../components/seo/SEO';
+import SvgaPlayer from '../components/common/SvgaPlayer';
 
 const silkyEase = [0.22, 1, 0.36, 1];
 
@@ -246,30 +247,45 @@ function Portfolio() {
               </motion.div>
             </div>
 
-            <motion.div
-              variants={fadeRight}
-              initial="hidden"
-              animate="visible"
-              custom={0.16}
-              className="hidden lg:col-span-6 lg:-mt-14 lg:block"
-            >
-              <motion.img
-                initial={{ scale: 1.04 }}
-                animate={{ scale: 1, y: [0, -6, 0] }}
-                transition={{
-                  scale: { duration: 1.15, delay: 0.16, ease: silkyEase },
-                  y: {
-                    duration: 5.5,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                    delay: 1.2,
-                  },
-                }}
-                src={PORTFOLIO_HERO.heroImage}
-                alt="FounderCode portfolio showcase"
-                className="mx-auto w-[90%] rounded-2xl object-contain"
-              />
-            </motion.div>
+            
+<motion.div
+  variants={fadeRight}
+  initial="hidden"
+  animate="visible"
+  custom={0.16}
+  className="hidden lg:col-span-6 lg:-mt-14 lg:block"
+>
+  <motion.div
+    initial={{ scale: 1.04 }}
+    animate={{ scale: 1, y: [0, -6, 0] }}
+    transition={{
+      scale: {
+        duration: 1.15,
+        delay: 0.16,
+        ease: silkyEase,
+      },
+      y: {
+        duration: 5.5,
+        repeat: Infinity,
+        ease: "easeInOut",
+        delay: 1.2,
+      },
+    }}
+    className="mx-auto w-[100%]"
+  >
+    <div className="relative h-[360px] w-full overflow-hidden">
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="h-full w-full">
+          <SvgaPlayer
+            src={PORTFOLIO_HERO.heroImage}
+            className="h-full w-full"
+          />
+        </div>
+      </div>
+    </div>
+  </motion.div>
+</motion.div>
+
           </div>
         </div>
       </section>
@@ -358,7 +374,7 @@ function Portfolio() {
                         transition={{ duration: 0.55, ease: silkyEase }}
                         src={project.image}
                         alt={project.title}
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-fill"
                         loading="lazy"
                       />
                     </div>
@@ -606,109 +622,128 @@ function Portfolio() {
         </div>
       </section>
 
-      <section id="contact" className="bg-white pt-0 pb-12 lg:pb-14">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 35, scale: 0.98 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={viewportConfig}
-            transition={{ duration: 1.15, ease: silkyEase }}
-            className="flex flex-col items-center justify-between gap-6 rounded-2xl border border-blue-100/70 bg-[#eef4ff] px-6 py-5 shadow-2xs sm:px-10 lg:flex-row"
-          >
-            <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={viewportConfig}
-              transition={{ duration: 1.15, delay: 0.12, ease: silkyEase }}
-              className="hidden shrink-0 lg:block"
-            >
-              <img
-                src={PORTFOLIO_CTA.leftImage}
-                alt="Team celebrating a project idea"
-                className="h-32 w-auto object-contain"
-                loading="lazy"
-              />
-            </motion.div>
+    
+<section id="contact" className="bg-white pt-0 pb-12 lg:pb-14">
+  <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
 
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewportConfig}
-              custom={0.12}
-              className="text-center lg:text-left"
-            >
-              <h2 className="text-2xl font-bold text-[#111827] sm:text-[28px]">
-                Have a <span className="text-accent-green">Project</span> in
-                Mind?
-              </h2>
-              <p className="mt-1.5 text-sm text-text-gray sm:text-[15px]">
-                Let&apos;s build something extraordinary together!
-              </p>
-            </motion.div>
-
-            <motion.div
-  initial="hidden"
-  whileInView="visible"
-  viewport={viewportConfig}
-  custom={0.18}
-  className="flex flex-col items-center lg:-translate-x-4 lg:items-start"
->
-  <motion.div
-    whileHover={{ scale: 1.03, y: -1 }}
-    whileTap={{ scale: 0.98 }}
-    transition={{ duration: 0.25, ease: silkyEase }}
-  >
-    <Link
-      to="/contact"
-      className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-7 py-3 text-[15px] font-semibold text-white shadow-sm transition-colors duration-250 hover:bg-blue-700"
+    <motion.div
+      initial={{ opacity: 0, y: 35, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={viewportConfig}
+      transition={{ duration: 1.15, ease: silkyEase }}
+      className="flex flex-col items-center justify-between gap-6 rounded-2xl border border-blue-100/70 bg-[#eef4ff] px-6 py-5 shadow-2xs sm:px-10 lg:flex-row"
     >
-      <span>Book Free Consultation</span>
-      <Icon name="arrowRight" className="h-4 w-4" />
-    </Link>
-  </motion.div>
 
-              <div className="mt-3 space-y-1.5 text-sm text-[#374151]">
-                <a
-                  href="tel:+917705015444"
-                  className="flex items-center gap-2 hover:text-[#2563EB]"
-                >
-                  <Icon
-                    name="phone"
-                    className="h-4 w-4 shrink-0 text-[#2563EB]"
-                  />
-                  <span>+91-7705015444,</span>
-                </a>
-                <a
-                  href="mailto:info@foundercodes.com"
-                  className="flex items-center gap-2 hover:text-[#2563EB]"
-                >
-                  <Icon
-                    name="mail"
-                    className="h-4 w-4 shrink-0 text-[#2563EB]"
-                  />
-                  <span>info@foundercodes.com</span>
-                </a>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 55 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={viewportConfig}
-              transition={{ duration: 1.3, delay: 0.16, ease: silkyEase }}
-              className="hidden shrink-0 lg:block"
-            >
-              <img
-                src={flyRocketGif}
-                alt="Launch rocket animation"
-                className="h-32 w-auto object-contain sm:h-36"
-                loading="lazy"
-              />
-            </motion.div>
-          </motion.div>
+      {/* Left Side - SVGA */}
+      <motion.div
+        initial={{ opacity: 0, x: -40 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={viewportConfig}
+        transition={{
+          duration: 1.15,
+          delay: 0.12,
+          ease: silkyEase,
+        }}
+        className="hidden shrink-0 lg:block"
+      >
+        <div className="relative h-32 w-32 overflow-hidden sm:h-36 sm:w-36 lg:ml-5">
+          <SvgaPlayer
+            src={PORTFOLIO_CTA.leftImage}
+            className="h-full w-full"
+          />
         </div>
-      </section>
+      </motion.div>
+
+      {/* Center Content */}
+      <motion.div
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportConfig}
+        custom={0.12}
+        className="text-center lg:text-left"
+      >
+        <h2 className="text-2xl font-bold text-[#111827] sm:text-[28px]">
+          Have a <span className="text-accent-green">Project</span> in
+          Mind?
+        </h2>
+
+        <p className="mt-1.5 text-sm text-text-gray sm:text-[15px]">
+          Let&apos;s build something extraordinary together!
+        </p>
+      </motion.div>
+
+      {/* CTA Button & Contact Details */}
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportConfig}
+        custom={0.18}
+        className="flex flex-col items-center lg:-translate-x-4 lg:items-start"
+      >
+        <motion.div
+          whileHover={{ scale: 1.03, y: -1 }}
+          whileTap={{ scale: 0.98 }}
+          transition={{ duration: 0.25, ease: silkyEase }}
+        >
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-7 py-3 text-[15px] font-semibold text-white shadow-sm transition-colors duration-250 hover:bg-blue-700"
+          >
+            <span>Book Free Consultation</span>
+            <Icon name="arrowRight" className="h-4 w-4" />
+          </Link>
+        </motion.div>
+
+        <div className="mt-3 space-y-1.5 text-sm text-[#374151]">
+          <a
+            href="tel:+917705015444"
+            className="flex items-center gap-2 hover:text-[#2563EB]"
+          >
+            <Icon
+              name="phone"
+              className="h-4 w-4 shrink-0 text-[#2563EB]"
+            />
+            <span>+91-7705015444,</span>
+          </a>
+
+          <a
+            href="mailto:info@foundercodes.com"
+            className="flex items-center gap-2 hover:text-[#2563EB]"
+          >
+            <Icon
+              name="mail"
+              className="h-4 w-4 shrink-0 text-[#2563EB]"
+            />
+            <span>info@foundercodes.com</span>
+          </a>
+        </div>
+      </motion.div>
+
+      {/* Right Side - Rocket GIF */}
+      <motion.div
+        initial={{ opacity: 0, x: 55 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={viewportConfig}
+        transition={{
+          duration: 1.3,
+          delay: 0.16,
+          ease: silkyEase,
+        }}
+        className="hidden shrink-0 lg:block"
+      >
+        <img
+          src={flyRocketGif}
+          alt="Launch rocket animation"
+          className="h-32 w-auto object-contain sm:h-36"
+          loading="lazy"
+        />
+      </motion.div>
+
+    </motion.div>
+  </div>
+</section>
+
     </div>
     </>
   );

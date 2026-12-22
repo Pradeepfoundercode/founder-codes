@@ -1,4 +1,5 @@
 import serviceHeroImg from '../assets/service/hero.png';
+import hero_motion_v4 from '../assets/service/hero_motion_v4.svga';
 import groceryImg from '../assets/service/grocery.png';
 import logisticImg from '../assets/service/logistic.png';
 import ottImg from '../assets/service/ott.png';
@@ -11,6 +12,7 @@ import cloudIcon from '../assets/cloudIcon.png';
 import greenUiUxIcon from '../assets/greenUIUX.png';
 
 import ctaPeopleImg from '../assets/ctaPeople.png';
+import cta_people_motion_v2 from '../assets/service/cta_people_motion_v2.svga';
 import ctaRocketImg from '../assets/ctaRocket.png';
 
 export const SERVICES_HERO = {
@@ -20,7 +22,7 @@ export const SERVICES_HERO = {
     'Mobile Apps, Web Platforms, CRM, ERP, AI & Cloud Solutions that help startups and enterprises scale faster.',
   primaryCta: 'Get Free Consultation',
   secondaryCta: 'View Portfolio',
-  heroImage: serviceHeroImg,
+  heroImage: hero_motion_v4,
 };
 
 export const SERVICES_GRID = [
@@ -233,6 +235,6 @@ export const SERVICES_FAQS = [
 ];
 
 export const SERVICES_CTA = {
-  leftImage: ctaPeopleImg,
+  leftImage: cta_people_motion_v2,
   rightImage: ctaRocketImg,
 };

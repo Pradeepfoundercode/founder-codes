@@ -19,6 +19,7 @@ import {
 } from '../constants/servicesData';
 import { SEO_DATA } from '../constants/seoData';
 import SEO from '../components/seo/SEO';
+import SvgaPlayer from '../components/common/SvgaPlayer';
 
 const silkyEase = [0.22, 1, 0.36, 1];
 
@@ -83,7 +84,9 @@ function Services() {
         <Breadcrumb current="Services" className="pt-12 lg:translate-x-2" />
       </motion.div>
 
-      <section className="bg-gradient-to-b from-slate-50/60 to-white pt-3 pb-3 lg:pt-4 lg:pb-4">
+      
+
+ <section className="bg-gradient-to-b from-slate-50/60 to-white pt-3 pb-3 lg:pt-4 lg:pb-4">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6 lg:pt-[22px] lg:pl-2">
@@ -165,26 +168,42 @@ function Services() {
               custom={0.16}
               className="hidden lg:col-span-6 lg:-mt-24 lg:block"
             >
-              <motion.img
-                initial={{ scale: 1.04 }}
-                animate={{ scale: 1, y: [0, -6, 0] }}
-                transition={{
-                  scale: { duration: 1.15, delay: 0.16, ease: silkyEase },
-                  y: {
-                    duration: 5.5,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                    delay: 1.2,
-                  },
-                }}
-                src={SERVICES_HERO.heroImage}
-                alt="Digital solutions and software development illustration"
-                className="w-full rounded-2xl object-contain"
-              />
+               <motion.div
+                  initial={{ scale: 1.04 }}
+                  animate={{ scale: 1, y: [0, -6, 0] }}
+                  transition={{
+                    scale: {
+                      duration: 1.15,
+                      delay: 0.16,
+                      ease: silkyEase,
+                    },
+                    y: {
+                      duration: 5.5,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                      delay: 1.2,
+                    },
+                  }}
+                  className="mx-auto w-[100%]"
+                >
+                  <div className="relative h-[360px] w-full overflow-hidden">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="h-full w-full">
+                        <SvgaPlayer
+                          src={SERVICES_HERO.heroImage}
+                          className="h-full w-full"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+             
             </motion.div>
           </div>
         </div>
       </section>
+
+
 
       <section className="bg-slate-50/60 pt-4 pb-6 lg:pt-5 lg:pb-8">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">

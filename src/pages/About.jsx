@@ -20,6 +20,7 @@ import {
 } from '../constants/aboutData';
 import SEO from '../components/seo/SEO';
 import { SEO_DATA } from '../constants/seoData';
+import SvgaPlayer from '../components/common/SvgaPlayer';
 
 const silkyEase = [0.22, 1, 0.36, 1];
 
@@ -626,32 +627,40 @@ function About() {
                   ))}
                 </motion.ul>
 
-                <div className="sm:col-span-5 sm:-translate-x-28 sm:translate-y-2">
-                  <motion.div
-                    variants={fadeRight}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={viewportConfig}
-                    custom={0.12}
-                  >
-                    <motion.img
-                      animate={{ y: [0, -5, 0] }}
-                      transition={{
-                        duration: 5,
-                        repeat: Infinity,
-                        ease: 'easeInOut',
-                      }}
-                      src={ABOUT_WHY_CHOOSE.illustration}
-                      alt="Why clients choose FounderCode"
-                      className="w-full rounded-xl object-contain"
-                      loading="lazy"
-                    />
-                  </motion.div>
-                </div>
+                <div className="sm:col-span-5 sm:-translate-x-28">
+  <motion.div
+    variants={fadeRight}
+    initial="hidden"
+    whileInView="visible"
+    viewport={viewportConfig}
+    custom={0.12}
+    className="w-full"
+  >
+    <motion.div
+      animate={{ y: [0, -3, 0] }}
+      transition={{
+        duration: 5,
+        repeat: Infinity,
+        repeatType: "loop",
+        ease: "easeInOut",
+      }}
+      className="relative mt-4 mb-2 flex h-[200px] w-full items-center justify-center overflow-hidden lg:-my-8 lg:h-[260px]"
+    >
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="h-full w-full ">
+          <SvgaPlayer
+            src={ABOUT_WHY_CHOOSE.illustration}
+            className="h-full w-full"
+          />
+        </div>
+      </div>
+    </motion.div>
+  </motion.div>
+</div>
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+             <div className="lg:col-span-6">
               <motion.div
                 variants={fadeUp}
                 initial="hidden"
@@ -670,7 +679,7 @@ function About() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={viewportConfig}
-                className="grid max-w-[625px] grid-cols-2 gap-3 sm:grid-cols-4"
+                className="grid max-w-[625px] grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3"
               >
                 {ABOUT_PLATFORMS.map((tech) => (
                   <motion.div
@@ -681,10 +690,10 @@ function About() {
                       transition: { duration: 0.3, ease: silkyEase },
                     }}
                     title={tech.name}
-                    className="flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-100 bg-white px-4 py-2 text-center shadow-2xs transition-shadow duration-300 hover:shadow-md"
+                    className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-slate-100 bg-white px-2 py-1.5 text-center shadow-2xs transition-shadow duration-300 hover:shadow-md sm:h-11 sm:gap-2 sm:px-4 sm:py-2"
                   >
                     <TechIcon id={tech.id} />
-                    <span className="text-xs font-bold text-[#6B7280]">
+                    <span className="text-[11px] font-bold whitespace-nowrap text-[#6B7280] sm:text-xs">
                       {tech.name}
                     </span>
                   </motion.div>

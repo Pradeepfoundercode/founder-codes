@@ -2,6 +2,8 @@ import aboutHeroImg from '../assets/aboutUs/hero.png';
 import aboutWhyChooseImg from '../assets/aboutUs/whychoseUs.png';
 import aboutCtaImg from '../assets/aboutUs/cta.png';
 import ctaRocketImg from '../assets/ctaRocket.png';
+import natural_handshake from "../assets/aboutUs/natural_handshake.svga"
+import business_conversation_optimized from "../assets/aboutUs/business_conversation_optimized.svga"
 
 import smileIcon from '../assets/icons/smile.png';
 import personOutlineIcon from '../assets/icons/personIcon.png';
@@ -28,6 +30,8 @@ import pythonLogo from '../assets/technology/PythonLogo.png';
 import mongodbLogo from '../assets/technology/mongodbLogo.png';
 import mysqlLogo from '../assets/technology/mysqlLogo.png';
 import dockerLogo from '../assets/technology/dockerLogo.png';
+import radisLogo from '../assets/technology/radisLogo.png';
+import socketLogo from '../assets/technology/socketLogo.png';
 
 export const ABOUT_HERO = {
   eyebrow: 'ABOUT FOUNDER CODE',
@@ -45,7 +49,7 @@ export const ABOUT_HERO = {
 };
 
 export const ABOUT_CTA = {
-  leftImage: aboutCtaImg,
+  leftImage: natural_handshake,
   rightImage: ctaRocketImg,
 };
 
@@ -168,7 +172,7 @@ export const ABOUT_WHY_CHOOSE = {
     '100% Source Code Ownership',
     '24/7 Support & Maintenance',
   ],
-  illustration: aboutWhyChooseImg,
+  illustration: business_conversation_optimized,
 };
 
 export const ABOUT_PLATFORMS = [
@@ -186,4 +190,10 @@ export const ABOUT_PLATFORMS = [
   { id: 'jenkins', name: 'Jenkins', short: 'JK' },
   { id: 'tensorflow', name: 'TensorFlow', short: 'TF' },
   { id: 'postgresql', name: 'PostgreSQL', short: 'PG' },
+  { id: 'redis', name: 'Redis', logo: radisLogo },
+{
+  id: "socket-io",
+  name: "Socket.IO",
+  logo: socketLogo
+},
 ];

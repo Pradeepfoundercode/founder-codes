@@ -148,7 +148,7 @@ function AskAiWidget() {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label="Ask AI"
         aria-expanded={isOpen}
-        className="fixed right-3.5 bottom-3.5 z-40 inline-flex cursor-pointer items-center gap-2 rounded-full bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-blue-700 sm:right-5 sm:bottom-5 sm:px-5 sm:py-3"
+        className="fixed right-3.5 bottom-10 z-40 inline-flex cursor-pointer items-center gap-2 rounded-full bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-blue-700 sm:right-5 sm:bottom-12 sm:px-5 sm:py-3"
       >
         <svg
           className="h-4.5 w-4.5"

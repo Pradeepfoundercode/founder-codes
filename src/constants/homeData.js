@@ -1,5 +1,6 @@
 import heroImage from '../assets/heroImage.png';
 import whyChooseUsIllustration from '../assets/whyChooseUsIllustration.png';
+import teamworkAnimation from '../assets/teamwork_animated.svga';
 
 import client1 from '../assets/client/client1.png';
 import client2 from '../assets/client/client2.png';
@@ -222,7 +223,7 @@ export const WHY_CHOOSE_DATA = {
     'Source Code Ownership',
     '24/7 Support & Maintenance',
   ],
-  illustration: whyChooseUsIllustration,
+  illustration: teamworkAnimation,
 };
 
 export const INDUSTRIES_DATA = [

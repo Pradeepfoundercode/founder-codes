@@ -223,6 +223,7 @@ function Gallery() {
   const [selectedCategory, setSelectedCategory] = useState('All Photos');
   const [showAll, setShowAll] = useState(false);
   const [collageKey, setCollageKey] = useState(0);
+  const [selectedPhoto, setSelectedPhoto] = useState(null);
 
   const filteredPhotos =
     selectedCategory === 'All Photos'
@@ -442,12 +443,37 @@ function Gallery() {
                   }}
                   className="group overflow-hidden rounded-2xl border border-slate-100 bg-slate-50 shadow-2xs transition-shadow duration-300 hover:shadow-md"
                 >
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    loading="lazy"
-                    className="h-56 w-full object-fill transition duration-500 ease-out group-hover:scale-105 sm:h-64"
-                  />
+                  <div className="relative">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      loading="lazy"
+                      className="h-56 w-full object-fill transition duration-500 sm:h-68"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setSelectedPhoto(photo)}
+                      aria-label={`View larger image: ${photo.alt}`}
+                      className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus-visible:opacity-100"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-5 w-5 text-white drop-shadow-md"
+                        aria-hidden="true"
+                      >
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                    </button>
+                  </div>
                 </motion.div>
               ))}
             </AnimatePresence>
@@ -743,6 +769,52 @@ function Gallery() {
           </motion.div>
         </div>
       </section>
+
+      <AnimatePresence>
+        {selectedPhoto && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedPhoto(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedPhoto.alt}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 p-4 backdrop-blur-sm"
+          >
+            <motion.img
+              initial={{ scale: 0.92 }}
+              animate={{ scale: 1 }}
+              src={selectedPhoto.src}
+              alt={selectedPhoto.alt}
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[90vh] max-w-full rounded-xl shadow-2xl"
+            />
+            <button
+              type="button"
+              onClick={() => setSelectedPhoto(null)}
+              aria-label="Close image"
+              className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white text-slate-900 shadow-lg transition-colors hover:bg-slate-100"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-5 w-5"
+                aria-hidden="true"
+              >
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
     </>
   );

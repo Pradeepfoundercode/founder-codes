@@ -1,8 +1,10 @@
 import { motion } from 'framer-motion';
 import ctaPeopleImg from '../../assets/ctaPeople.png';
 import flyRocketGif from '../../assets/gif/home/flyRocket.gif';
+import ctaPeopleSvga from '../../assets/cta_people_motion_v2.svga';
 import { Link } from 'react-router-dom';
 import Icon from './Icon';
+import SvgaPlayer from './SvgaPlayer';
 
 const silkyEase = [0.16, 1, 0.3, 1];
 const viewportConfig = { once: true, amount: 0.2 };
@@ -12,7 +14,7 @@ function CtaBanner({
   title = "Let's Build Something Extraordinary Together",
   ctaLabel = 'Book Free Consultation',
   phone = '+91-7705015444',
-  leftImage = ctaPeopleImg,
+  leftImage = ctaPeopleSvga,
   rightImage = flyRocketGif,
 }) {
   const telHref = `tel:${phone.replace(/[^+\d]/g, '')}`;
@@ -25,19 +27,17 @@ function CtaBanner({
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-6">
           <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={viewportConfig}
-            transition={{ duration: 0.8, delay: 0.08, ease: silkyEase }}
-            className="hidden justify-start lg:col-span-3 lg:flex"
-          >
-            <img
-              src={leftImage}
-              alt="Team brainstorming an idea"
-              className="h-32 w-auto object-contain"
-              loading="lazy"
-            />
-          </motion.div>
+  initial={{ opacity: 0, x: -24 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  viewport={viewportConfig}
+  transition={{ duration: 0.8, delay: 0.08, ease: silkyEase }}
+  className="hidden justify-start lg:col-span-3 lg:flex"
+>
+  <SvgaPlayer
+    src={leftImage}
+    className="h-32 w-full"
+  />
+</motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -49,7 +49,7 @@ function CtaBanner({
             <p className="mb-1 text-xs font-bold text-[#22C55E] sm:text-sm md:text-lg">
               {eyebrow}
             </p>
-            <h2 className="mx-auto mb-3.5 max-w-md text-lg leading-snug font-bold text-[#111827] sm:text-xl lg:mb-3 lg:max-w-none">
+            <h2 className="mx-auto mb-3.5 max-w-[260px] text-lg leading-snug font-extrabold text-[#111827] sm:max-w-md sm:text-xl lg:mb-3 lg:max-w-none lg:font-bold">
               {title}
             </h2>
             <div>
@@ -60,7 +60,7 @@ function CtaBanner({
 >
   <Link
     to="/contact"
-    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors duration-250 hover:bg-blue-700 sm:w-auto"
+    className="inline-flex w-auto items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors duration-250 hover:bg-blue-700"
   >
     <span>{ctaLabel}</span>
     <Icon name="arrowRight" className="h-4 w-4" />

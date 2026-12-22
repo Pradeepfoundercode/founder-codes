@@ -1,5 +1,7 @@
 import portfolioHeroImg from '../assets/portfolio/portfolioHero.png';
+import portfolio_hero_v3 from '../assets/portfolio/portfolio_hero_v3.svga';
 import porfolioCtaImg from '../assets/portfolio/porfolioCta.png';
+import portfolio_cta_approved from '../assets/portfolio/portfolio_cta_approved.svga';
 import bagStatIcon from '../assets/portfolio/bagIcon.png';
 import personStatIcon from '../assets/portfolio/personIcon.png';
 import blueWorldIcon from '../assets/portfolio/blueWorld.png';
@@ -47,7 +49,7 @@ export const PORTFOLIO_HERO = {
   titleHighlight: 'For Itself',
   subtitle:
     'Explore our commercial projects delivered for startups, SMEs and enterprises across different industries.',
-  heroImage: portfolioHeroImg,
+  heroImage: portfolio_hero_v3,
 };
 
 export const PORTFOLIO_STATS = [
@@ -373,5 +375,5 @@ export const PORTFOLIO_TESTIMONIALS = [
 ];
 
 export const PORTFOLIO_CTA = {
-  leftImage: porfolioCtaImg,
+  leftImage: portfolio_cta_approved,
 };

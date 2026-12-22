@@ -7,6 +7,8 @@ import Icon from '../components/common/Icon';
 import ImagePlaceholder from '../components/common/ImagePlaceholder';
 import SectionHeader from '../components/common/SectionHeader';
 import TechMarquee from '../components/common/TechMarquee';
+import SvgaPlayer from "../components/common/SvgaPlayer";
+import heroImage from "../assets/hero_tight_crop.svga"
 import { Link } from 'react-router-dom';
 import {
   GALLERY_IMAGES,
@@ -138,194 +140,209 @@ function Home() {
 
    <SEO {...SEO_DATA.home} />
       <div className="overflow-x-clip">
-      <section
-        id="home"
-        className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-blue-50/30 to-white pt-6 pb-6 lg:pt-8 lg:pb-8"
-      >
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-6">
-              <motion.span
-                variants={fadeUp}
-                initial="hidden"
-                animate="visible"
-                custom={0.04}
-                className="mb-2 inline-flex items-center rounded-full border border-gray-300 bg-[#F9FAFB] px-4 py-1.5 text-sm font-semibold text-[#6B7280] shadow-2xs"
-              >
+     
+<section
+  id="home"
+  className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-blue-50/30 to-white pt-4 pb-4 lg:pt-5 lg:pb-5"
+>
+  <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
+    <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
+
+      {/* Left Content */}
+      <div className="lg:col-span-6">
+
+        <motion.span
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          custom={0.04}
+          className="mb-2 inline-flex items-center rounded-full border border-gray-300 bg-[#F9FAFB] px-4 py-1.5 text-sm font-semibold text-[#6B7280] shadow-2xs"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="mr-1.5 h-3.5 w-3.5 fill-amber-400 text-amber-400"
+            aria-hidden="true"
+          >
+            <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+          </svg>
+          <span>{HERO_DATA.badge}</span>
+        </motion.span>
+
+        <motion.h1
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          custom={0.14}
+          className="mb-5 text-[2.5rem] leading-[1.15] font-semibold tracking-tight text-heading md:text-5xl lg:text-[3rem]"
+        >
+          {HERO_DATA.titleLine1}
+          <br />
+          {HERO_DATA.titleLine2}
+          <br />
+          <span className="text-accent-green">
+            {HERO_DATA.titleHighlight}
+          </span>
+        </motion.h1>
+
+        <motion.p
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          custom={0.26}
+          className="mt-4 max-w-lg text-base leading-relaxed font-medium text-brand-muted sm:text-[17px]"
+        >
+          {HERO_DATA.subtitle}
+        </motion.p>
+
+        {/* CTA Buttons */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          custom={0.36}
+          className="mt-6 flex flex-wrap items-center gap-3"
+        >
+          {/* Primary Button */}
+          <motion.div
+            whileHover={{ scale: 1.03, y: -1 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ duration: 0.3, ease: silkyEase }}
+          >
+            <Link
+              to="/contact"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-7 py-2.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-blue-700"
+            >
+              <span>{HERO_DATA.primaryCta}</span>
+              <Icon name="arrowRight" className="h-4 w-4" />
+            </Link>
+          </motion.div>
+
+          {/* Secondary Button */}
+          <motion.div
+            whileHover={{ scale: 1.03, y: -1 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ duration: 0.3, ease: silkyEase }}
+          >
+            <Link
+              to="/portfolio"
+              className="inline-flex items-center justify-center rounded-lg border-2 border-gray-300 bg-white px-7 py-2 text-base font-semibold text-heading transition-colors duration-300 hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white"
+            >
+              <span>{HERO_DATA.secondaryCta}</span>
+
+              <span className="ml-2 flex h-4 w-4 items-center justify-center rounded-full border border-current">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="mr-1.5 h-3.5 w-3.5 fill-amber-400 text-amber-400"
+                  className="ml-0.5 h-3 w-3"
                   aria-hidden="true"
                 >
-                  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+                  <polygon points="6 3 20 12 6 21 6 3" />
                 </svg>
-                <span>{HERO_DATA.badge}</span>
-              </motion.span>
+              </span>
+            </Link>
+          </motion.div>
+        </motion.div>
 
-              <motion.h1
-                variants={fadeUp}
-                initial="hidden"
-                animate="visible"
-                custom={0.14}
-                className="mb-5 text-[2.5rem] leading-[1.15] font-semibold tracking-tight text-heading md:text-5xl lg:text-[3rem]"
-              >
-                {HERO_DATA.titleLine1}
-                <br />
-                {HERO_DATA.titleLine2}
-                <br />
-                <span className="text-accent-green">
-                  {HERO_DATA.titleHighlight}
-                </span>
-              </motion.h1>
-
-              <motion.p
-                variants={fadeUp}
-                initial="hidden"
-                animate="visible"
-                custom={0.26}
-                className="mt-4 max-w-lg text-base leading-relaxed font-medium text-brand-muted sm:text-[17px]"
-              >
-                {HERO_DATA.subtitle}
-              </motion.p>
-
-           
-<motion.div
-  variants={fadeUp}
-  initial="hidden"
-  animate="visible"
-  custom={0.36}
-  className="mt-6 flex flex-wrap items-center gap-3"
->
-  {/* Get Free Estimate */}
-  <motion.div
-    whileHover={{ scale: 1.03, y: -1 }}
-    whileTap={{ scale: 0.98 }}
-    transition={{ duration: 0.3, ease: silkyEase }}
-  >
-    <Link
-      to="/contact"
-      className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-7 py-2.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-blue-700"
-    >
-      <span>{HERO_DATA.primaryCta}</span>
-      <Icon name="arrowRight" className="h-4 w-4" />
-    </Link>
-  </motion.div>
-
-  {/* View Our Portfolio */}
-  <motion.div
-    whileHover={{ scale: 1.03, y: -1 }}
-    whileTap={{ scale: 0.98 }}
-    transition={{ duration: 0.3, ease: silkyEase }}
-  >
-    <Link
-      to="/portfolio"
-      className="inline-flex items-center justify-center rounded-lg border-2 border-gray-300 bg-white px-7 py-2 text-base font-semibold text-heading transition-colors duration-300 hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white"
-    >
-      <span>{HERO_DATA.secondaryCta}</span>
-
-      <span className="ml-2 flex h-4 w-4 items-center justify-center rounded-full border border-current">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="ml-0.5 h-3 w-3"
-          aria-hidden="true"
+        {/* Trusted Clients */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          custom={0.48}
+          className="mt-5.5"
         >
-          <polygon points="6 3 20 12 6 21 6 3" />
-        </svg>
-      </span>
-    </Link>
-  </motion.div>
-</motion.div>
+          <p className="text-sm font-semibold text-black">
+            {HERO_DATA.trustedLabel}
+          </p>
 
+          <div className="mt-2 flex items-center">
+            <div className="flex -space-x-2">
+              {HERO_DATA.clientAvatars.map((avatar, index) => (
+                <motion.img
+                  key={index}
+                  initial={{ opacity: 0, x: -10, scale: 0.9 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: 0.52 + index * 0.06,
+                    ease: silkyEase,
+                  }}
+                  src={avatar}
+                  alt={`Client ${index + 1}`}
+                  className="relative z-10 h-9 w-9 rounded-full border-2 border-white object-cover"
+                />
+              ))}
 
-              <motion.div
-                variants={fadeUp}
-                initial="hidden"
-                animate="visible"
-                custom={0.48}
-                className="mt-5.5"
-              >
-                <p className="text-sm font-semibold text-black">
-                  {HERO_DATA.trustedLabel}
-                </p>
-                <div className="mt-2 flex items-center">
-                  <div className="flex -space-x-2">
-                    {HERO_DATA.clientAvatars.map((avatar, index) => (
-                      <motion.img
-                        key={index}
-                        initial={{ opacity: 0, x: -10, scale: 0.9 }}
-                        animate={{ opacity: 1, x: 0, scale: 1 }}
-                        transition={{
-                          duration: 0.55,
-                          delay: 0.52 + index * 0.06,
-                          ease: silkyEase,
-                        }}
-                        src={avatar}
-                        alt={`Client ${index + 1}`}
-                        className="relative z-10 h-9 w-9 rounded-full border-2 border-white object-cover"
-                      />
-                    ))}
-                    <motion.span
-                      initial={{ opacity: 0, scale: 0.85 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{
-                        duration: 0.55,
-                        delay: 0.78,
-                        ease: silkyEase,
-                      }}
-                      className="relative z-0 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-blue-600 text-xs font-bold text-white"
-                    >
-                      +
-                    </motion.span>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 90 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1.5, delay: 0.25, ease: silkyEase }}
-              className="hidden lg:col-span-6 lg:block"
-            >
-              <motion.img
-                animate={{ y: [0, -5, 0] }}
+              <motion.span
+                initial={{ opacity: 0, scale: 0.85 }}
+                animate={{ opacity: 1, scale: 1 }}
                 transition={{
-                  y: {
-                    duration: 7,
-                    repeat: Infinity,
-                    repeatType: 'loop',
-                    ease: 'easeInOut',
-                  },
+                  duration: 0.55,
+                  delay: 0.78,
+                  ease: silkyEase,
                 }}
-                src={HERO_DATA.heroImage}
-                alt="Founder Code web and mobile product showcase"
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                className="h-auto w-full rounded-2xl object-contain"
-              />
-            </motion.div>
+                className="relative z-0 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-blue-600 text-xs font-bold text-white"
+              >
+                +
+              </motion.span>
+            </div>
           </div>
-        </div>
-      </section>
+        </motion.div>
+      </div>
+
+      {/* Right Side - SVGA Animation */}
+      <motion.div
+        initial={{ opacity: 0, x: 40 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{
+          duration: 1.2,
+          delay: 0.25,
+          ease: silkyEase,
+        }}
+        className="hidden lg:col-span-6 lg:block"
+      >
+        <motion.div
+          animate={{ y: [0, -5, 0] }}
+          transition={{
+            duration: 7,
+            repeat: Infinity,
+            repeatType: "loop",
+            ease: "easeInOut",
+          }}
+          className="relative h-[400px] w-full overflow-hidden xl:h-[440px]"
+        >
+          <div className="absolute inset-0 flex items-center justify-center">
+            <SvgaPlayer
+              src={heroImage}
+              className="h-full w-full "
+            />
+          </div>
+        </motion.div>
+      </motion.div>
+
+    </div>
+  </div>
+</section>
+
+
+
 
       <section
         aria-label="Company metrics"
-        className="relative z-10 -mt-3 bg-white pt-0 pb-4"
+        className="relative z-10 bg-white pt-2 pb-4"
       >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
           <motion.div
@@ -333,7 +350,7 @@ function Home() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportConfig}
-            className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4"
+            className="grid grid-cols-2 gap-3 sm:gap-7 lg:grid-cols-4"
           >
             {STATS_DATA.map((stat) => (
               <motion.div
@@ -343,16 +360,16 @@ function Home() {
                   y: -4,
                   transition: { duration: 0.35, ease: silkyEase },
                 }}
-                className="flex items-center gap-4 rounded-xl border border-slate-200/70 bg-white px-5 py-4 shadow-[0_8px_28px_rgba(15,23,42,0.06)] transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(15,23,42,0.09)]"
+                className="flex items-center gap-2.5 rounded-xl border border-slate-200/70 bg-white px-3 py-2.5 shadow-[0_8px_28px_rgba(15,23,42,0.06)] transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(15,23,42,0.09)] sm:gap-4 sm:px-5 sm:py-4"
               >
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                  <Icon name={stat.icon} className="h-7 w-7" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 sm:h-14 sm:w-14">
+                  <Icon name={stat.icon} className="h-5 w-5 sm:h-7 sm:w-7" />
                 </div>
-                <div>
-                  <p className="text-2xl font-extrabold tracking-tight text-slate-900">
+                <div className="min-w-0">
+                  <p className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-2xl">
                     <AnimatedStatValue value={stat.value} />
                   </p>
-                  <p className="text-sm font-medium text-brand-muted">
+                  <p className="text-[11px] font-medium whitespace-nowrap text-brand-muted sm:text-sm">
                     {stat.label}
                   </p>
                 </div>
@@ -636,18 +653,20 @@ function Home() {
   custom={0.12}
   className="sm:col-span-5 sm:-mt-28"
 >
-  <motion.img
+   <motion.div
     animate={{ y: [0, -5, 0] }}
     transition={{
       duration: 5,
       repeat: Infinity,
       ease: 'easeInOut',
     }}
-    src={WHY_CHOOSE_DATA.illustration}
-    alt="Founder Code collaborative engineering team illustration"
-    className="h-[340px] w-full rounded-xl object-contain sm:h-[370px] lg:h-[400px]"
-    loading="lazy"
-  />
+    className="w-full"
+  >
+    <SvgaPlayer
+      src={WHY_CHOOSE_DATA.illustration}
+      className="h-[230px] w-full sm:h-[370px] lg:h-[400px] lg:translate-x-4"
+    />
+  </motion.div>
 </motion.div>
               </div>
             </div>
@@ -655,7 +674,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="relative -mt-8 bg-slate-50/60 pt-2 pb-4 lg:-mt-12 lg:pt-2 lg:pb-6">
+      <section className="relative mt-2 bg-slate-50/60 pt-4 pb-4 lg:-mt-12 lg:pt-2 lg:pb-6">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
           <motion.h2
             variants={fadeUp}
@@ -682,20 +701,20 @@ function Home() {
                   y: -4,
                   transition: { duration: 0.3, ease: silkyEase },
                 }}
-                className="flex flex-col items-center justify-center rounded-xl border border-slate-100 bg-white px-3 py-5 text-center  transition-colors duration-300 hover:border-blue-100 hover:shadow-blue-200 shadow-md"
+                className="flex flex-col items-center justify-center rounded-xl border border-slate-100 bg-white px-2.5 py-3.5 text-center shadow-md transition-colors duration-300 hover:border-blue-100 hover:shadow-blue-200 sm:px-3 sm:py-5"
               >
                 <motion.div
                   whileHover={{ scale: 1.08 }}
                   transition={{ duration: 0.3, ease: silkyEase }}
-                  className={`flex h-12 w-12 items-center justify-center rounded-full ${industry.bg} ${industry.text}`}
+                  className={`flex h-10 w-10 items-center justify-center rounded-full sm:h-12 sm:w-12 ${industry.bg} ${industry.text}`}
                 >
                   <img
                     src={industry.iconImg}
                     alt={industry.name}
-                    className="h-7 w-7 object-contain"
+                    className="h-5 w-5 object-contain sm:h-7 sm:w-7"
                   />
                 </motion.div>
-                <span className="mt-2.5 text-sm font-semibold text-black">
+                <span className="mt-2 text-xs font-semibold text-black sm:mt-2.5 sm:text-sm">
                   {industry.name}
                 </span>
               </motion.div>
