@@ -1,5 +1,6 @@
+import { COMPANY_METRICS } from './homeData';
 import careersHeroImg from '../assets/careers/hero.png';
-import careersCtaImg from '../assets/careers/cta.png';
+import careersCtaImg from '../assets/careers/laptop_typing_hd.svga';
 
 import life1Img from '../assets/gallery/test1.jpeg';
 import life2Img from '../assets/gallery/test2.jpeg';
@@ -26,7 +27,7 @@ export const CAREERS_HERO = {
 export const CAREERS_STATS = [
   {
     id: 'c1',
-    value: '150+',
+    value: COMPANY_METRICS.teamMembers,
     label: 'Team Members',
     icon: 'users',
     circleClass: 'bg-blue-50 text-blue-600',
@@ -40,7 +41,7 @@ export const CAREERS_STATS = [
   },
   {
     id: 'c3',
-    value: '5+',
+    value: COMPANY_METRICS.yearsExperience,
     label: 'Years of Excellence',
     icon: 'clock',
     circleClass: 'bg-emerald-50 text-accent-green',

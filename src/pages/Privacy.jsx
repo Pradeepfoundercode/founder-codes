@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import Breadcrumb from '../components/common/Breadcrumb';
 import Icon from '../components/common/Icon';
 import {
   PRIVACY_CTA,
@@ -55,41 +56,12 @@ function Privacy() {
     <>
     <SEO {...SEO_DATA.privacy} />
       <div className="overflow-x-clip bg-white">
+      <Breadcrumb current="Privacy Policy" />
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-b from-slate-50/70 to-white pt-6 pb-12 lg:pb-14">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-4xl">
-            <motion.nav
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: silkyEase }}
-              aria-label="Breadcrumb"
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs shadow-2xs"
-            >
-              <Link
-                to="/"
-                className="font-medium text-slate-500 transition hover:text-blue-600"
-              >
-                Home
-              </Link>
-              <span className="text-slate-400" aria-hidden="true">
-                ›
-              </span>
-              <Link
-                to="/services"
-                className="font-medium text-slate-500 transition hover:text-blue-600"
-              >
-                Services
-              </Link>
-              <span className="text-slate-400" aria-hidden="true">
-                ›
-              </span>
-              <span className="font-semibold text-heading">
-                Custom Software Development
-              </span>
-            </motion.nav>
-
-            <div className="mt-2 text-center">
+            <div className="text-center">
               <motion.h1
                 variants={fadeUp}
                 initial="hidden"

@@ -1,12 +1,11 @@
 
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import {
   motion,
   AnimatePresence,
-  animate,
-  useInView,
 } from 'framer-motion';
 
+import AnimatedStatValue from '../components/common/AnimatedStatValue';
 import Breadcrumb from '../components/common/Breadcrumb';
 import Icon from '../components/common/Icon';
 import personIcon from '../assets/personIcon.png';
@@ -25,6 +24,7 @@ import {
 
 import SEO from '../components/seo/SEO';
 import { SEO_DATA } from '../constants/seoData';
+import SvgaPlayer from '../components/common/SvgaPlayer';
 
 // Same animation easing as Home / Portfolio
 const smoothEase = [0.16, 1, 0.3, 1];
@@ -122,55 +122,6 @@ const viewportConfig = {
   amount: 0.12,
 };
 
-// Animated Stats Counter
-function AnimatedStatValue({ value }) {
-  const ref = useRef(null);
-
-  const isInView = useInView(ref, {
-    once: true,
-    amount: 0.3,
-  });
-
-  const strValue = String(value);
-
-  const match = strValue.match(/^([^0-9]*)(\d+(?:\.\d+)?)(.*)$/);
-
-  useEffect(() => {
-    if (!isInView || !match || !ref.current) return;
-
-    const [, prefix, numStr, suffix] = match;
-
-    const target = parseFloat(numStr);
-
-    const decimals = numStr.includes('.')
-      ? numStr.split('.')[1].length
-      : 0;
-
-    const controls = animate(0, target, {
-      duration: 1.8,
-      ease: smoothEase,
-      onUpdate: (latest) => {
-        if (ref.current) {
-          ref.current.textContent =
-            `${prefix}${latest.toFixed(decimals)}${suffix}`;
-        }
-      },
-    });
-
-    return () => controls.stop();
-  }, [isInView, strValue]);
-
-  if (!match) {
-    return <span>{value}</span>;
-  }
-
-  return (
-    <span ref={ref}>
-      {match[1]}0{match[3]}
-    </span>
-  );
-}
-
 function Careers() {
   const [selectedDept, setSelectedDept] = useState('All Departments');
 
@@ -195,7 +146,7 @@ function Careers() {
             duration: 0.55,
             ease: smoothEase,
           }}
-          className="pt-10"
+          className="pt-8  bg-gradient-to-b from-slate-50/60 to-white"
         >
           <Breadcrumb current="Careers" />
         </motion.div>
@@ -262,6 +213,9 @@ function Careers() {
                   </motion.a>
 
                   <motion.a
+                    href="https://www.youtube.com/@FounderCode/shorts"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     whileHover={{ scale: 1.03, y: -1 }}
                     whileTap={{ scale: 0.98 }}
                     transition={{
@@ -441,7 +395,7 @@ function Careers() {
 
                   <div>
                     <p className="text-lg font-extrabold text-heading">
-                      <AnimatedStatValue value={stat.value} />
+                      <AnimatedStatValue value={stat.value} once duration={1.8} ease={smoothEase} />
                     </p>
 
                     <p className="text-xs font-medium text-brand-muted">
@@ -665,15 +619,14 @@ function Careers() {
                           </p>
                         </div>
 
-                        <motion.a
-                          whileHover={{ scale: 1.04 }}
-                          whileTap={{ scale: 0.97 }}
-                          transition={{ duration: 0.2 }}
-                          href={`mailto:info@foundercodes.com?subject=Application for ${encodeURIComponent(job.title)}`}
-                          className="inline-flex shrink-0 items-center justify-center rounded-md bg-blue-600 px-[21px] py-[11px] text-xs font-semibold text-white shadow-xs transition-colors duration-250 hover:bg-blue-700"
+                        <a
+                          href={`https://mail.google.com/mail/?view=cm&fs=1&to=hr@foundercodes.com&su=${encodeURIComponent(`Application for ${job.title}`)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="relative z-10 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md bg-blue-600 px-[21px] py-[11px] text-xs font-semibold text-white shadow-xs transition-all duration-200 hover:scale-[1.03] hover:bg-blue-700 active:scale-[0.97]"
                         >
                           Apply Now
-                        </motion.a>
+                        </a>
                       </motion.article>
                     ))}
                   </AnimatePresence>
@@ -817,21 +770,19 @@ function Careers() {
               <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
 
                 <motion.div
-                  animate={{ y: [0, -5, 0] }}
-                  transition={{
-                    duration: 4.2,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                  }}
-                  className="hidden justify-center lg:col-span-3 lg:flex"
-                >
-                  <img
-                    src={CAREERS_CTA.image}
-                    alt="Send your resume to FounderCode"
-                    className="h-32 w-auto object-contain"
-                    loading="lazy"
-                  />
-                </motion.div>
+  animate={{ y: [0, -5, 0] }}
+  transition={{
+    duration: 4.2,
+    repeat: Infinity,
+    ease: 'easeInOut',
+  }}
+  className="hidden justify-center lg:col-span-3 lg:flex"
+>
+  <SvgaPlayer
+    src={CAREERS_CTA.image}
+    className="h-32 w-auto object-contain"
+  />
+</motion.div>
 
                 <motion.div
                   variants={fadeUp}
@@ -854,9 +805,11 @@ function Careers() {
                   <motion.div
                     variants={cardItem}
                   >
-                    <Link
-                      to="/contact"
-                      className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-heading shadow-sm transition hover:bg-slate-50"
+                    <a
+                      href="https://mail.google.com/mail/?view=cm&fs=1&to=hr@foundercodes.com&su=Resume%20Submission"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-heading shadow-sm transition hover:bg-slate-50"
                     >
                       <span>{CAREERS_CTA.ctaLabel}</span>
 
@@ -876,7 +829,7 @@ function Careers() {
                         <polyline points="17 8 12 3 7 8" />
                         <line x1="12" x2="12" y1="3" y2="15" />
                       </svg>
-                    </Link>
+                    </a>
                   </motion.div>
                 </div>
 

@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { animate, motion, useInView } from 'framer-motion';
+import { motion } from 'framer-motion';
+import AnimatedStatValue from '../components/common/AnimatedStatValue';
 import Breadcrumb from '../components/common/Breadcrumb';
 import Icon from '../components/common/Icon';
 import { Link } from 'react-router-dom';
@@ -15,86 +15,14 @@ import SEO from '../components/seo/SEO';
 import { SEO_DATA } from '../constants/seoData';
 import SvgaPlayer from '../components/common/SvgaPlayer';
 
-const silkyEase = [0.22, 1, 0.36, 1];
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 35 },
-  visible: (delay = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 1.15, delay, ease: silkyEase },
-  }),
-};
-
-const fadeRight = {
-  hidden: { opacity: 0, x: 55 },
-  visible: (delay = 0) => ({
-    opacity: 1,
-    x: 0,
-    transition: { duration: 1.3, delay, ease: silkyEase },
-  }),
-};
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.16,
-      delayChildren: 0.12,
-    },
-  },
-};
-
-const smoothCard = {
-  hidden: { opacity: 0, y: 35, scale: 0.98 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 1, ease: silkyEase },
-  },
-};
-
-const viewportConfig = { once: false, amount: 0.2 };
-
-function AnimatedStatValue({ value }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: false, amount: 0.3 });
-  const strValue = String(value);
-  const match = strValue.match(/^([^0-9]*)(\d+(?:\.\d+)?)(.*)$/);
-
-  useEffect(() => {
-    if (!isInView || !match || !ref.current) return;
-
-    const [, prefix, numStr, suffix] = match;
-    ref.current.textContent = `${prefix}0${suffix}`;
-    const target = parseFloat(numStr);
-    const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
-
-    const controls = animate(0, target, {
-      duration: 2.5,
-      ease: silkyEase,
-      onUpdate: (latest) => {
-        if (ref.current) {
-          ref.current.textContent = `${prefix}${latest.toFixed(decimals)}${suffix}`;
-        }
-      },
-    });
-
-    return () => controls.stop();
-  }, [isInView, strValue]);
-
-  if (!match) {
-    return <span>{value}</span>;
-  }
-
-  return (
-    <span ref={ref}>
-      {match[1]}0{match[3]}
-    </span>
-  );
-}
+import {
+  fadeRight,
+  fadeUp,
+  silkyEase,
+  smoothCard,
+  staggerContainer,
+  viewportConfig,
+} from '../constants/motionVariants';
 
 function Experts() {
   return (

@@ -14,7 +14,6 @@ import {
 import toolsImage from "../assets/marketing/tools.png";
 import experienceImage from "../assets/marketing/experience.jpg";
 import plansImage from "../assets/marketing/plans.jpg";
-import partnersImage from "../assets/marketing/partners.png";
 
 const silkyEase = [0.22, 1, 0.36, 1];
 

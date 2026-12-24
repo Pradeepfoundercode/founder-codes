@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link, useParams } from 'react-router-dom';
+import Breadcrumb from '../components/common/Breadcrumb';
 import Icon from '../components/common/Icon';
+import Achat from './Achat';
 import { parseServiceCitySlug } from '../constants/serviceCityData';
 
 const silkyEase = [0.16, 1, 0.3, 1];
@@ -78,6 +80,15 @@ function ServiceCityPage() {
   const pageData = parseServiceCitySlug(slug);
   const [openFaqId, setOpenFaqId] = useState('faq-1');
 
+  if (
+    slug &&
+    /^(?:[a-z]+-)?achat-mobile-app-dev(?:e)?lopment-company(?:-in-[a-z-]+)?$/i.test(
+      slug
+    )
+  ) {
+    return <Achat />;
+  }
+
   const {
     city,
     serviceName,
@@ -96,38 +107,14 @@ function ServiceCityPage() {
 
   return (
     <div className="overflow-x-clip bg-white">
+      <Breadcrumb
+        current={serviceName}
+        parent={{ label: 'Services', to: '/services' }}
+      />
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-b from-slate-50/70 to-white pt-4 pb-7 lg:pb-8">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-20">
           <div className="mx-auto max-w-4xl">
-            <motion.nav
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: silkyEase }}
-              aria-label="Breadcrumb"
-              className="mt-3 mb-2 flex w-fit max-w-full flex-wrap items-center gap-1.5 rounded-lg border border-slate-200 bg-white/80 px-5 py-2 text-sm shadow-2xs"
-            >
-              <Link
-                to="/"
-                className="font-medium text-slate-500 transition hover:text-blue-600"
-              >
-                Home
-              </Link>
-              <span className="text-slate-400" aria-hidden="true">
-                ›
-              </span>
-              <Link
-                to="/services"
-                className="font-medium text-slate-500 transition hover:text-blue-600"
-              >
-                Services
-              </Link>
-              <span className="text-slate-400" aria-hidden="true">
-                ›
-              </span>
-              <span className="font-semibold text-heading">{serviceName}</span>
-            </motion.nav>
-
             <div className="text-center">
               <motion.h1
                 variants={fadeUp}

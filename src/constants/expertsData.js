@@ -1,7 +1,6 @@
+import { COMPANY_METRICS } from './homeData';
 import expertHeroImg from '../assets/expert/hero.png';
-import clientTrustImg from '../assets/expert/clientTrust.png';
 import client_trust_handshake from '../assets/expert/client_trust_handshake.svga';
-import targetImg from '../assets/expert/target.png';
 import target_hit_v2 from '../assets/expert/target_hit_v2.svga';
 
 import advSarveshImg from '../assets/expert/Adv.Suresh.png';
@@ -158,28 +157,28 @@ export const EXPERTS_TRUST = {
   stats: [
     {
       id: 's1',
-      value: '150+',
+      value: COMPANY_METRICS.projectsDelivered,
       label: 'Projects Delivered',
       icon: 'award',
       circleClass: 'bg-blue-100 text-blue-600',
     },
     {
       id: 's2',
-      value: '80+',
+      value: COMPANY_METRICS.happyClients,
       label: 'Happy Clients',
       icon: 'users',
       circleClass: 'bg-green-100 text-accent-green',
     },
     {
       id: 's3',
-      value: '5+',
+      value: COMPANY_METRICS.yearsExperience,
       label: 'Years of Excellence',
       icon: 'clock',
       circleClass: 'bg-green-100 text-accent-green',
     },
     {
       id: 's4',
-      value: '100%',
+      value: COMPANY_METRICS.clientSatisfaction,
       label: 'Client Satisfaction',
       icon: 'thumbsUp',
       circleClass: 'bg-blue-100 text-blue-600',

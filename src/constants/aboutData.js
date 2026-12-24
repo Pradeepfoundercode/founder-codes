@@ -1,6 +1,5 @@
+import { COMPANY_METRICS } from './homeData';
 import aboutHeroImg from '../assets/aboutUs/hero.png';
-import aboutWhyChooseImg from '../assets/aboutUs/whychoseUs.png';
-import aboutCtaImg from '../assets/aboutUs/cta.png';
 import ctaRocketImg from '../assets/ctaRocket.png';
 import natural_handshake from "../assets/aboutUs/natural_handshake.svga"
 import business_conversation_optimized from "../assets/aboutUs/business_conversation_optimized.svga"
@@ -54,11 +53,11 @@ export const ABOUT_CTA = {
 };
 
 export const ABOUT_STATS = [
-  { id: 'projects', value: '150+', label: 'Projects Delivered', iconImg: smileIcon },
-  { id: 'clients', value: '80+', label: 'Happy Clients', iconImg: personOutlineIcon },
-  { id: 'years', value: '5+', label: 'Years Experience', iconImg: blueAwardIcon },
-  { id: 'team', value: '50+', label: 'Team Members', iconImg: personSolidIcon },
-  { id: 'countries', value: '5+', label: 'Countries Served', iconImg: blueWorldIcon },
+  { id: 'projects', value: COMPANY_METRICS.projectsDelivered, label: 'Projects Delivered', iconImg: smileIcon },
+  { id: 'clients', value: COMPANY_METRICS.happyClients, label: 'Happy Clients', iconImg: personOutlineIcon },
+  { id: 'years', value: COMPANY_METRICS.yearsExperience, label: 'Years Experience', iconImg: blueAwardIcon },
+  { id: 'team', value: COMPANY_METRICS.teamMembers, label: 'Team Members', iconImg: personSolidIcon },
+  { id: 'countries', value: COMPANY_METRICS.countriesServed, label: 'Countries Served', iconImg: blueWorldIcon },
 ];
 
 export const ABOUT_VALUES = [
@@ -134,32 +133,32 @@ export const ABOUT_TEAM = [
     name: 'Sahil Jaiswal',
     role: 'Founder & CEO',
     avatar: sahilSir,
-    linkedin: '#',
-    email: 'mailto:info@foundercodes.com',
+    linkedin: 'https://www.linkedin.com/in/sahil-jaiswal-29828a18a/',
+    email: 'mailto:sahil@foundercodes.com',
   },
   {
     id: 't2',
     name: 'Harsh Singh',
     role: 'Co-Founder',
     avatar: harshSir,
-    linkedin: '#',
-    email: 'mailto:info@foundercodes.com',
+    linkedin: 'https://www.linkedin.com/in/harsh-singh-aa1632232/',
+    email: 'mailto:harsh@foundercodes.com',
   },
   {
     id: 't3',
     name: 'Ajay Kumar',
     role: 'Co-Founder',
     avatar: ajaySir,
-    linkedin: '#',
-    email: 'mailto:info@foundercodes.com',
+    linkedin: 'https://www.linkedin.com/in/ajay-kumar-33ba30110/',
+    email: 'mailto:ajay@foundercodes.com',
   },
   {
     id: 't4',
     name: 'Atul Sharma',
     role: 'Branch Manager Noida',
     avatar: atulSir,
-    linkedin: '#',
-    email: 'mailto:info@foundercodes.com',
+    linkedin: 'https://www.linkedin.com/in/atul-sharma-257b96a7/',
+    email: 'mailto:atul@foundercodes.com',
   },
 ];
 

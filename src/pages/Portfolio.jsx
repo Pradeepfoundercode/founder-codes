@@ -1,12 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, animate, motion, useInView } from 'framer-motion';
-import flyRocketGif from '../assets/gif/home/flyRocket.gif';
-import flutterLogo from '../assets/technology/flutterlogo.png';
-import mongodbLogo from '../assets/technology/mongodbLogo.png';
-import nodeLogo from '../assets/technology/nodeLogo.png';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import rocketSvga from '../assets/rocket_animation_2.0.svga';
+import AnimatedStatValue from '../components/common/AnimatedStatValue';
 import Breadcrumb from '../components/common/Breadcrumb';
 import DevelopmentProcess from '../components/common/DevelopmentProcess';
 import Icon from '../components/common/Icon';
+import ProjectCard from '../components/common/ProjectCard';
 import { Link } from 'react-router-dom';
 import { TESTIMONIALS_DATA } from '../constants/homeData';
 import {
@@ -20,121 +19,30 @@ import { SEO_DATA } from '../constants/seoData';
 import SEO from '../components/seo/SEO';
 import SvgaPlayer from '../components/common/SvgaPlayer';
 
-const silkyEase = [0.22, 1, 0.36, 1];
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 35 },
-  visible: (delay = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 1.15, delay, ease: silkyEase },
-  }),
-};
-
-const fadeRight = {
-  hidden: { opacity: 0, x: 55 },
-  visible: (delay = 0) => ({
-    opacity: 1,
-    x: 0,
-    transition: { duration: 1.3, delay, ease: silkyEase },
-  }),
-};
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.16,
-      delayChildren: 0.12,
-    },
-  },
-};
-
-const smoothCard = {
-  hidden: { opacity: 0, y: 35, scale: 0.98 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 1, ease: silkyEase },
-  },
-};
-
-const viewportConfig = { once: false, amount: 0.2 };
-
-const CARD_TECH_LOGOS = [
-  { name: 'Flutter', logo: flutterLogo },
-  { name: 'Nodejs', logo: nodeLogo },
-  { name: 'MongoDB', logo: mongodbLogo },
-];
-
-function AnimatedStatValue({ value }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: false, amount: 0.3 });
-  const strValue = String(value);
-  const match = strValue.match(/^([^0-9]*)(\d+(?:\.\d+)?)(.*)$/);
-
-  useEffect(() => {
-    if (!isInView || !match || !ref.current) return;
-
-    const [, prefix, numStr, suffix] = match;
-    ref.current.textContent = `${prefix}0${suffix}`;
-    const target = parseFloat(numStr);
-    const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
-
-    const controls = animate(0, target, {
-      duration: 2.5,
-      ease: silkyEase,
-      onUpdate: (latest) => {
-        if (ref.current) {
-          ref.current.textContent = `${prefix}${latest.toFixed(decimals)}${suffix}`;
-        }
-      },
-    });
-
-    return () => controls.stop();
-  }, [isInView, strValue]);
-
-  if (!match) {
-    return <span>{value}</span>;
-  }
-
-  return (
-    <span ref={ref}>
-      {match[1]}0{match[3]}
-    </span>
-  );
-}
-
-function PlatformIcon({ type }) {
-  if (type === 'web') {
-    return <Icon name="globe" className="h-4 w-4" />;
-  }
-  if (type === 'android') {
-    return (
-      <svg
-        stroke="currentColor"
-        fill="currentColor"
-        strokeWidth="0"
-        viewBox="0 0 24 24"
-        className="h-4 w-4"
-        aria-hidden="true"
-      >
-        <path
-          fillRule="evenodd"
-          d="M5.68524564,7.91390616 L18.4032637,7.91390616 L18.4032637,18.2777185 C18.4032637,18.8934049 17.9041016,19.392567 17.2891666,19.392567 L16.0152889,19.392567 L16.0152889,22.54887 C16.0152889,23.3504036 15.3759782,24 14.5867968,24 C13.7955958,24 13.1572245,23.3504036 13.1572245,22.54887 L13.1572245,19.392567 L10.9323651,19.392567 L10.9323651,22.54887 C10.9323651,23.3504036 10.2917863,24 9.50265183,24 C8.71365828,24 8.07312646,23.3504036 8.07312646,22.54887 L8.07312646,19.392567 L6.80037593,19.392567 C6.18530006,19.392567 5.68519867,18.8934049 5.68519867,18.2777185 L5.68519867,7.91390616 L5.68524564,7.91390616 Z M3.19295784,7.82931914 C2.39574512,7.82931914 1.75,8.48511514 1.75,9.2946801 L1.75,15.0216583 C1.75,15.8302839 2.39574512,16.4872071 3.19295784,16.4872071 C3.99031146,16.4872071 4.63591568,15.8302839 4.63591568,15.0216583 L4.63591568,9.2946801 C4.63591568,8.48511514 3.99031146,7.82931914 3.19295784,7.82931914 L3.19295784,7.82931914 Z M18.4033106,6.86955468 L5.68524564,6.86955468 C5.84220834,5.05767343 7.01754994,3.49847301 8.70952521,2.59567916 L7.50032062,0.820150132 C7.33725225,0.580713909 7.39877862,0.254013563 7.63868451,0.0909921564 C7.8783086,-0.07202925 8.20435141,-0.0100332096 8.36821822,0.229215147 L9.68615071,2.16574601 C10.4168586,1.91306518 11.2100322,1.76798505 12.0442547,1.76798505 C12.8794634,1.76798505 13.672684,1.91306518 14.4033449,2.16607478 L15.7212774,0.229919647 C15.8831246,-0.00998624287 16.2102007,-0.0719822833 16.4498248,0.0910391231 C16.6897307,0.25406053 16.7512571,0.580760876 16.5881887,0.820197099 L15.3799704,2.59572613 C17.0718987,3.49795638 18.2464419,5.0571568 18.4033106,6.86955468 L18.4033106,6.86955468 Z M10.0653129,4.40760737 C10.0653129,4.01905189 9.75068296,3.70390535 9.36226837,3.70390535 C8.97286748,3.70390535 8.65823758,4.01905189 8.65823758,4.40760737 C8.65823758,4.79597499 8.97390075,5.11098063 9.36226837,5.11098063 C9.75063599,5.11098063 10.0653129,4.79597499 10.0653129,4.40760737 L10.0653129,4.40760737 Z M15.5194145,4.40760737 C15.5194145,4.01905189 15.2037044,3.70390535 14.8153837,3.70390535 C14.4259828,3.70390535 14.1122923,4.01905189 14.1122923,4.40760737 C14.1122923,4.79597499 14.4259828,5.11098063 14.8153837,5.11098063 C15.2037514,5.11098063 15.5194145,4.79597499 15.5194145,4.40760737 L15.5194145,4.40760737 Z M20.8965378,7.82729957 C20.1001704,7.82729957 19.4525936,8.48408187 19.4525936,9.2936938 L19.4525936,15.0226915 C19.4525936,15.8323035 20.1001704,16.4892736 20.8965378,16.4892736 C21.6939384,16.4892736 22.3384623,15.8323504 22.3384623,15.0226915 L22.3384623,9.2936938 C22.3385093,8.48408187 21.6939384,7.82729957 20.8965378,7.82729957 L20.8965378,7.82729957 Z"
-        />
-      </svg>
-    );
-  }
-  return null;
-}
+import {
+  fadeRight,
+  fadeUp,
+  silkyEase,
+  smoothCard,
+  staggerContainer,
+  viewportConfig,
+} from '../constants/motionVariants';
 
 function Portfolio() {
   const [activeCategory, setActiveCategory] = useState('All Projects');
   const [testimonialStart, setTestimonialStart] = useState(0);
   const [expandedTestimonialId, setExpandedTestimonialId] = useState(null);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      if (window.innerWidth >= 768) return;
+      setTestimonialStart((prev) =>
+        prev >= TESTIMONIALS_DATA.length - 1 ? 0 : prev + 1
+      );
+    }, 3500);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
   const [isTestimonialHovered, setIsTestimonialHovered] = useState(false);
 
   const maxTestimonialStart = Math.max(TESTIMONIALS_DATA.length - 3, 0);
@@ -341,91 +249,12 @@ function Portfolio() {
           >
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project, index) => (
-                <motion.article
-                  layout
+                <ProjectCard
                   key={project.id}
-                  initial={{ opacity: 0, y: 35, scale: 0.98 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{
-                    opacity: 0,
-                    scale: 0.96,
-                    transition: { duration: 0.25 },
-                  }}
-                  viewport={{ once: false, amount: 0.2 }}
-                  transition={{
-                    duration: 1,
-                    delay: Math.min(index * 0.08, 0.4),
-                    ease: silkyEase,
-                  }}
-                  whileHover={{
-                    y: -5,
-                    transition: { duration: 0.35, ease: silkyEase },
-                  }}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-100 bg-white p-2 shadow-xs transition-shadow duration-300 hover:shadow-md"
-                >
-                  <div>
-                    <div className="relative h-48 w-full overflow-hidden rounded-xl bg-slate-50">
-                      <span
-                        className={`absolute top-2.5 left-2.5 z-10 rounded-full px-2.5 py-0.5 text-[11px] font-bold shadow-2xs ${project.badgeColor}`}
-                      >
-                        {project.badge}
-                      </span>
-                      <motion.img
-                        transition={{ duration: 0.55, ease: silkyEase }}
-                        src={project.image}
-                        alt={project.title}
-                        className="h-full w-full object-fill"
-                        loading="lazy"
-                      />
-                    </div>
-
-                    <div className="px-[7.5px] pt-[13.5px]">
-                      <h2 className="text-[18px] font-semibold text-heading">
-                        {project.title}
-                      </h2>
-                      <p className="mt-1.5 text-[14px] leading-relaxed font-medium text-text-gray">
-                        {project.description}
-                      </p>
-
-                      <div className="mt-3 flex flex-wrap items-center gap-3">
-                        {CARD_TECH_LOGOS.map((tech) => (
-                          <img
-                            key={tech.name}
-                            src={tech.logo}
-                            alt={tech.name}
-                            className="h-5 w-auto object-contain"
-                            loading="lazy"
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-3 flex items-center gap-2.5 px-[7.5px] pt-2">
-                    {(project.platforms.some((p) => typeof p === 'object')
-                      ? project.platforms
-                      : [
-                          { type: 'android', label: `${project.title} App` },
-                          { type: 'web', label: `${project.title} Web` },
-                        ]
-                    )
-                      .filter((p) => p.type === 'web' || p.type === 'android')
-                      .map((platform, idx) => (
-                        <motion.span
-                          key={`${platform.type}-${idx}`}
-                          whileHover={{ scale: 1.08 }}
-                          transition={{ duration: 0.2 }}
-                          className="group relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-blue-500/40 bg-white text-blue-600 transition hover:border-blue-600 hover:bg-blue-600 hover:text-white"
-                        >
-                          <PlatformIcon type={platform.type} />
-                          <span className="pointer-events-none absolute -top-9 left-1/2 z-20 -translate-x-1/2 rounded-md bg-slate-900 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-white opacity-0 shadow-md transition group-hover:opacity-100">
-                            {platform.label}
-                            <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-slate-900" />
-                          </span>
-                        </motion.span>
-                      ))}
-                  </div>
-                </motion.article>
+                  project={project}
+                  index={index}
+                  enableLayout
+                />
               ))}
             </AnimatePresence>
           </motion.div>
@@ -517,22 +346,24 @@ function Portfolio() {
                             loading="lazy"
                           />
                           <div className="min-w-0">
-                            <p className="mb-3 text-sm leading-relaxed text-text-gray italic">
-                              {isExpanded
-                                ? item.fullQuote || item.quote
-                                : item.quote}{' '}
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setExpandedTestimonialId(
-                                    isExpanded ? null : item.id,
-                                  )
-                                }
-                                className="cursor-pointer font-semibold text-blue-600 not-italic hover:underline"
-                              >
-                                {isExpanded ? 'Read Less' : 'Read More'}
-                              </button>
+                            <p
+                              className={`text-sm leading-relaxed text-text-gray italic ${
+                                isExpanded ? '' : 'line-clamp-4'
+                              }`}
+                            >
+                              {item.quote}
                             </p>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setExpandedTestimonialId(
+                                  isExpanded ? null : item.id,
+                                )
+                              }
+                              className="mt-1.5 mb-3 cursor-pointer text-xs font-semibold text-blue-600 not-italic"
+                            >
+                              {isExpanded ? 'Read Less' : 'Read More'}
+                            </button>
 
                             <div>
                               <h3 className="text-[15px] font-bold text-heading">
@@ -720,7 +551,7 @@ function Portfolio() {
         </div>
       </motion.div>
 
-      {/* Right Side - Rocket GIF */}
+      {/* Right Side - Rocket SVGA */}
       <motion.div
         initial={{ opacity: 0, x: 55 }}
         whileInView={{ opacity: 1, x: 0 }}
@@ -732,11 +563,9 @@ function Portfolio() {
         }}
         className="hidden shrink-0 lg:block"
       >
-        <img
-          src={flyRocketGif}
-          alt="Launch rocket animation"
-          className="h-32 w-auto object-contain sm:h-36"
-          loading="lazy"
+        <SvgaPlayer
+          src={rocketSvga}
+          className="h-[136px] w-[180px]"
         />
       </motion.div>
 

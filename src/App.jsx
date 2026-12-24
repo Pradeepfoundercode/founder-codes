@@ -1,6 +1,10 @@
 
-import { useEffect } from 'react';
-import { BrowserRouter } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+
+import {
+  BrowserRouter,
+  useLocation,
+} from 'react-router-dom';
 
 import AppRoutes from './routes/AppRoutes';
 import ScrollToTop from './components/common/ScrollToTop';
@@ -19,74 +23,78 @@ import {
   preloadSvgaInBackground,
 } from './utils/imagePreloader';
 
-function App() {
+
+function AppContent() {
+  const location = useLocation();
+
+  const [readyPath, setReadyPath] = useState(null);
+
+  const isHomePage = location.pathname === '/';
+
   useEffect(() => {
+    if (!isHomePage) return;
+
     let mounted = true;
 
     const initializePreloader = async () => {
-      // ------------------------------------------
-      // 1. Get homepage critical images
-      // ------------------------------------------
+      try {
+        // 1. Get homepage critical SVGA.
+        const criticalSvga = getCriticalSvga();
 
-      const criticalImages = getCriticalImages();
+        // 2. Preload homepage SVGA first.
+        await Promise.all(
+          criticalSvga.map((src) => preloadSvga(src))
+        );
 
-      // ------------------------------------------
-      // 2. Get homepage critical SVGA
-      // ------------------------------------------
+        if (!mounted) return;
 
-      const criticalSvga = getCriticalSvga();
+        // 3. Get homepage critical images.
+        const criticalImages = getCriticalImages();
 
-      // ------------------------------------------
-      // 3. Preload critical assets first
-      // ------------------------------------------
+        // 4. Preload homepage images.
+        await Promise.allSettled(
+          criticalImages.map((src) =>
+            preloadImage(src, 'high')
+          )
+        );
 
-      await Promise.allSettled([
-        ...criticalImages.map((src) =>
-          preloadImage(src, 'high')
-        ),
+        if (!mounted) return;
 
-        ...criticalSvga.map((src) =>
-          preloadSvga(src)
-        ),
-      ]);
+        // 5. Homepage is ready.
+        setReadyPath('/');
 
-      if (!mounted) return;
+        // 6. Collect all website images.
+        const allImages = getAllPageImages();
 
-      // ------------------------------------------
-      // 4. Collect all website images
-      // ------------------------------------------
+        const criticalImageSet = new Set(criticalImages);
 
-      const allImages = getAllPageImages();
+        const remainingImages = allImages.filter(
+          (src) => !criticalImageSet.has(src)
+        );
 
-      const criticalImageSet = new Set(criticalImages);
+        // 7. Collect all website SVGA.
+        const allSvga = getAllPageSvga();
 
-      const remainingImages = allImages.filter(
-        (src) => !criticalImageSet.has(src)
-      );
+        const criticalSvgaSet = new Set(criticalSvga);
 
-      // ------------------------------------------
-      // 5. Collect all website SVGA animations
-      // ------------------------------------------
+        const remainingSvga = allSvga.filter(
+          (src) => !criticalSvgaSet.has(src)
+        );
 
-      const allSvga = getAllPageSvga();
+        // 8. Preload remaining SVGA in background.
+        preloadSvgaInBackground(remainingSvga);
 
-      const criticalSvgaSet = new Set(criticalSvga);
+        // 9. Preload remaining images in background.
+        preloadInBackground(remainingImages);
 
-      const remainingSvga = allSvga.filter(
-        (src) => !criticalSvgaSet.has(src)
-      );
+      } catch (error) {
+        console.error('Homepage preload error:', error);
 
-      // ------------------------------------------
-      // 6. Start background image preloading
-      // ------------------------------------------
-
-      preloadInBackground(remainingImages);
-
-      // ------------------------------------------
-      // 7. Start background SVGA preloading
-      // ------------------------------------------
-
-      preloadSvgaInBackground(remainingSvga);
+        // Prevent permanent loading screen.
+        if (mounted) {
+          setReadyPath('/');
+        }
+      }
     };
 
     void initializePreloader();
@@ -94,12 +102,28 @@ function App() {
     return () => {
       mounted = false;
     };
-  }, []);
+
+  }, [isHomePage]);
+
+
+  // Show plain white screen until homepage assets are ready.
+  if (isHomePage && readyPath !== '/') {
+    return <div className="min-h-screen w-full bg-white" />;
+  }
 
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <AppRoutes />
+    </>
+  );
+}
+
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
     </BrowserRouter>
   );
 }

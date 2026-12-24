@@ -15,6 +15,7 @@ import SoftwareDevelopment from '../pages/SoftwareDevelopment';
 import Blockchain from '../pages/Blockchain';
 import ExperienceDesign from '../pages/ExperienceDesign';
 import SeoServices from '../pages/SeoServices';
+import Achat from '../pages/Achat';
 
 export default function AppRoutes() {
   return (
@@ -32,8 +33,12 @@ export default function AppRoutes() {
         <Route path="software-development" element={<SoftwareDevelopment />} />
         <Route path="blockchain" element={<Blockchain />} />
         <Route path="enterprices" element={<ExperienceDesign />} />
-        <Route path="experience-design" element={<ExperienceDesign />} />
         <Route path="marketing" element={<SeoServices />} />
+        <Route path="achat" element={<Achat />} />
+        <Route
+          path="top-achat-mobile-app-devlopment-company-in-noida"
+          element={<Achat />}
+        />
         <Route
           path="technology/php-developer"
           element={<TechnologyDetail slug="php-developer" />}

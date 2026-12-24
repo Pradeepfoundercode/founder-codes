@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link, useParams } from 'react-router-dom';
+import Breadcrumb from '../components/common/Breadcrumb';
 import DevelopmentProcess from '../components/common/DevelopmentProcess';
 import Icon from '../components/common/Icon';
 import { TECHNOLOGY_PAGES } from '../constants/technologyPagesData';
@@ -66,38 +67,11 @@ function TechnologyDetail({ slug: propSlug }) {
 
   return (
     <div className="overflow-x-clip bg-white">
+      <Breadcrumb current={breadcrumb} />
       {/* Hero Section */}
-      <section className="bg-gradient-to-b from-slate-50/70 to-white pt-3 pb-12 lg:pb-14">
+      <section className="bg-gradient-to-b from-slate-50/70 to-white pt-6 pb-12 lg:pb-14">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <motion.nav
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: silkyEase }}
-            aria-label="Breadcrumb"
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs shadow-2xs"
-          >
-            <Link
-              to="/"
-              className="font-medium text-slate-500 transition hover:text-blue-600"
-            >
-              Home
-            </Link>
-            <span className="text-slate-400" aria-hidden="true">
-              ›
-            </span>
-            <Link
-              to="/services"
-              className="font-medium text-slate-500 transition hover:text-blue-600"
-            >
-              Services
-            </Link>
-            <span className="text-slate-400" aria-hidden="true">
-              ›
-            </span>
-            <span className="font-semibold text-heading">{breadcrumb}</span>
-          </motion.nav>
-
-          <div className="mt-6 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* Left Copy */}
             <div className="lg:col-span-7">
               <motion.h1

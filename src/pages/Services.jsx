@@ -280,6 +280,79 @@ function Services() {
         </div>
       </section>
 
+      {/* Specialized Solutions: Blockchain, Enterprise & Marketing */}
+      <section className="bg-white py-10 lg:py-12">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+          >
+            <SectionHeader
+              eyebrow="SPECIALIZED SOLUTIONS"
+              title="Explore More Services"
+              align="center"
+              titleClassName="mt-1.5 text-[30px] font-bold tracking-tight text-slate-900"
+            />
+          </motion.div>
+
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3"
+          >
+            {[
+              {
+                to: '/blockchain',
+                icon: '🔗',
+                title: 'Blockchain Development',
+                desc: 'Smart contracts, DApps, DeFi platforms, and secure Web3 ecosystems tailored for your business.',
+              },
+              {
+                to: '/enterprices',
+                icon: '🏢',
+                title: 'Enterprise',
+                desc: 'Scalable enterprise software architecture and human-centered digital experience design.',
+              },
+              {
+                to: '/marketing',
+                icon: '📈',
+                title: 'Digital Marketing & SEO',
+                desc: 'Data-driven SEO, performance marketing, and growth strategies to maximize ROI.',
+              },
+            ].map((item) => (
+              <motion.div key={item.to} variants={smoothCard}>
+                <Link
+                  to={item.to}
+                  className="group flex h-full flex-col justify-between rounded-2xl border border-slate-100 bg-white p-7 shadow-[0_6px_24px_rgba(15,23,42,0.04)] transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-100/70"
+                >
+                  <div>
+                    <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-2xl">
+                      <span aria-hidden="true">{item.icon}</span>
+                    </div>
+                    <h3 className="text-[19px] font-bold text-slate-900 group-hover:text-blue-600">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#6B7280]">
+                      {item.desc}
+                    </p>
+                  </div>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600">
+                    Explore Service
+                    <span className="transition-transform group-hover:translate-x-1">
+                      →
+                    </span>
+                  </span>
+                </Link>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
       <section className="bg-[#f8fafc] pt-4 pb-6 lg:pt-5 lg:pb-6">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <motion.div

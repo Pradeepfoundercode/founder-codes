@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import fcLogo from '../../assets/fcLogo.png';
@@ -136,6 +137,31 @@ export const SOCIAL_LINKS = [
 function Footer() {
   const { brand, serviceOfferings, technologies, corporateInfo, contact } =
     FOOTER_SECTIONS;
+  const [showAllFooter, setShowAllFooter] = useState(false);
+  const lastScrollYRef = useRef(0);
+
+  useEffect(() => {
+    if (!showAllFooter) return undefined;
+    lastScrollYRef.current = window.scrollY;
+
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      if (currentY < lastScrollYRef.current - 30) {
+        setShowAllFooter(false);
+      }
+      lastScrollYRef.current = currentY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [showAllFooter]);
+
+  const visibleServices = showAllFooter
+    ? serviceOfferings
+    : serviceOfferings.slice(0, 4);
+  const visibleTechnologies = showAllFooter
+    ? technologies
+    : technologies.slice(0, 5);
 
   return (
     <motion.footer
@@ -143,7 +169,7 @@ function Footer() {
       whileInView={{ opacity: 1 }}
       viewport={viewportConfig}
       transition={{ duration: 0.5, ease: silkyEase }}
-      className="overflow-x-clip bg-white pt-6 pb-6"
+      className="overflow-x-clip bg-white pt-6 pb-4"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -190,7 +216,7 @@ function Footer() {
               Service Offerings
             </h3>
             <ul className="mt-3 space-y-2">
-              {serviceOfferings.map((item) => {
+              {visibleServices.map((item) => {
                 const target = SERVICE_OFFERING_ROUTES[item];
                 return (
                   <li key={item}>
@@ -212,13 +238,24 @@ function Footer() {
                   </li>
                 );
               })}
+              {!showAllFooter && serviceOfferings.length > 4 && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setShowAllFooter(true)}
+                    className="cursor-pointer text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700"
+                  >
+                    More
+                  </button>
+                </li>
+              )}
             </ul>
           </motion.div>
 
           <motion.div variants={footerColumn}>
             <h3 className="text-[15px] font-bold text-slate-900">Technology</h3>
             <ul className="mt-3 space-y-2">
-              {technologies.map((tech) => {
+              {visibleTechnologies.map((tech) => {
                 const techRoutes = {
                   'PHP Developer': '/technology/php-developer',
                   'Laravel Developer': '/technology/laravel-developer',
@@ -251,6 +288,17 @@ function Footer() {
                   </li>
                 );
               })}
+              {!showAllFooter && technologies.length > 5 && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setShowAllFooter(true)}
+                    className="cursor-pointer text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700"
+                  >
+                    More
+                  </button>
+                </li>
+              )}
             </ul>
           </motion.div>
 
@@ -359,7 +407,7 @@ function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewportConfig}
           transition={{ duration: 0.65, delay: 0.25, ease: silkyEase }}
-          className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-5 text-sm text-[#9CA3AF] sm:flex-row"
+          className="mt-5 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-4 text-sm text-[#9CA3AF] sm:flex-row"
         >
           <p>© {new Date().getFullYear()} FounderCode. All Rights Reserved.</p>
           <div className="flex items-center gap-6">

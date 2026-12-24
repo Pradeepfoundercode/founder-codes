@@ -1,6 +1,5 @@
-import portfolioHeroImg from '../assets/portfolio/portfolioHero.png';
+import { COMPANY_METRICS } from './homeData';
 import portfolio_hero_v3 from '../assets/portfolio/portfolio_hero_v3.svga';
-import porfolioCtaImg from '../assets/portfolio/porfolioCta.png';
 import portfolio_cta_approved from '../assets/portfolio/portfolio_cta_approved.svga';
 import bagStatIcon from '../assets/portfolio/bagIcon.png';
 import personStatIcon from '../assets/portfolio/personIcon.png';
@@ -22,7 +21,7 @@ import dawaiImg from '../assets/portfolio/Dawai.webp';
 import poojifyImg from '../assets/portfolio/Poojify.webp';
 import groomieImg from '../assets/portfolio/Groomie.webp';
 import roombookkaroImg from '../assets/portfolio/Roombookkaro.webp';
-import ochImg from '../assets/portfolio/OCH.webp';
+import stream4video from '../assets/portfolio/stream4video.jpeg';
 import cashOnGoldImg from '../assets/portfolio/CashOnGold.webp';
 import dateYourLoveImg from '../assets/portfolio/DateYourLove.webp';
 import sathpehereImg from '../assets/portfolio/Sathpehere.webp';
@@ -34,7 +33,7 @@ import adlImg from '../assets/portfolio/ADL.webp';
 import infiniteLovedImg from '../assets/portfolio/InfiniteLoved.webp';
 import tenPgImg from '../assets/portfolio/TenPg.webp';
 import connectskoolImg from '../assets/portfolio/Connectskool.webp';
-import medihubImg from '../assets/portfolio/Medihub.webp';
+// import medihubImg from '../assets/portfolio/Medihub.webp';
 import mistriImg from '../assets/portfolio/Mistri.webp';
 import astroVaniImg from '../assets/portfolio/AstroVani.webp';
 import kirayaImg from '../assets/portfolio/Kiraya.webp';
@@ -53,9 +52,9 @@ export const PORTFOLIO_HERO = {
 };
 
 export const PORTFOLIO_STATS = [
-  { id: 'p1', value: '500+', label: 'Projects Delivered', iconImg: bagStatIcon },
-  { id: 'p2', value: '50+', label: 'Happy Clients', iconImg: personStatIcon },
-  { id: 'p3', value: '15+', label: 'Countries Served', iconImg: blueWorldIcon },
+  { id: 'p1', value: COMPANY_METRICS.projectsDelivered, label: 'Projects Delivered', iconImg: bagStatIcon },
+  { id: 'p2', value: COMPANY_METRICS.happyClients, label: 'Happy Clients', iconImg: personStatIcon },
+  { id: 'p3', value: COMPANY_METRICS.countriesServed, label: 'Countries Served', iconImg: blueWorldIcon },
   { id: 'p4', value: '5+', label: 'Years Excellence', iconImg: winnerBadgeIcon },
 ];
 
@@ -86,6 +85,22 @@ export const PORTFOLIO_PROJECTS = [
     image: fastoImg,
     description:
       'A complete grocery delivery platform designed for seamless product discovery, cart management, online ordering, secure payments and reliable doorstep delivery.',
+    tags: ['Flutter', 'Nodejs', 'MongoDB'],
+    platforms: [
+      { type: 'android', label: 'Fasto User' },
+      { type: 'android', label: 'Fasto Delivery' },
+      { type: 'web', label: 'Fasto Web' },
+    ],
+  },
+  {
+    id: 'stream4video',
+    title: 'Stream4video',
+    badge: 'Social Media',
+    badgeColor: 'bg-amber-500 text-white',
+    category: '',
+    image: stream4video,
+    description:
+      'Stream4Video is a full-stack OTT streaming platform featuring a smooth Flutter mobile frontend and a Node.js, Express, MySQL, and EJS admin studio. It delivers movies, web series, and TV shows with flexible subscriptions, Cashfree and Paytm payments, Cloudinary storage, Firebase notifications, real-time Socket.IO updates, and a responsive Light/Dark analytics dashboard.',
     tags: ['Flutter', 'Nodejs', 'MongoDB'],
     platforms: [
       { type: 'android', label: 'Fasto User' },
@@ -141,18 +156,18 @@ export const PORTFOLIO_PROJECTS = [
     tags: ['Web', 'Mobile', 'Support'],
     platforms: ['web', 'android', 'ios'],
   },
-  {
-    id: 'och',
-    title: 'OCH',
-    badge: 'Consulting',
-    badgeColor: 'bg-sky-500 text-white',
-    category: 'AI Solutions',
-    image: ochImg,
-    description:
-      'A communication-focused calling platform designed to provide users with a simple and reliable way to connect and communicate.',
-    tags: ['Web', 'Support'],
-    platforms: ['web'],
-  },
+  // {
+  //   id: 'och',
+  //   title: 'OCH',
+  //   badge: 'Consulting',
+  //   badgeColor: 'bg-sky-500 text-white',
+  //   category: 'AI Solutions',
+  //   image: ochImg,
+  //   description:
+  //     'A communication-focused calling platform designed to provide users with a simple and reliable way to connect and communicate.',
+  //   tags: ['Web', 'Support'],
+  //   platforms: ['web'],
+  // },
   {
     id: 'cash-on-gold',
     title: 'Tirupati Cash on Gold',
@@ -227,7 +242,7 @@ export const PORTFOLIO_PROJECTS = [
   },
   {
     id: 'bharat-swasthya',
-    title: 'Bharat Swasthya',
+    title: 'Bharat Svasthya',
     badge: 'Healthcare',
     badgeColor: 'bg-emerald-600 text-white',
     category: 'Healthcare',
@@ -285,18 +300,18 @@ export const PORTFOLIO_PROJECTS = [
     tags: ['Web', 'Mobile', 'Support'],
     platforms: ['web', 'android'],
   },
-  {
-    id: 'medihub',
-    title: 'Medihub',
-    badge: 'Healthcare',
-    badgeColor: 'bg-rose-500 text-white',
-    category: 'Healthcare',
-    image: medihubImg,
-    description:
-      'Comprehensive healthcare app for booking clinic appointments, diagnostic labs, and digital prescriptions.',
-    tags: ['Web', 'Mobile', 'Support'],
-    platforms: ['web', 'android'],
-  },
+  // {
+  //   id: 'medihub',
+  //   title: 'Medihub',
+  //   badge: 'Healthcare',
+  //   badgeColor: 'bg-rose-500 text-white',
+  //   category: 'Healthcare',
+  //   image: medihubImg,
+  //   description:
+  //     'Comprehensive healthcare app for booking clinic appointments, diagnostic labs, and digital prescriptions.',
+  //   tags: ['Web', 'Mobile', 'Support'],
+  //   platforms: ['web', 'android'],
+  // },
   {
     id: 'mishtiry',
     title: 'Mishtiry',
@@ -322,8 +337,8 @@ export const PORTFOLIO_PROJECTS = [
     platforms: ['web', 'android', 'ios'],
   },
   {
-    id: 'kiwaya',
-    title: 'Kiwaya',
+    id: 'Keeraya',
+    title: 'Keeraya',
     badge: 'Rental & Services',
     badgeColor: 'bg-teal-700 text-white',
     category: 'Others',

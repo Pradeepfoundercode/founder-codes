@@ -1,3 +1,4 @@
+import { COMPANY_METRICS } from './homeData';
 import blackGridIcon from '../assets/icons/blackGrid.png';
 import teamIcon from '../assets/icons/team.png';
 import eventIcon from '../assets/icons/event.png';
@@ -129,10 +130,10 @@ export const GALLERY_TOPICS = [
 ];
 
 export const GALLERY_STATS = [
-  { id: 'gs1', value: '150+', label: 'Team Members', icon: 'users' },
-  { id: 'gs2', value: '5+', label: 'Years of Excellence', icon: 'award' },
-  { id: 'gs3', value: '500+', label: 'Projects Delivered', icon: 'briefcase' },
-  { id: 'gs4', value: '50+', label: 'Happy Clients', icon: 'thumbsUp' },
-  { id: 'gs5', value: '20+', label: 'Countries Served', icon: 'globe' },
-  { id: 'gs6', value: '100%', label: 'Client Satisfaction', icon: 'check' },
+  { id: 'gs1', value: COMPANY_METRICS.teamMembers, label: 'Team Members', icon: 'users' },
+  { id: 'gs2', value: COMPANY_METRICS.yearsExperience, label: 'Years of Excellence', icon: 'award' },
+  { id: 'gs3', value: COMPANY_METRICS.projectsDelivered, label: 'Projects Delivered', icon: 'briefcase' },
+  { id: 'gs4', value: COMPANY_METRICS.happyClients, label: 'Happy Clients', icon: 'thumbsUp' },
+  { id: 'gs5', value: COMPANY_METRICS.countriesServed, label: 'Countries Served', icon: 'globe' },
+  { id: 'gs6', value: COMPANY_METRICS.clientSatisfaction, label: 'Client Satisfaction', icon: 'check' },
 ];

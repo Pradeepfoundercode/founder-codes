@@ -1,21 +1,25 @@
 
 import fcLogo from '../assets/fcLogo.png';
-
 import heroSvga from '../assets/hero_tight_crop.svga';
 
-import {
-  HERO_DATA,
-  RECENT_PROJECTS,
-} from '../constants/homeData';
+import { HERO_DATA } from '../constants/homeData';
+import { PORTFOLIO_PROJECTS } from '../constants/portfolioData';
 
-// Store promises to prevent duplicate requests.
+// Prevent duplicate requests.
 const imagePromises = new Map();
 const svgaPromises = new Map();
 
 let backgroundPreloadStarted = false;
 let backgroundSvgaPreloadStarted = false;
 
-// Automatically collect all local images from assets folder.
+// Check whether asset is an SVGA file.
+const isSvga = (src) =>
+  typeof src === 'string' && /\.svga(?:$|[?#])/i.test(src);
+
+// --------------------------------------------------
+// COLLECT ALL LOCAL IMAGES
+// --------------------------------------------------
+
 const allAssetModules = import.meta.glob(
   '../assets/**/*.{png,jpg,jpeg,webp,avif,svg}',
   {
@@ -27,7 +31,10 @@ const allAssetModules = import.meta.glob(
 
 const allLocalImages = Object.values(allAssetModules);
 
-// Automatically collect all local SVGA files.
+// --------------------------------------------------
+// COLLECT ALL LOCAL SVGA FILES
+// --------------------------------------------------
+
 const allSvgaModules = import.meta.glob(
   '../assets/**/*.svga',
   {
@@ -44,8 +51,8 @@ const allLocalSvga = Object.values(allSvgaModules);
 // --------------------------------------------------
 
 export const preloadImage = (src, priority = 'low') => {
-  if (!src || typeof src !== 'string') {
-    return Promise.resolve();
+  if (!src || typeof src !== 'string' || isSvga(src)) {
+    return Promise.resolve(false);
   }
 
   if (imagePromises.has(src)) {
@@ -91,7 +98,6 @@ export const preloadImage = (src, priority = 'low') => {
 
     img.src = src;
 
-    // Handle images already present in browser cache.
     if (img.complete) {
       if (img.naturalWidth > 0) {
         img.decode()
@@ -128,11 +134,10 @@ export const preloadSvga = (src) => {
     .then(async (response) => {
       if (!response.ok) {
         throw new Error(
-          `SVGA preload failed: ${response.status} - ${src}`
+          `SVGA loading failed: ${response.status}`
         );
       }
 
-      // Consume response to complete the download.
       await response.arrayBuffer();
 
       return true;
@@ -140,7 +145,7 @@ export const preloadSvga = (src) => {
     .catch((error) => {
       svgaPromises.delete(src);
 
-      console.warn('SVGA preload failed:', src, error);
+      console.error('SVGA preload error:', src, error);
 
       return false;
     });
@@ -151,31 +156,37 @@ export const preloadSvga = (src) => {
 };
 
 // --------------------------------------------------
-// CRITICAL HOMEPAGE IMAGES
+// HOMEPAGE CRITICAL SVGA
+// --------------------------------------------------
+
+export const getCriticalSvga = () => {
+  return [
+    heroSvga,
+    HERO_DATA.heroImage,
+  ].filter((src, index, arr) => {
+    return isSvga(src) && arr.indexOf(src) === index;
+  });
+};
+
+// --------------------------------------------------
+// HOMEPAGE CRITICAL IMAGES
 // --------------------------------------------------
 
 export const getCriticalImages = () => {
   return [
     fcLogo,
     HERO_DATA.heroImage,
-    ...RECENT_PROJECTS.map((project) => project.image),
+    ...PORTFOLIO_PROJECTS.slice(0, 6).map((project) => project.image),
   ].filter(
-    (src) => typeof src === 'string' && src.length > 0
+    (src) =>
+      typeof src === 'string' &&
+      src.length > 0 &&
+      !isSvga(src)
   );
 };
 
 // --------------------------------------------------
-// CRITICAL HOMEPAGE SVGA
-// --------------------------------------------------
-
-export const getCriticalSvga = () => {
-  return [
-    heroSvga,
-  ].filter(Boolean);
-};
-
-// --------------------------------------------------
-// COLLECT ALL WEBSITE IMAGES
+// ALL WEBSITE IMAGES
 // --------------------------------------------------
 
 export const getAllPageImages = () => {
@@ -184,13 +195,16 @@ export const getAllPageImages = () => {
       ...allLocalImages,
       ...getCriticalImages(),
     ].filter(
-      (src) => typeof src === 'string' && src.length > 0
+      (src) =>
+        typeof src === 'string' &&
+        src.length > 0 &&
+        !isSvga(src)
     )),
   ];
 };
 
 // --------------------------------------------------
-// COLLECT ALL WEBSITE SVGA FILES
+// ALL WEBSITE SVGA
 // --------------------------------------------------
 
 export const getAllPageSvga = () => {
@@ -211,9 +225,7 @@ export const preloadInBackground = (images = []) => {
 
   backgroundPreloadStarted = true;
 
-  const uniqueImages = [
-    ...new Set(images.filter(Boolean)),
-  ];
+  const uniqueImages = [...new Set(images.filter(Boolean))];
 
   let currentIndex = 0;
 
@@ -222,15 +234,11 @@ export const preloadInBackground = (images = []) => {
 
     if ('requestIdleCallback' in window) {
       window.requestIdleCallback(
-        () => {
-          void preloadBatch();
-        },
-        { timeout: 2000 }
+        () => void preloadBatch(),
+        { timeout: 3000 }
       );
     } else {
-      window.setTimeout(() => {
-        void preloadBatch();
-      }, 300);
+      window.setTimeout(() => void preloadBatch(), 1000);
     }
   };
 
@@ -263,9 +271,7 @@ export const preloadSvgaInBackground = (svgaFiles = []) => {
 
   backgroundSvgaPreloadStarted = true;
 
-  const uniqueSvga = [
-    ...new Set(svgaFiles.filter(Boolean)),
-  ];
+  const uniqueSvga = [...new Set(svgaFiles.filter(Boolean))];
 
   let currentIndex = 0;
 
@@ -274,22 +280,18 @@ export const preloadSvgaInBackground = (svgaFiles = []) => {
 
     if ('requestIdleCallback' in window) {
       window.requestIdleCallback(
-        () => {
-          void preloadBatch();
-        },
-        { timeout: 2000 }
+        () => void preloadBatch(),
+        { timeout: 3000 }
       );
     } else {
-      window.setTimeout(() => {
-        void preloadBatch();
-      }, 500);
+      window.setTimeout(() => void preloadBatch(), 1500);
     }
   };
 
   const preloadBatch = async () => {
     const batch = uniqueSvga.slice(
       currentIndex,
-      currentIndex + 2
+      currentIndex + 1
     );
 
     currentIndex += batch.length;

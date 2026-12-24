@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, animate, motion, useInView } from 'framer-motion';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import AnimatedStatValue from '../components/common/AnimatedStatValue';
 import Breadcrumb from '../components/common/Breadcrumb';
 import {
   GALLERY_CATEGORIES,
@@ -182,43 +183,6 @@ const GALLERY_STAT_SVGS = [
   </>,
 ];
 
-function AnimatedStatValue({ value }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.3 });
-  const strValue = String(value);
-  const match = strValue.match(/^([^0-9]*)(\d+(?:\.\d+)?)(.*)$/);
-
-  useEffect(() => {
-    if (!isInView || !match || !ref.current) return;
-
-    const [, prefix, numStr, suffix] = match;
-    const target = parseFloat(numStr);
-    const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
-
-    const controls = animate(0, target, {
-      duration: 2.1,
-      ease: silkyEase,
-      onUpdate: (latest) => {
-        if (ref.current) {
-          ref.current.textContent = `${prefix}${latest.toFixed(decimals)}${suffix}`;
-        }
-      },
-    });
-
-    return () => controls.stop();
-  }, [isInView, strValue]);
-
-  if (!match) {
-    return <span>{value}</span>;
-  }
-
-  return (
-    <span ref={ref}>
-      {match[1]}0{match[3]}
-    </span>
-  );
-}
-
 function Gallery() {
   const [selectedCategory, setSelectedCategory] = useState('All Photos');
   const [showAll, setShowAll] = useState(false);
@@ -249,7 +213,7 @@ function Gallery() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: silkyEase }}
-        className="pt-10 pb-5"
+        className="pt-8 bg-gradient-to-b from-slate-50/60 to-white"
       >
         <Breadcrumb current="Gallery" />
       </motion.div>
@@ -284,7 +248,7 @@ function Gallery() {
   initial="hidden"
   animate="visible"
   custom={0.1}
-  className="hidden justify-center lg:col-span-6 lg:-mt-24 lg:flex lg:justify-end"
+  className="hidden justify-center lg:col-span-6 lg:-mt-16 lg:flex lg:justify-end"
 >
   <div
     key={collageKey}
@@ -616,7 +580,7 @@ function Gallery() {
                 </div>
                 <div className="leading-tight">
                   <p className="text-lg font-bold">
-                    <AnimatedStatValue value={stat.value} />
+                    <AnimatedStatValue value={stat.value} once duration={2.1} ease={silkyEase} />
                   </p>
                   <p className="text-[11px] text-white/90">{stat.label}</p>
                 </div>

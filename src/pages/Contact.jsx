@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import Breadcrumb from '../components/common/Breadcrumb';
 import Icon from '../components/common/Icon';
 import contactMail from '../assets/contactMail.png';
-import contactTely from '../assets/contactTely.png';
+import contactTely from '../assets/paper_plane_hd.svga';
 import {
   CONTACT_HERO,
   CONTACT_SERVICES_OPTIONS,
@@ -18,6 +18,7 @@ import {
 } from '../constants/contactData';
 import SEO from '../components/seo/SEO';
 import { SEO_DATA } from '../constants/seoData';
+import SvgaPlayer from '../components/common/SvgaPlayer';
 
 const smoothEase = [0.22, 1, 0.36, 1];
 
@@ -81,6 +82,19 @@ function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [hoursOpen, setHoursOpen] = useState(false);
+  const hoursRef = useRef(null);
+
+  useEffect(() => {
+    if (!hoursOpen) return undefined;
+    const handleClickOutside = (e) => {
+      if (hoursRef.current && !hoursRef.current.contains(e.target)) {
+        setHoursOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [hoursOpen]);
 
   const {
     register,
@@ -109,7 +123,7 @@ function Contact() {
     <SEO {...SEO_DATA.contact} />
       <div className="bg-white">
       {/* Breadcrumb */}
-      <Breadcrumb current="Contact Us" className="pt-8" />
+      <Breadcrumb current="Contact Us" className="pt-8 pb-2" />
 
       {/* Hero + Send Us a Message Form */}
       <section className="bg-gradient-to-b from-slate-50/60 to-white pt-0 pb-12 lg:pb-14">
@@ -161,11 +175,86 @@ function Contact() {
                       </p>
                       {info.href ? (
                         <a
-                          href={info.href}
-                          className="mt-0.5 block text-[14px] font-semibold text-blue-600 hover:underline"
+                          href={
+                            info.href.startsWith('mailto:')
+                              ? `https://mail.google.com/mail/?view=cm&fs=1&to=${info.href.replace('mailto:', '')}`
+                              : info.href
+                          }
+                          target={
+                            info.href.startsWith('mailto:')
+                              ? '_blank'
+                              : undefined
+                          }
+                          rel={
+                            info.href.startsWith('mailto:')
+                              ? 'noopener noreferrer'
+                              : undefined
+                          }
+                          className="mt-0.5 block text-[14px] font-semibold text-blue-600"
                         >
                           {info.value}
                         </a>
+                      ) : info.hoursSchedule ? (
+                        <div ref={hoursRef} className="relative mt-1">
+                          <button
+                            type="button"
+                            onClick={() => setHoursOpen((prev) => !prev)}
+                            aria-expanded={hoursOpen}
+                            className="inline-flex cursor-pointer items-center justify-between gap-2 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-left text-[11px] font-medium text-heading shadow-2xs focus:outline-none"
+                          >
+                            <span>{info.value}</span>
+                            <svg
+                              className={`h-3.5 w-3.5 shrink-0 text-blue-600 transition-transform duration-200 ${
+                                hoursOpen ? 'rotate-180' : ''
+                              }`}
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                              strokeWidth={2.2}
+                              aria-hidden="true"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="m19.5 8.25-7.5 7.5-7.5-7.5"
+                              />
+                            </svg>
+                          </button>
+
+                          <AnimatePresence>
+                            {hoursOpen && (
+                              <motion.div
+                                initial={{ opacity: 0, y: -4 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -4 }}
+                                transition={{ duration: 0.16, ease: smoothEase }}
+                                className="absolute top-full left-0 z-30 mt-1 w-60 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-lg"
+                              >
+                                <ul className="divide-y divide-slate-100">
+                                  {info.hoursSchedule.map((row) => (
+                                    <li
+                                      key={row.day}
+                                      className="flex items-center justify-between px-3 py-1.5 text-xs transition-colors hover:bg-blue-50/50"
+                                    >
+                                      <span className="font-medium text-heading">
+                                        {row.day}
+                                      </span>
+                                      {row.closed ? (
+                                        <span className="font-semibold text-rose-600">
+                                          {row.time}
+                                        </span>
+                                      ) : (
+                                        <span className="text-brand-muted">
+                                          {row.time}
+                                        </span>
+                                      )}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
                       ) : (
                         <p className="mt-0.5 text-xs text-brand-muted">
                           {info.value}
@@ -322,7 +411,17 @@ function Contact() {
               <motion.a
                 key={ch.id}
                 variants={cardItem}
-                href={ch.href}
+                href={
+                  ch.href.startsWith('mailto:')
+                    ? `https://mail.google.com/mail/?view=cm&fs=1&to=${ch.href.replace('mailto:', '')}`
+                    : ch.href
+                }
+                target={ch.href.startsWith('mailto:') ? '_blank' : undefined}
+                rel={
+                  ch.href.startsWith('mailto:')
+                    ? 'noopener noreferrer'
+                    : undefined
+                }
                 className="flex flex-col items-center rounded-2xl border border-slate-100 bg-white px-6 py-7 text-center shadow-[0_2px_10px_rgba(15,23,42,0.06)] transition hover:-translate-y-0.5 hover:shadow-md"
               >
                 <span className={ch.iconColor}>
@@ -436,23 +535,22 @@ function Contact() {
       </section>
 
       {/* Why Contact FounderCode? + Let's discuss your idea! */}
-      <section className="bg-white py-10 lg:py-12">
+      <section className="bg-white py-6 lg:py-8">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* Left Illustration */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={viewportConfig}
-              transition={{ duration: 0.7, ease: smoothEase }}
-              className="flex justify-center lg:col-span-4"
-            >
-              <img
-                src={SUPPORT_TEAM_IMAGE}
-                alt="FounderCode support specialists"
-                className="max-h-56 w-auto object-contain"
-              />
-            </motion.div>
+  initial={{ opacity: 0, scale: 0.94 }}
+  whileInView={{ opacity: 1, scale: 1 }}
+  viewport={viewportConfig}
+  transition={{ duration: 0.7, ease: smoothEase }}
+  className="flex justify-center lg:col-span-4"
+>
+  <SvgaPlayer
+    src={SUPPORT_TEAM_IMAGE}
+    className="h-56 w-full max-w-full"
+  />
+</motion.div>
 
             {/* Middle Checklist */}
             <motion.div
@@ -572,12 +670,10 @@ function Contact() {
                   </button>
                 </form>
 
-                <img
-                  src={contactTely}
-                  alt=""
-                  aria-hidden="true"
-                  className="hidden h-16 w-auto shrink-0 object-contain sm:block"
-                />
+                <SvgaPlayer
+  src={contactTely}
+  className="hidden h-16 w-56 shrink-0 object-fill sm:block"
+/>
               </div>
             </div>
           </motion.div>

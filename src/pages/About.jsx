@@ -1,11 +1,12 @@
-import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, animate, useInView } from 'framer-motion';
+import { motion } from 'framer-motion';
 import tropyIcon from '../assets/icons/tropyIcon.png';
+import AnimatedStatValue from '../components/common/AnimatedStatValue';
 import Breadcrumb from '../components/common/Breadcrumb';
 import CtaBanner from '../components/common/CtaBanner';
 import Icon from '../components/common/Icon';
 import SectionHeader from '../components/common/SectionHeader';
+import TeamEmailLink from '../components/common/TeamEmailLink';
 import TechIcon from '../components/common/TechIcon';
 
 import {
@@ -22,25 +23,13 @@ import SEO from '../components/seo/SEO';
 import { SEO_DATA } from '../constants/seoData';
 import SvgaPlayer from '../components/common/SvgaPlayer';
 
-const silkyEase = [0.22, 1, 0.36, 1];
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 35 },
-  visible: (delay = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 1.15, delay, ease: silkyEase },
-  }),
-};
-
-const fadeRight = {
-  hidden: { opacity: 0, x: 55 },
-  visible: (delay = 0) => ({
-    opacity: 1,
-    x: 0,
-    transition: { duration: 1.3, delay, ease: silkyEase },
-  }),
-};
+import {
+  fadeRight,
+  fadeUp,
+  silkyEase,
+  smoothCard,
+  viewportConfig,
+} from '../constants/motionVariants';
 
 const staggerContainer = {
   hidden: { opacity: 1 },
@@ -52,58 +41,6 @@ const staggerContainer = {
     },
   },
 };
-
-const smoothCard = {
-  hidden: { opacity: 0, y: 35, scale: 0.98 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 1, ease: silkyEase },
-  },
-};
-
-const viewportConfig = { once: false, amount: 0.2 };
-
-function AnimatedStatValue({ value }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: false, amount: 0.3 });
-  const strValue = String(value);
-  const match = strValue.match(/^([^0-9]*)(\d+(?:\.\d+)?)(.*)$/);
-
-  useEffect(() => {
-    if (!isInView || !match || !ref.current) return;
-
-    const [, prefix, numStr, suffix] = match;
-    const target = parseFloat(numStr);
-    const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
-
-    // Reset before each entrance so the counter can replay on scroll.
-    ref.current.textContent = `${prefix}0${suffix}`;
-
-    const controls = animate(0, target, {
-      duration: 2.5,
-      ease: silkyEase,
-      onUpdate: (latest) => {
-        if (ref.current) {
-          ref.current.textContent = `${prefix}${latest.toFixed(decimals)}${suffix}`;
-        }
-      },
-    });
-
-    return () => controls.stop();
-  }, [isInView, strValue]);
-
-  if (!match) {
-    return <span>{value}</span>;
-  }
-
-  return (
-    <span ref={ref}>
-      {match[1]}0{match[3]}
-    </span>
-  );
-}
 
 function About() {
   return (
@@ -297,7 +234,7 @@ function About() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportConfig}
-            className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5"
+            className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5"
           >
             {ABOUT_STATS.map((stat) => (
               <motion.div
@@ -307,21 +244,21 @@ function About() {
                   y: -4,
                   transition: { duration: 0.35, ease: silkyEase },
                 }}
-                className="flex items-center gap-3.5 rounded-xl border border-slate-100 bg-white px-4 py-4 shadow-xs transition-shadow duration-300 hover:shadow-md"
+                className="flex items-center gap-2 rounded-xl border border-slate-100 bg-white px-2.5 py-2.5 shadow-xs transition-shadow duration-300 hover:shadow-md sm:gap-3.5 sm:px-4 sm:py-4"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-50">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-50 sm:h-11 sm:w-11">
                   <img
                     src={stat.iconImg}
                     alt={stat.label}
-                    className="h-6 w-6 object-contain"
+                    className="h-5 w-5 object-contain sm:h-6 sm:w-6"
                     loading="lazy"
                   />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-lg font-extrabold tracking-tight text-slate-900">
                     <AnimatedStatValue value={stat.value} />
                   </p>
-                  <p className="text-xs font-medium text-[#6B7280]">
+                  <p className="text-[10.5px] font-medium whitespace-nowrap text-[#6B7280] sm:text-xs">
                     {stat.label}
                   </p>
                 </div>
@@ -515,11 +452,13 @@ function About() {
                           {member.role}
                         </p>
 
-                        <div className="mt-4 flex items-center justify-center gap-5">
+                        <div className="mt-4 flex items-center justify-center gap-3">
                           <a
                             href={member.linkedin}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             aria-label={`${member.name} LinkedIn`}
-                            className="text-slate-800 transition hover:text-blue-600"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-800 transition hover:text-blue-600"
                           >
                             <svg
                               className="h-4 w-4"
@@ -536,25 +475,11 @@ function About() {
                               <circle cx="4" cy="4" r="2" />
                             </svg>
                           </a>
-                          <a
-                            href={member.email}
-                            aria-label={`Email ${member.name}`}
-                            className="text-slate-800 transition hover:text-blue-600"
-                          >
-                            <svg
-                              className="h-4 w-4"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1.8"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              aria-hidden="true"
-                            >
-                              <rect width="20" height="16" x="2" y="4" rx="2" />
-                              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                            </svg>
-                          </a>
+                          <TeamEmailLink
+                            email={member.email}
+                            name={member.name}
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-800 transition hover:text-blue-600"
+                          />
                         </div>
                       </div>
                     </motion.article>

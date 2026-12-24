@@ -16,7 +16,6 @@ import c3 from "../assets/marketing/case-3.jpg";
 
 
 import partnersImage from "../assets/marketing/partner1.png";
-// Baaki partner images import karo
 import partner2 from "../assets/marketing/partner2.png";
 import partner3 from "../assets/marketing/partner3.png";
 import partner4 from "../assets/marketing/partner4.png";

@@ -1,4 +1,4 @@
-import contactUsImg from '../assets/contactUs/contactUs.png';
+import contactUsImg from '../assets/contactUs/customer_support_hd.svga';
 import officeLocationImg from '../assets/contactUs/officeLocation.png';
 
 export const CONTACT_HERO = {
@@ -19,6 +19,15 @@ export const CONTACT_HERO = {
       label: 'Business Hours',
       value: 'Mon - Sat : 09 AM - 06 PM',
       icon: 'clock',
+      hoursSchedule: [
+        { day: 'Monday', time: '09:00 AM - 06:00 PM' },
+        { day: 'Tuesday', time: '09:00 AM - 06:00 PM' },
+        { day: 'Wednesday', time: '09:00 AM - 06:00 PM' },
+        { day: 'Thursday', time: '09:00 AM - 06:00 PM' },
+        { day: 'Friday', time: '09:00 AM - 06:00 PM' },
+        { day: 'Saturday', time: '09:00 AM - 06:00 PM' },
+        { day: 'Sunday', time: 'Closed', closed: true },
+      ],
     },
     {
       id: 'qi3',
@@ -87,7 +96,7 @@ export const OFFICE_LOCATIONS = [
     title: 'India - Noida (Branch Office)',
     address:
       '14119, Office Space Building, Gaur City Mall, Sector 4, Greater Noida, Gaur City-1, 201318',
-    phone: '+91-7705015444',
+    phone: '+91 92367 88668',
   },
 ];
 

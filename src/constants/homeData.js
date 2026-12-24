@@ -1,5 +1,13 @@
+export const COMPANY_METRICS = {
+  projectsDelivered: '500+',
+  teamMembers: '50+',
+  yearsExperience: '5+',
+  countriesServed: '10+',
+  happyClients: '80+',
+  clientSatisfaction: '100%',
+};
+
 import heroImage from '../assets/heroImage.png';
-import whyChooseUsIllustration from '../assets/whyChooseUsIllustration.png';
 import teamworkAnimation from '../assets/teamwork_animated.svga';
 
 import client1 from '../assets/client/client1.png';
@@ -67,10 +75,10 @@ export const HERO_DATA = {
 };
 
 export const STATS_DATA = [
-  { id: 'projects', value: '500+', label: 'Projects Delivered', icon: 'briefcase' },
-  { id: 'team', value: '50+', label: 'Team Members', icon: 'users' },
-  { id: 'years', value: '5+', label: 'Years Experience', icon: 'trophy' },
-  { id: 'countries', value: '10+', label: 'Countries Served', icon: 'globe' },
+  { id: 'projects', value: COMPANY_METRICS.projectsDelivered, label: 'Projects Delivered', icon: 'briefcase' },
+  { id: 'team', value: COMPANY_METRICS.teamMembers, label: 'Team Members', icon: 'users' },
+  { id: 'years', value: COMPANY_METRICS.yearsExperience, label: 'Years Experience', icon: 'trophy' },
+  { id: 'countries', value: COMPANY_METRICS.countriesServed, label: 'Countries Served', icon: 'globe' },
 ];
 
 export const SERVICES_DATA = [
@@ -244,8 +252,6 @@ export const TESTIMONIALS_DATA = [
     role: 'Founder & CEO, Rootsgood',
     avatar: client6,
     quote:
-      'Great work by Founder Code in successfully delivering the RootsGoods MVP3 project on time with exceptional efficiency and professionalism.',
-    fullQuote:
       'Great work by Founder Code in successfully delivering the RootsGoods MVP3 project on time with exceptional efficiency and professionalism. The team maintained clear communication throughout every sprint and delivered a reliable, scalable product that exceeded our expectations.',
   },
   {
@@ -254,8 +260,6 @@ export const TESTIMONIALS_DATA = [
     role: 'Founder, Pink sakti',
     avatar: client1,
     quote:
-      "Founder Code Technology proved to be an exceptional technology partner in developing our women's safety application. ",
-    fullQuote:
       "Founder Code Technology proved to be an exceptional technology partner in developing our women's safety application. Their team went beyond technical execution, taking the time to understand our mission and vision. With dedication, professionalism, and commitment, they delivered a meaningful solution that promotes safety, confidence, and empowerment for women. We truly appreciate their support, collaboration, and effort in bringing this important initiative to life and creating a positive social impact.",
   },
   {
@@ -264,8 +268,6 @@ export const TESTIMONIALS_DATA = [
     role: 'Founder & CEO, Bharat svasthya',
     avatar: client2,
     quote:
-      'Founder Code Technology played a key role in transforming our healthcare vision into reality. Their team demonstrated professionalism, technical expertise.',
-    fullQuote:
       'Founder Code Technology played a key role in transforming our healthcare vision into reality. Their team demonstrated professionalism, technical expertise, and strong ownership from architecture planning through deployment, helping us launch a dependable platform for patients and providers.',
   },
   {
@@ -274,8 +276,6 @@ export const TESTIMONIALS_DATA = [
     role: 'Founder & CEO, Finance Cart',
     avatar: client5,
     quote:
-      "Founder Code Technology was instrumental in developing Finance Cart's website, CRM, and loan mobile application. Their team demonstrated strong technical.",
-    fullQuote:
       "Founder Code Technology was instrumental in developing Finance Cart's website, CRM, and loan mobile application. Their team demonstrated strong technical depth, timely delivery, and responsive support that helped streamline our entire digital lending workflow.",
   },
 ];
@@ -295,7 +295,7 @@ export const LEADERSHIP_TEAM = [
     role: 'Founder & CEO',
     avatar: sahilSir,
     linkedin: 'https://www.linkedin.com/in/sahil-jaiswal-29828a18a/',
-    email: 'mailto:info@foundercodes.com',
+    email: 'mailto:sahil@foundercodes.com',
   },
   {
     id: 'l2',
@@ -303,7 +303,7 @@ export const LEADERSHIP_TEAM = [
     role: 'Co-Founder',
     avatar: harshSir,
     linkedin: 'https://www.linkedin.com/in/harsh-singh-aa1632232/',
-    email: 'mailto:info@foundercodes.com',
+    email: 'mailto:harsh@foundercodes.com',
   },
   {
     id: 'l3',
@@ -311,7 +311,7 @@ export const LEADERSHIP_TEAM = [
     role: 'Co-Founder',
     avatar: ajaySir,
     linkedin: 'https://www.linkedin.com/in/ajay-kumar-33ba30110/',
-    email: 'mailto:info@foundercodes.com',
+    email: 'mailto:ajay@foundercodes.com',
   },
   {
     id: 'l4',
@@ -319,6 +319,6 @@ export const LEADERSHIP_TEAM = [
     role: 'Branch Manager Noida',
     avatar: atulSir,
     linkedin: 'https://www.linkedin.com/in/atul-sharma-257b96a7/',
-    email: 'mailto:info@foundercodes.com',
+    email: 'mailto:atul@foundercodes.com',
   },
 ];

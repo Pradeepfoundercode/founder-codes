@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, animate, useInView } from 'framer-motion';
+import { motion } from 'framer-motion';
 import correctMarkIcon from '../assets/correctMarkIcon.png';
+import AnimatedStatValue from '../components/common/AnimatedStatValue';
 import CtaBanner from '../components/common/CtaBanner';
 import DevelopmentProcess from '../components/common/DevelopmentProcess';
 import Icon from '../components/common/Icon';
 import ImagePlaceholder from '../components/common/ImagePlaceholder';
+import ProjectCard from '../components/common/ProjectCard';
 import SectionHeader from '../components/common/SectionHeader';
+import TeamEmailLink from '../components/common/TeamEmailLink';
 import TechMarquee from '../components/common/TechMarquee';
 import SvgaPlayer from "../components/common/SvgaPlayer";
 import heroImage from "../assets/hero_tight_crop.svga"
@@ -16,26 +19,23 @@ import {
   INDUSTRIES_DATA,
   LEADERSHIP_TEAM,
   PROCESS_STEPS,
-  RECENT_PROJECTS,
   SERVICES_DATA,
   STATS_DATA,
   TECH_STACK,
   TESTIMONIALS_DATA,
   WHY_CHOOSE_DATA,
 } from '../constants/homeData';
+import { PORTFOLIO_PROJECTS } from '../constants/portfolioData';
 import SEO from '../components/seo/SEO';
 import { SEO_DATA } from '../constants/seoData';
 
-const silkyEase = [0.22, 1, 0.36, 1];
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 35 },
-  visible: (delay = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 1.15, delay, ease: silkyEase },
-  }),
-};
+import {
+  fadeRight,
+  fadeUp,
+  silkyEase,
+  smoothCard,
+  viewportConfig,
+} from '../constants/motionVariants';
 
 const fadeLeft = {
   hidden: { opacity: 0, x: -40 },
@@ -43,15 +43,6 @@ const fadeLeft = {
     opacity: 1,
     x: 0,
     transition: { duration: 1.15, delay, ease: silkyEase },
-  }),
-};
-
-const fadeRight = {
-  hidden: { opacity: 0, x: 55 },
-  visible: (delay = 0) => ({
-    opacity: 1,
-    x: 0,
-    transition: { duration: 1.3, delay, ease: silkyEase },
   }),
 };
 
@@ -66,66 +57,37 @@ const staggerContainer = {
   },
 };
 
-const smoothCard = {
-  hidden: { opacity: 0, y: 35, scale: 0.98 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 1, ease: silkyEase },
-  },
-};
-
-// Replays whenever an animated section enters the viewport.
-const viewportConfig = { once: false, amount: 0.2 };
 const portfolioViewport = {
   once: false,
   amount: 0.4,
   margin: '0px 0px -40px 0px',
 };
 
-function AnimatedStatValue({ value }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: false, amount: 0.3 });
-  const strValue = String(value);
-  const match = strValue.match(/^([^0-9]*)(\d+(?:\.\d+)?)(.*)$/);
-
-  useEffect(() => {
-    if (!isInView || !match || !ref.current) return;
-
-    const [, prefix, numStr, suffix] = match;
-    const target = parseFloat(numStr);
-    const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
-
-    // Reset before each entrance so the counter can replay on scroll.
-    ref.current.textContent = `${prefix}0${suffix}`;
-
-    const controls = animate(0, target, {
-      duration: 2.5,
-      ease: silkyEase,
-      onUpdate: (latest) => {
-        if (ref.current) {
-          ref.current.textContent = `${prefix}${latest.toFixed(decimals)}${suffix}`;
-        }
-      },
-    });
-
-    return () => controls.stop();
-  }, [isInView, strValue]);
-
-  if (!match) {
-    return <span>{value}</span>;
-  }
-
-  return (
-    <span ref={ref}>
-      {match[1]}0{match[3]}
-    </span>
-  );
-}
-
 function Home() {
   const [expandedTestimonials, setExpandedTestimonials] = useState({});
+  const testimonialsTrackRef = useRef(null);
+
+  useEffect(() => {
+  const slider = testimonialsTrackRef.current;
+  if (!slider) return;
+
+  if (window.innerWidth >= 1024) return;
+
+  const interval = setInterval(() => {
+    const card = slider.firstElementChild;
+    if (!card) return;
+
+    const maxScroll = slider.scrollWidth - slider.clientWidth;
+    const nextScroll = slider.scrollLeft + card.offsetWidth + 16;
+
+    slider.scrollTo({
+      left: nextScroll >= maxScroll - 5 ? 0 : nextScroll,
+      behavior: "smooth",
+    });
+  }, 3000);
+
+  return () => clearInterval(interval);
+}, []);
 
   const toggleTestimonial = (id) => {
     setExpandedTestimonials((prev) => ({
@@ -140,7 +102,7 @@ function Home() {
 
    <SEO {...SEO_DATA.home} />
       <div className="overflow-x-clip">
-     
+
 <section
   id="home"
   className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-blue-50/30 to-white pt-4 pb-4 lg:pt-5 lg:pb-5"
@@ -344,13 +306,14 @@ function Home() {
         aria-label="Company metrics"
         className="relative z-10 bg-white pt-2 pb-4"
       >
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
+        <div className="mx-auto max-w-[1440px] px-2.5 sm:px-6 lg:px-9">
           <motion.div
+            ref={testimonialsTrackRef}
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={viewportConfig}
-            className="grid grid-cols-2 gap-3 sm:gap-7 lg:grid-cols-4"
+            className="grid grid-cols-2 gap-2 sm:gap-7 lg:grid-cols-4"
           >
             {STATS_DATA.map((stat) => (
               <motion.div
@@ -360,16 +323,16 @@ function Home() {
                   y: -4,
                   transition: { duration: 0.35, ease: silkyEase },
                 }}
-                className="flex items-center gap-2.5 rounded-xl border border-slate-200/70 bg-white px-3 py-2.5 shadow-[0_8px_28px_rgba(15,23,42,0.06)] transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(15,23,42,0.09)] sm:gap-4 sm:px-5 sm:py-4"
+                className="flex items-center gap-2 rounded-xl border border-slate-200/70 bg-white px-2.5 py-2.5 shadow-[0_8px_28px_rgba(15,23,42,0.06)] transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(15,23,42,0.09)] sm:gap-4 sm:px-5 sm:py-4"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 sm:h-14 sm:w-14">
-                  <Icon name={stat.icon} className="h-5 w-5 sm:h-7 sm:w-7" />
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 sm:h-14 sm:w-14">
+                  <Icon name={stat.icon} className="h-4.5 w-4.5 sm:h-7 sm:w-7" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-2xl">
                     <AnimatedStatValue value={stat.value} />
                   </p>
-                  <p className="text-[11px] font-medium whitespace-nowrap text-brand-muted sm:text-sm">
+                  <p className="text-[10.5px] font-medium whitespace-nowrap text-brand-muted sm:text-sm">
                     {stat.label}
                   </p>
                 </div>
@@ -396,6 +359,7 @@ function Home() {
           </motion.div>
 
           <motion.div
+            ref={testimonialsTrackRef}
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
@@ -450,7 +414,7 @@ function Home() {
     
 <section
   id="portfolio"
-  className="overflow-hidden bg-slate-50/70 pt-4 pb-6 lg:pt-5 lg:pb-8"
+  className="overflow-hidden bg-slate-50/70 pt-8 pb-6 lg:pt-5 lg:pb-8"
 >
   <div className="mx-auto max-w-[1442px] px-4 sm:px-6 lg:px-9">
 
@@ -494,60 +458,21 @@ function Home() {
   viewport={viewportConfig}
   className="
     mt-5 flex snap-x snap-mandatory items-stretch
-    gap-4 overflow-x-auto pb-3 pt-5 scroll-smooth
+    gap-5 overflow-x-auto pb-3 pt-5 scroll-smooth
     [scrollbar-width:none]
     [&::-webkit-scrollbar]:hidden
   "
 >
  
-{RECENT_PROJECTS.map((project, index) => (
-  <motion.div
+{PORTFOLIO_PROJECTS.slice(0, 6).map((project, index) => (
+  <ProjectCard
     key={project.id}
-    variants={smoothCard}
-    whileHover={{
-      y: -5,
-      transition: {
-        duration: 0.35,
-        ease: silkyEase,
-      },
-    }}
-    className="
-      w-[82%] shrink-0 snap-start
-      sm:w-[46%] md:w-[32%] lg:w-[276px]
-    "
-  >
-    <Link
-      to="/portfolio"
-      className="
-        group flex h-full flex-col overflow-hidden
-        rounded-xl border border-slate-100
-        bg-white shadow-[0_6px_24px_rgba(15,23,42,0.05)]
-        transition-shadow duration-300
-        hover:shadow-blue-100
-      "
-    >
-      <div className="h-[228px] w-full shrink-0 overflow-hidden bg-slate-100 sm:h-[244px]">
-        <img
-  src={project.image}
-  alt={project.title}
-  loading="eager"
-  fetchPriority="high"
-  decoding="async"
-  className="h-full w-full object-fill"
-/>
-      </div>
-
-      <div className="flex flex-1 flex-col justify-center border-t border-slate-100 p-[19px]">
-        <h3 className="text-[16px] font-bold text-slate-900 transition-colors duration-300 group-hover:text-blue-600">
-          {project.title}
-        </h3>
-
-        <p className="mt-1 text-xs text-brand-muted">
-          {project.tech}
-        </p>
-      </div>
-    </Link>
-  </motion.div>
+    project={project}
+    index={index}
+    headingAs="h3"
+    imageLoading="eager"
+    className="w-full shrink-0 snap-start sm:w-[calc((100%-20px)/2)] md:w-[calc((100%-40px)/3)] lg:w-[calc((100%-80px)/5)]"
+  />
 ))}
 
 </motion.div>
@@ -569,7 +494,7 @@ function Home() {
 
       <section
         id="about"
-        className="border-t border-slate-100 bg-white pt-6 pb-2 lg:pt-7 lg:pb-3"
+        className=" bg-white pt-6 pb-2 lg:pt-7 lg:pb-3"
       >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
@@ -687,6 +612,7 @@ function Home() {
           </motion.h2>
 
           <motion.div
+            ref={testimonialsTrackRef}
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
@@ -724,106 +650,107 @@ function Home() {
       </section>
 
       <section id="testimonials" className="bg-white pt-5 pb-5 lg:pt-6 lg:pb-6">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportConfig}
-          >
-            <SectionHeader
-              eyebrow="TESTIMONIALS"
-              title="What Our Clients Say"
-              titleClassName="mt-1.5 text-2xl md:text-2xl font-semibold text-heading"
-            />
-          </motion.div>
-
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportConfig}
-            className="mt-3.5 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto pb-3 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-4 lg:gap-[20.5px] lg:overflow-visible lg:pb-0"
-          >
-            {TESTIMONIALS_DATA.map((item) => {
-              const isExpanded = !!expandedTestimonials[item.id];
-              return (
-                <motion.article
-                  key={item.id}
-                  variants={smoothCard}
-                  whileHover={{
-                    y: -4,
-                    transition: { duration: 0.35, ease: silkyEase },
-                  }}
-                  className="flex w-[84%] shrink-0 snap-start flex-col justify-between rounded-xl border border-slate-100 bg-white p-5  transition-shadow duration-300 hover:shadow-lg sm:w-[48%] lg:w-auto lg:shrink hover:shadow-blue-100"
-                >
-                  <div>
-                    <div className="flex items-center gap-3">
-                      <ImagePlaceholder
-                        src={item.avatar}
-                        alt={item.name}
-                        label=""
-                        className="h-12 w-12 shrink-0 rounded-full"
-                        imgClassName="h-10 w-10 rounded-full object-cover"
-                      />
-                      <div className="min-w-0">
-                        <h3 className="truncate text-[15px] font-bold text-slate-900">
-                          {item.name}
-                        </h3>
-                        <p className="truncate text-xs text-brand-muted">
-                          {item.role}
-                        </p>
-                      </div>
-                    </div>
-
-                    
-<div
-  className="mt-3 flex items-center gap-0.5 text-yellow-400"
-  aria-label="5 out of 5 stars"
->
-  {[1, 2, 3, 4, 5].map((star) => (
-    <svg
-      key={star}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400"
-      aria-hidden="true"
+  <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
+    <motion.div
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={viewportConfig}
     >
-      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-    </svg>
-  ))}
-</div>
+      <SectionHeader
+        eyebrow="TESTIMONIALS"
+        title="What Our Clients Say"
+        titleClassName="mt-1.5 text-2xl md:text-2xl font-semibold text-heading"
+      />
+    </motion.div>
 
+    <motion.div
+      ref={testimonialsTrackRef}
+      variants={staggerContainer}
+      initial="hidden"
+      whileInView="visible"
+      viewport={viewportConfig}
+      className="mt-3.5 flex items-start gap-4 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-4 lg:gap-[20.5px] lg:overflow-visible lg:pb-0"
+    >
+      {TESTIMONIALS_DATA.map((item) => {
+        const isExpanded = !!expandedTestimonials[item.id];
 
-                    <p
-                      className={`mt-2.5 text-[14px] leading-relaxed text-brand-muted ${
-                        isExpanded ? '' : 'line-clamp-3'
-                      }`}
-                    >
-                      {item.quote}
-                    </p>
-                  </div>
+        return (
+          <motion.article
+            key={item.id}
+            variants={smoothCard}
+            whileHover={{
+              y: -4,
+              transition: { duration: 0.35, ease: silkyEase },
+            }}
+            className="flex w-[84%] shrink-0 flex-col justify-between rounded-xl border border-slate-100 bg-white p-5 transition-shadow duration-300 hover:shadow-lg sm:w-[48%] lg:w-auto lg:shrink hover:shadow-blue-100"
+          >
+            <div>
+              <div className="flex items-center gap-3">
+                <ImagePlaceholder
+                  src={item.avatar}
+                  alt={item.name}
+                  label=""
+                  className="h-12 w-12 shrink-0 rounded-full"
+                  imgClassName="h-10 w-10 rounded-full object-cover"
+                />
 
-                  <button
-                    type="button"
-                    onClick={() => toggleTestimonial(item.id)}
-                    className="mt-3 cursor-pointer self-start text-xs font-semibold text-blue-600 hover:underline"
+                <div className="min-w-0">
+                  <h3 className="truncate text-[15px] font-bold text-slate-900">
+                    {item.name}
+                  </h3>
+                  <p className="truncate text-xs text-brand-muted">
+                    {item.role}
+                  </p>
+                </div>
+              </div>
+
+              <div
+                className="mt-3 flex items-center gap-0.5 text-yellow-400"
+                aria-label="5 out of 5 stars"
+              >
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <svg
+                    key={star}
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400"
+                    aria-hidden="true"
                   >
-                    {isExpanded ? 'Read Less' : 'Read More'}
-                  </button>
-                </motion.article>
-              );
-            })}
-          </motion.div>
-        </div>
-      </section>
+                    <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+                  </svg>
+                ))}
+              </div>
+
+              <p
+                className={`mt-2.5 text-[14px] leading-relaxed text-brand-muted ${
+                  isExpanded ? "" : "line-clamp-3"
+                }`}
+              >
+                {item.quote}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => toggleTestimonial(item.id)}
+              className="mt-3 cursor-pointer self-start text-xs font-semibold text-blue-600"
+            >
+              {isExpanded ? "Read Less" : "Read More"}
+            </button>
+          </motion.article>
+        );
+      })}
+    </motion.div>
+  </div>
+</section>
 
       <section id="life" className="bg-slate-50/70 pt-5 pb-2 lg:pt-6 lg:pb-2">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
@@ -850,26 +777,26 @@ function Home() {
     initial="hidden"
     whileInView="visible"
     viewport={viewportConfig}
-    className="mt-5 grid grid-cols-3 gap-2.5"
+    className="mt-5 grid grid-cols-3 gap-2"
   >
     {/* First Large Image */}
     <motion.div
       variants={smoothCard}
-      className="col-span-1 row-span-2 overflow-hidden rounded-xl"
+      className="col-span-1 row-span-2 h-[145px] overflow-hidden rounded-xl sm:h-[178px]"
     >
       <img
         src={GALLERY_IMAGES[0].src}
         alt={GALLERY_IMAGES[0].label}
-        className="h-full min-h-[190px] w-full object-fill"
+        className="h-full w-full object-fill"
         loading="lazy"
       />
     </motion.div>
 
     {/* Middle Images */}
-    <div className="col-span-1 flex flex-col gap-2.5">
+    <div className="col-span-1 flex flex-col gap-2">
       <motion.div
         variants={smoothCard}
-        className="h-[100px] overflow-hidden rounded-xl"
+        className="h-[70px] overflow-hidden rounded-xl sm:h-[84px]"
       >
         <img
           src={GALLERY_IMAGES[1].src}
@@ -881,7 +808,7 @@ function Home() {
 
       <motion.div
         variants={smoothCard}
-        className="h-[100px] overflow-hidden rounded-xl"
+        className="h-[70px] overflow-hidden rounded-xl sm:h-[84px]"
       >
         <img
           src={GALLERY_IMAGES[2].src}
@@ -893,10 +820,10 @@ function Home() {
     </div>
 
     {/* Right Images */}
-    <div className="col-span-1 flex flex-col gap-2.5">
+    <div className="col-span-1 flex flex-col gap-2">
       <motion.div
         variants={smoothCard}
-        className="h-[70px] overflow-hidden rounded-xl"
+        className="h-[50px] overflow-hidden rounded-xl sm:h-[58px]"
       >
         <img
           src={GALLERY_IMAGES[3].src}
@@ -908,7 +835,7 @@ function Home() {
 
       <motion.div
         variants={smoothCard}
-        className="h-[70px] overflow-hidden rounded-xl"
+        className="h-[50px] overflow-hidden rounded-xl sm:h-[58px]"
       >
         <img
           src={GALLERY_IMAGES[4].src}
@@ -924,10 +851,10 @@ function Home() {
       >
         <Link
           to="/gallery"
-          className="flex h-12 items-center justify-center gap-1.5 rounded-xl bg-brand-badge px-2 text-xs font-semibold text-blue-600 transition-colors hover:bg-blue-100"
+          className="flex h-9 items-center justify-center gap-1 rounded-xl bg-brand-badge px-2 text-[10px] leading-[1.1] font-semibold text-blue-600 transition-colors hover:bg-blue-100 sm:h-11 sm:text-[11px]"
         >
           <span>View More Photos</span>
-          <Icon name="arrowRight" className="h-3.5 w-3.5" />
+          <Icon name="arrowRight" className="h-3 w-3 shrink-0" />
         </Link>
       </motion.div>
     </div>
@@ -977,11 +904,13 @@ function Home() {
                       {member.role}
                     </p>
 
-                    <div className="mt-4 flex items-center gap-5 text-black">
+                    <div className="mt-4 flex items-center gap-3 text-black">
                       <a
                         href={member.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         aria-label={`${member.name} LinkedIn`}
-                        className="transition hover:text-blue-600"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full transition hover:text-blue-600"
                       >
                         <svg
                           className="h-4 w-4"
@@ -996,23 +925,11 @@ function Home() {
                           <circle cx="4" cy="4" r="2" />
                         </svg>
                       </a>
-                      <a
-                        href={member.email}
-                        aria-label={`Email ${member.name}`}
-                        className="transition hover:text-blue-600"
-                      >
-                        <svg
-                          className="h-4 w-4"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          strokeWidth={1.8}
-                          aria-hidden="true"
-                        >
-                          <rect width="20" height="16" x="2" y="4" rx="2" />
-                          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                        </svg>
-                      </a>
+                      <TeamEmailLink
+                        email={member.email}
+                        name={member.name}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full transition hover:text-blue-600"
+                      />
                     </div>
                   </motion.article>
                 ))}
