@@ -1,23 +1,49 @@
-import { useEffect, useRef } from "react";
-import SVGA from "svgaplayerweb";
 
-const SvgaPlayer = ({ src, className = "" }) => {
+import { useEffect, useRef } from 'react';
+import SVGA from 'svgaplayerweb';
+
+import {
+  getSvgaVideoItem,
+} from '../../utils/imagePreloader';
+
+const SvgaPlayer = ({ src, className = '' }) => {
   const containerRef = useRef(null);
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    if (!containerRef.current || !src) return;
 
-    const player = new SVGA.Player(containerRef.current);
-    const parser = new SVGA.Parser();
+    let cancelled = false;
 
-    parser.load(src, (videoItem) => {
-      player.setVideoItem(videoItem);
-      player.startAnimation();
-    });
+    let player = null;
+
+    const initializePlayer = async () => {
+      try {
+        // Reuse already downloaded and parsed SVGA.
+        const videoItem = await getSvgaVideoItem(src);
+
+        if (cancelled || !videoItem) return;
+
+        player = new SVGA.Player(containerRef.current);
+
+        player.setVideoItem(videoItem);
+
+        player.startAnimation();
+
+      } catch (error) {
+        console.error('SVGA player error:', error);
+      }
+    };
+
+    void initializePlayer();
 
     return () => {
-      player.stopAnimation();
-      player.clear();
+      cancelled = true;
+
+      if (player) {
+        player.stopAnimation();
+        player.clear();
+        player = null;
+      }
     };
   }, [src]);
 

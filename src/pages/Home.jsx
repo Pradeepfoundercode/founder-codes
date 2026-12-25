@@ -26,7 +26,7 @@ import {
   WHY_CHOOSE_DATA,
 } from '../constants/homeData';
 import { PORTFOLIO_PROJECTS } from '../constants/portfolioData';
-import SEO from '../components/seo/SEO';
+import SEO, { StructuredData } from '../components/seo/SEO';
 import { SEO_DATA } from '../constants/seoData';
 
 import {
@@ -100,7 +100,9 @@ function Home() {
     <>
 
 
-   <SEO {...SEO_DATA.home} />
+  <SEO {...SEO_DATA.home} />
+
+      <StructuredData />
       <div className="overflow-x-clip">
 
 <section

@@ -1,39 +1,106 @@
 
-import { Helmet } from 'react-helmet-async';
+import { useEffect } from 'react';
+
+const SITE_URL = 'https://www.foundercodes.com';
 
 const SEO = ({
-  title = 'Founder Code | Digital Product Development',
-  description = 'Founder Code transforms ideas into scalable digital products.',
+  title,
+  description,
   path = '/',
-  image = '/og-image.jpg',
-  type = 'website',
+  image = '/images/og-banner.webp',
+  robots = 'index, follow',
 }) => {
-  const siteUrl = 'http://localhost:5173';
+  useEffect(() => {
+    const canonicalUrl = `${SITE_URL}${path}`;
+    const imageUrl = image.startsWith('http')
+      ? image
+      : `${SITE_URL}${image}`;
 
-  const canonicalUrl = `${siteUrl}${path}`;
-  const imageUrl = `${siteUrl}${image}`;
+    document.title = title;
+
+    const updateMeta = (name, content, attribute = 'name') => {
+      let element = document.querySelector(
+        `meta[${attribute}="${name}"]`
+      );
+
+      if (!element) {
+        element = document.createElement('meta');
+        element.setAttribute(attribute, name);
+        document.head.appendChild(element);
+      }
+
+      element.setAttribute('content', content);
+    };
+
+    // Basic SEO
+    updateMeta('description', description);
+    updateMeta('robots', robots);
+
+    // Open Graph
+    updateMeta('og:type', 'website', 'property');
+    updateMeta('og:title', title, 'property');
+    updateMeta('og:description', description, 'property');
+    updateMeta('og:url', canonicalUrl, 'property');
+    updateMeta('og:image', imageUrl, 'property');
+
+    // Twitter
+    updateMeta('twitter:card', 'summary_large_image');
+    updateMeta('twitter:title', title);
+    updateMeta('twitter:description', description);
+    updateMeta('twitter:image', imageUrl);
+
+    // Canonical
+    let canonical = document.querySelector(
+      'link[rel="canonical"]'
+    );
+
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+
+    canonical.href = canonicalUrl;
+
+  }, [title, description, path, image, robots]);
+
+  return null;
+};
+
+
+// Organization Structured Data
+export const StructuredData = () => {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Founder Code",
+    "url": SITE_URL,
+    "logo": `${SITE_URL}/images/logo.png`,
+    "description":
+      "Founder Code provides web development, mobile app development, AI solutions, digital marketing and enterprise software solutions.",
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=100092416011310",
+      "https://www.linkedin.com/company/founder-codes/",
+      "https://x.com/foundercodetech",
+      "https://www.instagram.com/foundercodeofficial"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+91-7705015444",
+      "email": "info@foundercodes.com",
+      "contactType": "customer support",
+      "areaServed": "IN",
+      "availableLanguage": ["English", "Hindi"]
+    }
+  };
 
   return (
-    <Helmet>
-      {/* Basic SEO */}
-      <title>{title}</title>
-      <meta name="description" content={description} />
-      <link rel="canonical" href={canonicalUrl} />
-
-      {/* Open Graph */}
-      <meta property="og:type" content={type} />
-      <meta property="og:site_name" content="Founder Code" />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
-      <meta property="og:url" content={canonicalUrl} />
-      <meta property="og:image" content={imageUrl} />
-
-      {/* Twitter */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={imageUrl} />
-    </Helmet>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(schema)
+      }}
+    />
   );
 };
 

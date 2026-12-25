@@ -10,71 +10,85 @@ import AppRoutes from './routes/AppRoutes';
 import ScrollToTop from './components/common/ScrollToTop';
 
 import {
-  getCriticalAssets,
-  getAllPageAssets,
-  preloadCriticalAssets,
-  preloadRemainingAssets,
+  preloadAllSvga,
+  preloadHomepageImages,
+  preloadRemainingImages,
 } from './utils/imagePreloader';
 
+let initialLoadPromise = null;
+
+const preloadInitialWebsite = () => {
+  if (!initialLoadPromise) {
+    initialLoadPromise = (async () => {
+      // STEP 1: Every local SVGA downloads and parses.
+      await preloadAllSvga();
+
+      // STEP 2: Homepage images download and decode.
+      await preloadHomepageImages();
+
+      return true;
+    })();
+  }
+
+  return initialLoadPromise;
+};
 
 function AppContent() {
   const location = useLocation();
 
-  const [homeReady, setHomeReady] = useState(false);
+  const pathname = location.pathname;
 
-  const isHomePage = location.pathname === '/';
+  const [initialReady, setInitialReady] = useState(false);
+
+  const [allImagesReady, setAllImagesReady] = useState(false);
 
   useEffect(() => {
-    if (!isHomePage) return;
+    let active = true;
 
-    let mounted = true;
-
-    const initializePreloader = async () => {
+    const initializeWebsite = async () => {
       try {
-        // 1. Collect all homepage images and SVGAs.
-        const criticalAssets = getCriticalAssets();
+        // First SVGA, then homepage images.
+        await preloadInitialWebsite();
 
-        // 2. Download homepage assets in parallel.
-        await preloadCriticalAssets(criticalAssets);
+        if (!active) return;
 
-        if (!mounted) return;
+        // Homepage can now become visible.
+        setInitialReady(true);
 
-        // 3. Homepage is ready.
-        setHomeReady(true);
+        // STEP 3: All remaining website images.
+        // These downloads are already running before
+        // the user navigates to another page.
+        const backgroundReady = await preloadRemainingImages();
 
-        // 4. Collect all website assets.
-        const allAssets = getAllPageAssets();
+        if (!active) return;
 
-        // 5. Remove already downloaded homepage assets.
-        const criticalSet = new Set(criticalAssets);
-
-        const remainingAssets = allAssets.filter(
-          (src) => !criticalSet.has(src)
-        );
-
-        // 6. Download remaining assets in background.
-        preloadRemainingAssets(remainingAssets);
+        setAllImagesReady(backgroundReady);
 
       } catch (error) {
-        console.error('Homepage preload error:', error);
+        console.error('Website initialization failed:', error);
 
-        // Never keep the user on a white screen permanently.
-        if (mounted) {
-          setHomeReady(true);
-        }
+        // Keep the initial screen white on failure.
       }
     };
 
-    void initializePreloader();
+    void initializeWebsite();
 
     return () => {
-      mounted = false;
+      active = false;
     };
+  }, []);
 
-  }, [isHomePage]);
+  // Homepage can appear after all SVGA and
+  // homepage images are ready.
+  const canShowHome =
+    pathname === '/' && initialReady;
 
-  // White screen until homepage assets are ready.
-  if (isHomePage && !homeReady) {
+  // Other pages wait until all remaining images
+  // have been preloaded.
+  const canShowOtherPages =
+    pathname !== '/' && allImagesReady;
+
+  if (!canShowHome && !canShowOtherPages) {
     return (
       <div className="min-h-screen w-full bg-white" />
     );
@@ -87,7 +101,6 @@ function AppContent() {
     </>
   );
 }
-
 
 function App() {
   return (
