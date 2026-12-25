@@ -3,92 +3,79 @@ import { useEffect, useState } from 'react';
 
 import {
   BrowserRouter,
-  useLocation,
 } from 'react-router-dom';
 
 import AppRoutes from './routes/AppRoutes';
 import ScrollToTop from './components/common/ScrollToTop';
 
 import {
-  preloadAllSvga,
-  preloadHomepageImages,
-  preloadRemainingImages,
+  preloadHomepageAssets,
+  preloadRemainingAssets,
 } from './utils/imagePreloader';
+
+// --------------------------------------------------
+// INITIAL LOADING CACHE
+// --------------------------------------------------
 
 let initialLoadPromise = null;
 
-const preloadInitialWebsite = () => {
+const initializeHomepage = () => {
   if (!initialLoadPromise) {
-    initialLoadPromise = (async () => {
-      // STEP 1: Every local SVGA downloads and parses.
-      await preloadAllSvga();
-
-      // STEP 2: Homepage images download and decode.
-      await preloadHomepageImages();
-
-      return true;
-    })();
+    initialLoadPromise = preloadHomepageAssets();
   }
 
   return initialLoadPromise;
 };
 
+// --------------------------------------------------
+// APP CONTENT
+// --------------------------------------------------
+
 function AppContent() {
-  const location = useLocation();
-
-  const pathname = location.pathname;
-
-  const [initialReady, setInitialReady] = useState(false);
-
-  const [allImagesReady, setAllImagesReady] = useState(false);
+  const [homeReady, setHomeReady] = useState(false);
 
   useEffect(() => {
-    let active = true;
+    let mounted = true;
 
     const initializeWebsite = async () => {
       try {
-        // First SVGA, then homepage images.
-        await preloadInitialWebsite();
+        // STEP 1: Homepage SVGA + images.
+        await initializeHomepage();
 
-        if (!active) return;
+        if (!mounted) return;
 
-        // Homepage can now become visible.
-        setInitialReady(true);
+        // STEP 2: Show homepage immediately.
+        setHomeReady(true);
 
-        // STEP 3: All remaining website images.
-        // These downloads are already running before
-        // the user navigates to another page.
-        const backgroundReady = await preloadRemainingImages();
-
-        if (!active) return;
-
-        setAllImagesReady(backgroundReady);
+        // STEP 3: Remaining website assets
+        // download in the background.
+        void preloadRemainingAssets();
 
       } catch (error) {
-        console.error('Website initialization failed:', error);
+        console.error(
+          'Homepage initialization error:',
+          error
+        );
 
-        // Keep the initial screen white on failure.
+        if (!mounted) return;
+
+        // Avoid keeping the website white forever
+        // if a required asset fails.
+        setHomeReady(true);
+
+        void preloadRemainingAssets();
       }
     };
 
     void initializeWebsite();
 
     return () => {
-      active = false;
+      mounted = false;
     };
   }, []);
 
-  // Homepage can appear after all SVGA and
-  // homepage images are ready.
-  const canShowHome =
-    pathname === '/' && initialReady;
-
-  // Other pages wait until all remaining images
-  // have been preloaded.
-  const canShowOtherPages =
-    pathname !== '/' && allImagesReady;
-
-  if (!canShowHome && !canShowOtherPages) {
+  // Initial white screen only.
+  if (!homeReady) {
     return (
       <div className="min-h-screen w-full bg-white" />
     );
@@ -101,6 +88,10 @@ function AppContent() {
     </>
   );
 }
+
+// --------------------------------------------------
+// MAIN APP
+// --------------------------------------------------
 
 function App() {
   return (

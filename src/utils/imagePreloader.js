@@ -21,7 +21,7 @@ import {
 import { PORTFOLIO_PROJECTS } from '../constants/portfolioData';
 
 // --------------------------------------------------
-// ASSET CACHE
+// SHARED CACHE
 // --------------------------------------------------
 
 const imageCache = new Map();
@@ -35,6 +35,10 @@ let backgroundPromise = null;
 const IMAGE_EXT = /\.(png|jpe?g|webp|avif|svg)(?:$|[?#])/i;
 const SVGA_EXT = /\.svga(?:$|[?#])/i;
 
+// --------------------------------------------------
+// ASSET CHECK
+// --------------------------------------------------
+
 export const isImage = (src) =>
   typeof src === 'string' && IMAGE_EXT.test(src);
 
@@ -42,7 +46,7 @@ export const isSvga = (src) =>
   typeof src === 'string' && SVGA_EXT.test(src);
 
 // --------------------------------------------------
-// COLLECT ASSETS
+// RECURSIVE ASSET COLLECTION
 // --------------------------------------------------
 
 export const collectAssets = (data, result = new Set()) => {
@@ -71,7 +75,7 @@ export const collectAssets = (data, result = new Set()) => {
 };
 
 // --------------------------------------------------
-// ALL LOCAL WEBSITE ASSETS
+// COLLECT ALL LOCAL WEBSITE FILES
 // --------------------------------------------------
 
 const assetModules = import.meta.glob(
@@ -145,19 +149,20 @@ export const preloadImage = (src, priority = 'low') => {
 
     const timeout = window.setTimeout(() => {
       finish(false);
-    }, 30000);
+    }, 20000);
 
     const finish = (success) => {
       if (settled) return;
 
       settled = true;
+
       window.clearTimeout(timeout);
 
       if (success) {
         imageCache.set(src, img);
       } else {
         imagePromises.delete(src);
-        console.warn('Image failed:', src);
+        console.warn('Image preload failed:', src);
       }
 
       resolve(success);
@@ -173,7 +178,7 @@ export const preloadImage = (src, priority = 'low') => {
       try {
         await img.decode();
       } catch {
-        // Continue if decode is unsupported.
+        // Image remains usable if decode is unsupported.
       }
 
       finish(img.naturalWidth > 0);
@@ -200,30 +205,7 @@ export const preloadImage = (src, priority = 'low') => {
 };
 
 // --------------------------------------------------
-// ARRAYBUFFER TO BASE64
-// --------------------------------------------------
-
-const bufferToBase64 = (buffer) => {
-  const bytes = new Uint8Array(buffer);
-
-  const chunkSize = 0x8000;
-
-  let binary = '';
-
-  for (let i = 0; i < bytes.length; i += chunkSize) {
-    const chunk = bytes.subarray(
-      i,
-      Math.min(i + chunkSize, bytes.length)
-    );
-
-    binary += String.fromCharCode(...chunk);
-  }
-
-  return btoa(binary);
-};
-
-// --------------------------------------------------
-// LOAD AND PARSE SVGA
+// SVGA PRELOADER + PARSER CACHE
 // --------------------------------------------------
 
 export const getSvgaVideoItem = (src) => {
@@ -239,50 +221,49 @@ export const getSvgaVideoItem = (src) => {
     return svgaPromises.get(src);
   }
 
-  const promise = fetch(src, {
-    cache: 'force-cache',
-  })
-    .then(async (response) => {
-      if (!response.ok) {
-        throw new Error(`SVGA failed: ${response.status}`);
+  const promise = new Promise((resolve) => {
+    const parser = new SVGA.Parser();
+
+    let settled = false;
+
+    const timeout = window.setTimeout(() => {
+      finish(null);
+    }, 30000);
+
+    const finish = (videoItem) => {
+      if (settled) return;
+
+      settled = true;
+
+      window.clearTimeout(timeout);
+
+      if (videoItem) {
+        svgaCache.set(src, videoItem);
+      } else {
+        svgaPromises.delete(src);
+        console.warn('SVGA preload failed:', src);
       }
 
-      return response.arrayBuffer();
-    })
-    .then((buffer) => {
-      const base64 = bufferToBase64(buffer);
+      resolve(videoItem || null);
+    };
 
-      const dataUrl =
-        `data:svga/2.0;base64,${base64}`;
-
-      return new Promise((resolve, reject) => {
-        const parser = new SVGA.Parser();
-
-        parser.load(
-          dataUrl,
-          (videoItem) => {
-            if (!videoItem) {
-              reject(new Error('SVGA parsing failed'));
-              return;
-            }
-
-            svgaCache.set(src, videoItem);
-
-            resolve(videoItem);
-          },
-          (error) => {
-            reject(error || new Error('SVGA parser error'));
-          }
-        );
-      });
-    })
-    .catch((error) => {
-      svgaPromises.delete(src);
-
-      console.error('SVGA preload failed:', src, error);
-
-      return null;
-    });
+    try {
+      // Download and parse only once.
+      parser.load(
+        src,
+        (videoItem) => {
+          finish(videoItem);
+        },
+        (error) => {
+          console.error('SVGA parser error:', error);
+          finish(null);
+        }
+      );
+    } catch (error) {
+      console.error('SVGA loading error:', error);
+      finish(null);
+    }
+  });
 
   svgaPromises.set(src, promise);
 
@@ -290,7 +271,7 @@ export const getSvgaVideoItem = (src) => {
 };
 
 // --------------------------------------------------
-// PARALLEL PRELOADER
+// PARALLEL WORKER
 // --------------------------------------------------
 
 const preloadParallel = async (
@@ -299,97 +280,120 @@ const preloadParallel = async (
   concurrency = 4,
   priority = 'low'
 ) => {
-  const unique = [...new Set(assets.filter(Boolean))];
+  const uniqueAssets = [...new Set(assets.filter(Boolean))];
 
   let index = 0;
 
   const worker = async () => {
-    while (index < unique.length) {
-      const src = unique[index++];
+    while (index < uniqueAssets.length) {
+      const src = uniqueAssets[index++];
 
       await workerFunction(src, priority);
     }
   };
 
+  const count = Math.min(
+    concurrency,
+    uniqueAssets.length
+  );
+
   await Promise.all(
     Array.from(
-      { length: Math.min(concurrency, unique.length) },
+      { length: count },
       () => worker()
     )
   );
 };
 
 // --------------------------------------------------
-// STEP 1: DOWNLOAD AND PARSE ALL SVGA
+// PRELOAD ASSET GROUP
 // --------------------------------------------------
 
-export const preloadAllSvga = async () => {
-  const allAssets = getAllWebsiteAssets();
+const preloadAssetGroup = async (
+  assets,
+  priority = 'low'
+) => {
+  const unique = [...new Set(assets)];
 
-  const svgaFiles = allAssets.filter(isSvga);
+  const images = unique.filter(isImage);
+  const svgas = unique.filter(isSvga);
 
-  await preloadParallel(
-    svgaFiles,
-    getSvgaVideoItem,
-    3,
+  await Promise.all([
+    preloadParallel(
+      images,
+      preloadImage,
+      priority === 'high' ? 6 : 4,
+      priority
+    ),
+
+    preloadParallel(
+      svgas,
+      getSvgaVideoItem,
+      priority === 'high' ? 3 : 2,
+      priority
+    ),
+  ]);
+};
+
+// --------------------------------------------------
+// STEP 1: HOMEPAGE SVGA + IMAGES
+// --------------------------------------------------
+
+export const preloadHomepageAssets = async () => {
+  const criticalAssets = getCriticalAssets();
+
+  console.log('Homepage preloading started');
+
+  // Homepage images and SVGA download together.
+  await preloadAssetGroup(
+    criticalAssets,
     'high'
   );
 
-  const failed = svgaFiles.filter(
+  // Check homepage SVGA parsing.
+  const homepageSvga = criticalAssets.filter(isSvga);
+
+  const failedSvga = homepageSvga.filter(
     (src) => !svgaCache.has(src)
   );
 
-  if (failed.length) {
+  if (failedSvga.length) {
     throw new Error(
-      `SVGA files failed to load: ${failed.join(', ')}`
+      `Homepage SVGA failed: ${failedSvga.join(', ')}`
     );
   }
 
-  console.log('ALL SVGA READY');
+  console.log('Homepage assets ready');
+
+  return true;
 };
 
 // --------------------------------------------------
-// STEP 2: HOMEPAGE IMAGES
+// STEP 2: REMAINING WEBSITE ASSETS
 // --------------------------------------------------
 
-export const preloadHomepageImages = async () => {
-  const images = getCriticalAssets().filter(isImage);
-
-  await preloadParallel(
-    images,
-    preloadImage,
-    6,
-    'high'
-  );
-
-  console.log('Homepage images ready');
-};
-
-// --------------------------------------------------
-// STEP 3: ALL REMAINING IMAGES
-// --------------------------------------------------
-
-export const preloadRemainingImages = () => {
+export const preloadRemainingAssets = () => {
   if (backgroundPromise) {
     return backgroundPromise;
   }
 
-  const criticalImages = new Set(
-    getCriticalAssets().filter(isImage)
+  const criticalSet = new Set(getCriticalAssets());
+
+  const remainingAssets = getAllWebsiteAssets().filter(
+    (src) => !criticalSet.has(src)
   );
 
-  const remainingImages = getAllWebsiteAssets().filter(
-    (src) => isImage(src) && !criticalImages.has(src)
+  console.log(
+    'Background preloading started:',
+    remainingAssets.length
   );
 
-  backgroundPromise = preloadParallel(
-    remainingImages,
-    preloadImage,
-    5,
+  backgroundPromise = preloadAssetGroup(
+    remainingAssets,
     'low'
   )
     .then(() => {
-      console.log('ALL WEBSITE IMAGES READY');
+      console.log('ALL WEBSITE ASSETS READY');
 
       return true;
     })
@@ -405,7 +409,7 @@ export const preloadRemainingImages = () => {
 };
 
 // --------------------------------------------------
-// SHARED VIDEO CACHE ACCESS
+// ACCESS CACHED SVGA
 // --------------------------------------------------
 
 export const getCachedSvga = (src) => {
