@@ -12,6 +12,7 @@ import {
   preloadHomepageAssets,
   preloadRemainingAssets,
 } from './utils/imagePreloader';
+import { StructuredData } from './components/seo/SEO';
 
 // --------------------------------------------------
 // INITIAL LOADING CACHE
@@ -83,6 +84,7 @@ function AppContent() {
 
   return (
     <>
+     <StructuredData />
       <ScrollToTop />
       <AppRoutes />
     </>

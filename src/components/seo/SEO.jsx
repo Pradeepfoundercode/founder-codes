@@ -1,5 +1,5 @@
 
-import { useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 
 const SITE_URL = 'https://www.foundercodes.com';
 
@@ -10,65 +10,47 @@ const SEO = ({
   image = '/images/og-banner.webp',
   robots = 'index, follow',
 }) => {
-  useEffect(() => {
-    const canonicalUrl = `${SITE_URL}${path}`;
-    const imageUrl = image.startsWith('http')
-      ? image
-      : `${SITE_URL}${image}`;
+  const canonicalUrl = `${SITE_URL}${path}`;
 
-    document.title = title;
+  const imageUrl = image.startsWith('http')
+    ? image
+    : `${SITE_URL}${image}`;
 
-    const updateMeta = (name, content, attribute = 'name') => {
-      let element = document.querySelector(
-        `meta[${attribute}="${name}"]`
-      );
+  return (
+    <Helmet>
+      {/* Basic SEO */}
+      <title>{title}</title>
 
-      if (!element) {
-        element = document.createElement('meta');
-        element.setAttribute(attribute, name);
-        document.head.appendChild(element);
-      }
+      <meta name="description" content={description} />
+      <meta name="robots" content={robots} />
 
-      element.setAttribute('content', content);
-    };
+      {/* Canonical */}
+      <link rel="canonical" href={canonicalUrl} />
 
-    // Basic SEO
-    updateMeta('description', description);
-    updateMeta('robots', robots);
+      {/* Open Graph */}
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="Founder Code" />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={canonicalUrl} />
+      <meta property="og:image" content={imageUrl} />
+      <meta
+        property="og:image:alt"
+        content={title}
+      />
 
-    // Open Graph
-    updateMeta('og:type', 'website', 'property');
-    updateMeta('og:title', title, 'property');
-    updateMeta('og:description', description, 'property');
-    updateMeta('og:url', canonicalUrl, 'property');
-    updateMeta('og:image', imageUrl, 'property');
-
-    // Twitter
-    updateMeta('twitter:card', 'summary_large_image');
-    updateMeta('twitter:title', title);
-    updateMeta('twitter:description', description);
-    updateMeta('twitter:image', imageUrl);
-
-    // Canonical
-    let canonical = document.querySelector(
-      'link[rel="canonical"]'
-    );
-
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-
-    canonical.href = canonicalUrl;
-
-  }, [title, description, path, image, robots]);
-
-  return null;
+      {/* Twitter */}
+      <meta
+        name="twitter:card"
+        content="summary_large_image"
+      />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={imageUrl} />
+    </Helmet>
+  );
 };
 
-
-// Organization Structured Data
 export const StructuredData = () => {
   const schema = {
     "@context": "https://schema.org",
@@ -95,12 +77,11 @@ export const StructuredData = () => {
   };
 
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(schema)
-      }}
-    />
+    <Helmet>
+      <script type="application/ld+json">
+        {JSON.stringify(schema)}
+      </script>
+    </Helmet>
   );
 };
 
