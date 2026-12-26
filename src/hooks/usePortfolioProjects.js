@@ -1,12 +1,77 @@
 import { useQuery } from '@tanstack/react-query';
-import {
-  fetchPortfolioProjects,
-  PORTFOLIO_QUERY_KEY,
-} from '../services/portfolioApi';
+import { getProjects } from '../services/portfolioApi';
+import { preloadImage } from '../utils/imagePreloader';
+
+export const PORTFOLIO_QUERY_KEY = ['portfolio-projects'];
+
+const CATEGORY_MAP = {
+  'service provider': 'Service Provider',
+  'e-commerce': 'E-Commerce',
+  ecommerce: 'E-Commerce',
+  grocery: 'E-Commerce',
+  'food delivery': 'E-Commerce',
+  healthcare: 'Healthcare',
+  'health care': 'Healthcare',
+  medical: 'Healthcare',
+  hospital: 'Healthcare',
+  hospitality: 'Hospitality',
+  hostel: 'Hospitality',
+  hotel: 'Hospitality',
+  finance: 'Finance',
+  logistics: 'Logistics',
+  transporter: 'Logistics',
+  education: 'Education',
+  school: 'Education',
+  'dating & matrimony': 'Dating & Matrimony',
+  'dating & match': 'Dating & Matrimony',
+  dating: 'Dating & Matrimony',
+  matrimony: 'Dating & Matrimony',
+};
+
+function mapProject(item) {
+  const rawCategory = (item.category || 'Project').trim();
+  const categoryKey = rawCategory.toLowerCase();
+
+  return {
+    id: String(item.id),
+    title: item.name,
+    badge: rawCategory,
+    category: CATEGORY_MAP[categoryKey] || 'Others',
+    image: item.logo,
+    description: item.description || '',
+    tags: [...(item.technologies || [])]
+      .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+      .map((tech) => tech.name)
+      .filter(Boolean),
+    platforms: [...(item.links || [])]
+      .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+      .map((link) => {
+        const type = (link.name || '').trim().toLowerCase();
+        if (type === 'web') return { type: 'web', label: `${item.name} Web`, url: link.url };
+        if (type === 'app' || type === 'android') {
+          return { type: 'android', label: `${item.name} App`, url: link.url };
+        }
+        return null;
+      })
+      .filter(Boolean),
+  };
+}
+
+export async function fetchAndPreloadProjects() {
+  const payload = await getProjects();
+  const projects = (payload?.data || []).map(mapProject);
+
+  const imageUrls = projects.map((p) => p.image).filter(Boolean);
+  if (imageUrls.length > 0) {
+    Promise.allSettled(imageUrls.map((url) => preloadImage(url, 'low')));
+  }
+
+  return projects;
+}
 
 export function usePortfolioProjects() {
   return useQuery({
     queryKey: PORTFOLIO_QUERY_KEY,
-    queryFn: fetchPortfolioProjects,
+    queryFn: fetchAndPreloadProjects,
   });
 }

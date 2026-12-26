@@ -10,7 +10,7 @@ function WhatsAppContact() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with FounderCode on WhatsApp"
-      className="fixed right-3.5 bottom-24 z-40 inline-flex rounded-full transition-transform duration-200 hover:scale-110 sm:right-5 sm:bottom-28"
+      className="fixed right-3.5 bottom-18 z-40 inline-flex rounded-full transition-transform duration-200 hover:scale-110 sm:right-5 sm:bottom-28"
     >
       <img
         src={whatsappIcon}

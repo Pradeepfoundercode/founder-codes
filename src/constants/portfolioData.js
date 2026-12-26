@@ -12,6 +12,7 @@ import blackCartIcon from '../assets/portfolio/blackCart.png';
 import blackHeartIcon from '../assets/portfolio/blackHeart.png';
 import blackWalletIcon from '../assets/portfolio/blackWallet.png';
 import blackTruckIcon from '../assets/portfolio/blackTruck.png';
+import hospitalityIcon from '../assets/portfolio/hospitality-icon.webp';
 import blackBookIcon from '../assets/portfolio/blackBook.png';
 import blackHeartOutlineIcon from '../assets/portfolio/blackHeartOutline.png';
 import blackThreeDotsIcon from '../assets/portfolio/blackThreeDots.png';
@@ -40,7 +41,7 @@ export const PORTFOLIO_CATEGORIES = [
   { id: 'Service Provider', label: 'Service Provider', iconImg: blackBulbIcon },
   { id: 'E-Commerce', label: 'E-Commerce', iconImg: blackCartIcon },
   { id: 'Healthcare', label: 'Healthcare', iconImg: blackHeartIcon },
-  { id: 'Hospitality', label: 'Hospitality', iconImg: blackTruckIcon },
+  { id: 'Hospitality', label: 'Hospitality', iconImg: hospitalityIcon },
   { id: 'Finance', label: 'Finance', iconImg: blackWalletIcon },
   { id: 'Logistics', label: 'Logistics', iconImg: blackTruckIcon },
   { id: 'Education', label: 'Education', iconImg: blackBookIcon },

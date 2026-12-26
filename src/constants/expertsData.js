@@ -59,7 +59,7 @@ export const INDUSTRY_MENTORS = [
   },
   {
     id: 'm3',
-    name: 'Miss. Vandana Sharma',
+    name: 'Ms. Vandana Sharma',
     role: 'CIO, Innovation Hub, UP',
     avatar: missVandanaImg,
     orgs: [aktuLogo, innovationHubLogo],
@@ -144,7 +144,7 @@ export const EXPERTISE_NETWORK = [
 ];
 
 export const EXPERTS_TRUST = {
-  title: 'Why Clients Trust FounderCode',
+  title: 'Why Clients Trust Founder Code',
   points: [
     'Experienced Leadership & Mentors',
     'Strong Legal & Compliance Support',

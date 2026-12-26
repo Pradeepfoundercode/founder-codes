@@ -97,6 +97,9 @@ function Home() {
       rafId = window.requestAnimationFrame(step);
     };
 
+    const isMobile = window.innerWidth < 1024;
+    const intervalDelay = isMobile ? 3200 : 2800;
+
     const interval = window.setInterval(() => {
       const card = slider.firstElementChild;
       if (!card) return;
@@ -104,14 +107,15 @@ function Home() {
       const maxScroll = slider.scrollWidth - slider.clientWidth;
       if (maxScroll <= 4) return;
 
-      const stepSize = card.offsetWidth + 16;
+      const stepSize = card.offsetWidth + 14;
+      const nextScroll = slider.scrollLeft + stepSize;
       const targetLeft =
-        slider.scrollLeft >= maxScroll - 8
+        slider.scrollLeft >= maxScroll - 8 || nextScroll >= maxScroll - 5
           ? 0
-          : Math.min(slider.scrollLeft + stepSize, maxScroll);
+          : Math.min(nextScroll, maxScroll);
 
-      animateScroll(targetLeft);
-    }, 2800);
+      animateScroll(targetLeft, window.innerWidth < 1024 ? 950 : 650);
+    }, intervalDelay);
 
     return () => {
       window.clearInterval(interval);
@@ -375,7 +379,7 @@ function Home() {
                   y: -4,
                   transition: { duration: 0.35, ease: silkyEase },
                 }}
-                className="flex items-center gap-2 rounded-xl border border-slate-200/70 bg-white px-2.5 py-2.5 shadow-[0_8px_28px_rgba(15,23,42,0.06)] transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 sm:gap-4 sm:px-5 sm:py-4"
+                className="flex min-h-[76px] items-center gap-2 rounded-xl border border-slate-200/70 bg-white px-2.5 py-3 shadow-[0_8px_28px_rgba(15,23,42,0.06)] transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 sm:min-h-0 sm:gap-4 sm:px-5 sm:py-4"
               >
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 sm:h-14 sm:w-14">
                   <Icon name={stat.icon} className="h-4.5 w-4.5 sm:h-7 sm:w-7" />
@@ -384,7 +388,7 @@ function Home() {
                   <p className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-2xl">
                     <AnimatedStatValue value={stat.value} />
                   </p>
-                  <p className="text-[10.5px] font-medium whitespace-nowrap text-brand-muted sm:text-sm">
+                  <p className="text-[11.5px] font-medium leading-tight text-brand-muted sm:text-sm">
                     {stat.label}
                   </p>
                 </div>
@@ -415,7 +419,7 @@ function Home() {
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
-            viewport={viewportConfig}
+            viewport={{ once: false, amount: 0.02 }}
             className="mt-2.5 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6"
           >
             {SERVICES_DATA.map((service) => (
@@ -514,8 +518,8 @@ function Home() {
   whileInView="visible"
   viewport={{ once: true, amount: 0.15 }}
   className="
-    mt-5 flex snap-x snap-proximity items-start
-    gap-4 overflow-x-auto pb-3 pt-5 lg:snap-none
+    mt-5 flex items-start
+    gap-3.5 overflow-x-auto pb-3 pt-5
     [scrollbar-width:none]
     [&::-webkit-scrollbar]:hidden
   "
@@ -742,7 +746,7 @@ function Home() {
               y: -4,
               transition: { duration: 0.35, ease: silkyEase },
             }}
-            className="flex w-[84%] shrink-0 flex-col justify-between rounded-xl border border-slate-100 bg-white p-5 transition-shadow duration-300 hover:shadow-lg sm:w-[48%] lg:w-auto lg:shrink hover:shadow-blue-100"
+            className="flex min-h-[245px] w-[98%] shrink-0 flex-col justify-between rounded-xl border border-slate-100 bg-white px-5 py-6 transition-shadow duration-300 hover:shadow-lg hover:shadow-blue-100 sm:min-h-0 sm:w-[48%] sm:p-5 lg:w-auto lg:shrink"
           >
             <div>
               <div className="flex items-center gap-3">
@@ -790,7 +794,7 @@ function Home() {
 
               <p
                 className={`mt-2.5 text-[14px] leading-relaxed text-brand-muted ${
-                  isExpanded ? "" : "line-clamp-3"
+                  isExpanded ? "" : "line-clamp-4"
                 }`}
               >
                 {item.quote}
@@ -823,7 +827,7 @@ function Home() {
     viewport={viewportConfig}
   >
     <span className="inline-block rounded-full bg-brand-badge px-[14.5px] py-[4.5px] text-xs font-bold tracking-wider text-blue-600 uppercase">
-      LIFE AT FOUNDERCODE
+      LIFE AT FOUNDER CODE
     </span>
 
     <h2 className="mt-3 mb-4 text-2xl font-semibold text-heading md:text-sm lg:text-xl">

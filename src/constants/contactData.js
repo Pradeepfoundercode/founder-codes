@@ -1,5 +1,5 @@
 import contactUsImg from '../assets/contactUs/customer_support_hd.svga';
-import officeLocationImg from '../assets/contactUs/officeLocation.png';
+import officeLocationImg from '../assets/contactUs/office-locations-clear-hd.webp';
 
 export const CONTACT_HERO = {
   titleLine1: "Let's Build Something",

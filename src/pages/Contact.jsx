@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { contactSchema } from '../validation/contactSchema';
+import { useContactMutation } from '../hooks/useContactMutation';
 import Breadcrumb from '../components/common/Breadcrumb';
 import Icon from '../components/common/Icon';
 import contactMail from '../assets/contactMail.png';
@@ -65,7 +66,7 @@ const INITIAL_FORM = {
 };
 
 function Contact() {
-  const [submitted, setSubmitted] = useState(false);
+  const [toast, setToast] = useState(null);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const [hoursOpen, setHoursOpen] = useState(false);
@@ -82,19 +83,37 @@ function Contact() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [hoursOpen]);
 
+  useEffect(() => {
+    if (!toast) return undefined;
+    const timer = window.setTimeout(() => setToast(null), 4000);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  const { mutateAsync: sendContactMessage, isPending } = useContactMutation();
+
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm({
     resolver: zodResolver(contactSchema),
     defaultValues: INITIAL_FORM,
   });
 
-  const onSubmit = () => {
-    setSubmitted(true);
-    reset();
+  const onSubmit = async (data) => {
+    try {
+      const result = await sendContactMessage(data);
+      if (result?.message) {
+        setToast({ type: 'success', text: result.message });
+      }
+      reset(INITIAL_FORM);
+    } catch (error) {
+      const errorMessage = error?.response?.data?.message || error?.message;
+      if (errorMessage) {
+        setToast({ type: 'error', text: errorMessage });
+      }
+    }
   };
 
   const handleNewsletter = (e) => {
@@ -107,7 +126,24 @@ function Contact() {
   return (
     <>
     <SEO {...SEO_DATA.contact} />
-      <div className="bg-white">
+      <AnimatePresence>
+        {toast?.text && (
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            role="status"
+            className={`fixed top-20 right-4 z-50 rounded-xl border px-4 py-3 text-sm font-medium shadow-lg ${
+              toast.type === 'error'
+                ? 'border-red-200 bg-red-50 text-red-700'
+                : 'border-emerald-200 bg-emerald-50 text-emerald-800'
+            }`}
+          >
+            {toast.text}
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <div className="overflow-x-clip bg-white">
       {/* Breadcrumb */}
       <motion.div
         initial={{ opacity: 0, y: -8 }}
@@ -271,13 +307,6 @@ function Contact() {
                   Send Us a Message
                 </h2>
 
-                {submitted && (
-                  <div className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-medium text-emerald-800">
-                    Thank you! Your message has been received. Our team will
-                    contact you shortly.
-                  </div>
-                )}
-
                 <form
                   onSubmit={handleSubmit(onSubmit)}
                   noValidate
@@ -373,7 +402,7 @@ function Contact() {
 
                   <button
                     type="submit"
-                    disabled={isSubmitting}
+                    disabled={isPending}
                     className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-accent-green px-5 py-3 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-600 disabled:opacity-60 sm:text-sm"
                   >
                     <Icon name="send" className="h-4 w-4" />
@@ -565,7 +594,7 @@ function Contact() {
               className="lg:col-span-4"
             >
               <h2 className="text-2xl font-bold text-heading sm:text-[28px]">
-                Why Contact FounderCode?
+                Why Contact Founder Code?
               </h2>
               <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {WHY_CONTACT_POINTS.map((point) => (
@@ -643,7 +672,7 @@ function Contact() {
                 />
                 <div>
                   <h2 className="text-lg font-extrabold sm:text-xl">
-                    Stay Updated with FounderCode
+                    Stay Updated with Founder Code
                   </h2>
                   <p className="mt-0.5 text-xs text-blue-50 sm:text-sm">
                     Subscribe to get the latest updates on our services, blogs,

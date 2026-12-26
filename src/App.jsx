@@ -15,10 +15,10 @@ import {
 import { StructuredData } from './components/seo/SEO';
 import { queryClient } from './lib/queryClient';
 import {
-  fetchPortfolioProjects,
+  fetchAndPreloadProjects,
   PORTFOLIO_QUERY_KEY,
-} from './services/portfolioApi';
-import { fetchGalleryPhotos } from './services/galleryApi';
+} from './hooks/usePortfolioProjects';
+import { getGalleryPhotos } from './services/galleryApi';
 
 // --------------------------------------------------
 // INITIAL LOADING CACHE
@@ -50,13 +50,13 @@ function AppContent() {
         void queryClient
           .prefetchQuery({
             queryKey: PORTFOLIO_QUERY_KEY,
-            queryFn: fetchPortfolioProjects,
+            queryFn: fetchAndPreloadProjects,
           })
           .catch(() => {});
         void queryClient
           .prefetchQuery({
             queryKey: ['gallery-photos', 'All Photos'],
-            queryFn: () => fetchGalleryPhotos('All Photos'),
+            queryFn: () => getGalleryPhotos('All Photos'),
           })
           .catch(() => {});
 

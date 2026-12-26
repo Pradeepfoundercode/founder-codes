@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import fcLogo from '../../assets/fcLogo.png';
 import { FOOTER_SECTIONS } from '../../constants/navigation';
 import { SERVICE_OFFERING_ROUTES } from '../../constants/serviceCityData';
-import AskAiWidget from '../common/AskAiWidget';
 
 const silkyEase = [0.16, 1, 0.3, 1];
 const viewportConfig = { once: false, amount: 0.1 };
@@ -413,7 +412,7 @@ function Footer() {
           transition={{ duration: 0.65, delay: 0.25, ease: silkyEase }}
           className="mt-5 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-4 text-sm text-[#9CA3AF] sm:flex-row"
         >
-          <p>© {new Date().getFullYear()} FounderCode. All Rights Reserved.</p>
+          <p>© {new Date().getFullYear()} Founder Code. All Rights Reserved.</p>
           <div className="flex items-center gap-6">
             <Link to="/privacy-policy" className="hover:text-gray-600">
               Privacy Policy
@@ -424,8 +423,6 @@ function Footer() {
           </div>
         </motion.div>
       </div>
-
-      <AskAiWidget />
     </motion.footer>
   );
 }

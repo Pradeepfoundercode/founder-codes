@@ -31,7 +31,7 @@ function Experts() {
 
   useEffect(() => {
     const slider = mentorsTrackRef.current;
-    if (!slider || isMentorsPaused) return;
+    if (!slider || isMentorsPaused || window.innerWidth < 768) return;
 
     let rafId = null;
 
@@ -369,10 +369,10 @@ function Experts() {
               variants={staggerContainer}
               initial="hidden"
               whileInView="visible"
-              viewport={viewportConfig}
+              viewport={{ once: false, amount: 0.02 }}
               className="
-        mt-5 flex snap-x snap-proximity items-stretch
-        gap-4 overflow-x-auto pb-3 pt-3 lg:snap-none lg:gap-8
+        mt-5 grid grid-cols-1 items-stretch
+        gap-4 pb-3 pt-3 md:flex md:overflow-x-auto lg:gap-8
         [scrollbar-width:none]
         [&::-webkit-scrollbar]:hidden
       "
@@ -389,37 +389,15 @@ function Experts() {
                     },
                   }}
                   className="
-            relative flex w-[94%] shrink-0 snap-center
+            relative flex w-full
             flex-col items-center justify-between
             rounded-2xl border border-slate-100
             bg-white px-4 py-5 text-center
             shadow-[0_2px_10px_rgba(15,23,42,0.06)]
             transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100
-            sm:w-[32%] sm:snap-start sm:py-3.5 md:w-[22%] lg:w-[calc((100%-8rem)/5)]
+            md:w-[22%] md:shrink-0 md:py-3.5 lg:w-[calc((100%-8rem)/5)]
           "
                 >
-                  {/* Settings Icon */}
-                  <span
-                    className="absolute top-3 right-3 flex h-6 w-6 items-center justify-center rounded-full bg-accent-green/15 text-accent-green"
-                    aria-hidden="true"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-3 w-3 text-accent-green"
-                    >
-                      <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
-                      <circle cx="12" cy="12" r="3" />
-                    </svg>
-                  </span>
-
                   {/* Mentor Details */}
                   <div className="flex flex-col items-center">
                     <div className="h-20 w-20 overflow-hidden rounded-full border-2 border-slate-100 bg-slate-50">
@@ -486,7 +464,7 @@ function Experts() {
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
-            viewport={viewportConfig}
+            viewport={{ once: false, amount: 0.05 }}
             className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-3"
           >
             {LEGAL_EXPERTS.map((expert) => (

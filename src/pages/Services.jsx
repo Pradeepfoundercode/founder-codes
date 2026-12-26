@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import correctMarkIcon from '../assets/correctMarkIcon.png';
@@ -6,17 +6,18 @@ import Breadcrumb from '../components/common/Breadcrumb';
 import CtaBanner from '../components/common/CtaBanner';
 import DevelopmentProcess from '../components/common/DevelopmentProcess';
 import Icon from '../components/common/Icon';
+import ProjectCard from '../components/common/ProjectCard';
 import SectionHeader from '../components/common/SectionHeader';
 import TechMarquee from '../components/common/TechMarquee';
 import { TECH_STACK } from '../constants/homeData';
 import {
-  FEATURED_CASE_STUDIES,
   SERVICES_CTA,
   SERVICES_FAQS,
   SERVICES_GRID,
   SERVICES_HERO,
   SERVICES_WHY_CHOOSE,
 } from '../constants/servicesData';
+import { usePortfolioProjects } from '../hooks/usePortfolioProjects';
 import { SEO_DATA } from '../constants/seoData';
 import SEO from '../components/seo/SEO';
 import SvgaPlayer from '../components/common/SvgaPlayer';
@@ -63,10 +64,66 @@ const smoothCard = {
 };
 
 // Replays smoothly whenever an animated section re-enters the viewport.
-const viewportConfig = { once: false, amount: 0.2 };
+const viewportConfig = { once: false, amount: 0.05 };
 
 function Services() {
+  const { data: portfolioProjects = [] } = usePortfolioProjects();
   const [openFaqId, setOpenFaqId] = useState(null);
+  const [isProjectsPaused, setIsProjectsPaused] = useState(false);
+  const projectsTrackRef = useRef(null);
+
+  useEffect(() => {
+    const slider = projectsTrackRef.current;
+    if (!slider || isProjectsPaused) return;
+
+    let rafId = null;
+
+    const animateScroll = (targetLeft, duration = 650) => {
+      const startLeft = slider.scrollLeft;
+      const distance = targetLeft - startLeft;
+      if (Math.abs(distance) < 1) return;
+
+      const startTime = performance.now();
+      const easeInOutCubic = (t) =>
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+      const step = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        slider.scrollLeft = startLeft + distance * easeInOutCubic(progress);
+        if (progress < 1) {
+          rafId = window.requestAnimationFrame(step);
+        }
+      };
+
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    const isMobile = window.innerWidth < 1024;
+    const intervalDelay = isMobile ? 3200 : 2800;
+
+    const interval = window.setInterval(() => {
+      const card = slider.firstElementChild;
+      if (!card) return;
+
+      const maxScroll = slider.scrollWidth - slider.clientWidth;
+      if (maxScroll <= 4) return;
+
+      const stepSize = card.offsetWidth + 14;
+      const nextScroll = slider.scrollLeft + stepSize;
+      const targetLeft =
+        slider.scrollLeft >= maxScroll - 8 || nextScroll >= maxScroll - 5
+          ? 0
+          : Math.min(nextScroll, maxScroll);
+
+      animateScroll(targetLeft, window.innerWidth < 1024 ? 950 : 650);
+    }, intervalDelay);
+
+    return () => {
+      window.clearInterval(interval);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [isProjectsPaused]);
 
   const toggleFaq = (id) => {
     setOpenFaqId((prev) => (prev === id ? null : id));
@@ -214,7 +271,7 @@ function Services() {
 
 
 
-      <section className="bg-slate-50/60 pt-4 pb-6 lg:pt-5 lg:pb-8">
+      <section className="bg-slate-50/60 pt-6 pb-4 lg:pt-5 lg:pb-8">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <motion.div
             variants={fadeUp}
@@ -226,7 +283,7 @@ function Services() {
               eyebrow="WHAT WE DO"
               title="Our Services"
               align="center"
-              titleClassName="mt-1.5 text-[30px] font-bold tracking-tight text-slate-900"
+              titleClassName="mt-1.5 text-[30px] font-semibold tracking-tight text-slate-900"
             />
           </motion.div>
 
@@ -234,8 +291,8 @@ function Services() {
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
-            viewport={viewportConfig}
-            className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+            viewport={{ once: false, amount: 0.02 }}
+            className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
           >
             {SERVICES_GRID.map((service) => (
               <motion.article
@@ -372,7 +429,7 @@ function Services() {
           >
             <SectionHeader
               eyebrow="WHY CHOOSE US"
-              title="Why Businesses Choose FounderCode"
+              title="Why Businesses Choose Founder Code"
               align="center"
               titleClassName="mt-1.5 text-[30px] font-bold tracking-tight text-slate-900"
             />
@@ -449,64 +506,33 @@ function Services() {
           </motion.div>
 
           <motion.div
+            ref={projectsTrackRef}
+            onMouseEnter={() => setIsProjectsPaused(true)}
+            onMouseLeave={() => setIsProjectsPaused(false)}
+            onTouchStart={() => setIsProjectsPaused(true)}
+            onTouchEnd={() => setIsProjectsPaused(false)}
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
-            viewport={viewportConfig}
-            className="mt-9 grid grid-cols-1 gap-8 md:grid-cols-3"
+            viewport={{ once: true, amount: 0.15 }}
+            className="
+              mt-5 flex items-start
+              gap-3.5 overflow-x-auto pb-3 pt-5
+              [scrollbar-width:none]
+              [&::-webkit-scrollbar]:hidden
+            "
           >
-            {FEATURED_CASE_STUDIES.map((study) => (
-              <motion.article
-                key={study.id}
+            {portfolioProjects.slice(0, 6).map((project, index) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                headingAs="h3"
+                imageLoading="eager"
+                to="/portfolio"
                 variants={smoothCard}
-                whileHover={{
-                  y: -5,
-                  transition: { duration: 0.35, ease: silkyEase },
-                }}
-                className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-100 bg-white shadow-2xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100"
-              >
-                <div>
-                  <div className="h-48 w-full overflow-hidden border-b border-slate-100 bg-slate-50">
-                    <motion.img
-                      
-                      transition={{ duration: 0.6, ease: silkyEase }}
-                      src={study.image}
-                      alt={study.title}
-                      className="h-full w-full object-fill"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="p-4">
-                    <h3 className="text-xl font-bold text-slate-900">
-                      {study.title}
-                    </h3>
-                    <p className="mt-1 text-sm font-medium text-[#6B7280]">
-                      {study.tech}
-                    </p>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-[#6B7280]">
-                      {study.description}
-                    </p>
-                  </div>
-                </div>
-
-<div className="px-4 pt-2 pb-5">
-  <motion.div
-    whileHover={{ y: -1 }}
-    whileTap={{ scale: 0.98 }}
-    transition={{ duration: 0.25, ease: silkyEase }}
-    className="inline-block"
-  >
-    <Link
-      to="/portfolio"
-      className="inline-flex items-center gap-2 rounded-md border-2 border-blue-500 px-4 py-2 text-sm font-semibold text-blue-600 transition-all duration-300 hover:border-btn-bg hover:bg-btn-bg hover:text-white"
-    >
-      <span>View Case Study</span>
-      <Icon name="arrowRight" className="h-4 w-4" />
-    </Link>
-  </motion.div>
-</div>
-
-              </motion.article>
+                className="w-full shrink-0 sm:w-[calc((100%-12px)/2)] md:w-[calc((100%-24px)/3)] lg:w-[calc((100%-48px)/5)]"
+              />
             ))}
           </motion.div>
 

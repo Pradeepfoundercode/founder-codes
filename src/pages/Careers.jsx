@@ -371,7 +371,7 @@ function Careers() {
               initial="hidden"
               whileInView="visible"
               viewport={viewportConfig}
-              className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5"
+              className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4"
             >
               {CAREERS_STATS.map((stat) => (
                 <motion.div
@@ -384,20 +384,20 @@ function Careers() {
                       ease: smoothEase,
                     },
                   }}
-                  className="flex items-center gap-3.5 rounded-xl border border-slate-100 bg-white px-4 py-4 shadow-md shadow-slate-200/70 transition-shadow duration-300 hover:shadow-lg hover:shadow-blue-100"
+                  className="flex min-h-[76px] items-center gap-2 rounded-xl border border-slate-100 bg-white px-2.5 py-3 shadow-md shadow-slate-200/70 transition-shadow duration-300 hover:shadow-lg hover:shadow-blue-100 sm:min-h-0 sm:gap-3.5 sm:px-4 sm:py-4"
                 >
                   <div
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${stat.circleClass}`}
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${stat.circleClass} sm:h-11 sm:w-11`}
                   >
-                    <Icon name={stat.icon} className="h-5 w-5" />
+                    <Icon name={stat.icon} className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-lg font-extrabold text-heading">
                       <AnimatedStatValue value={stat.value} once duration={1.8} ease={smoothEase} />
                     </p>
 
-                    <p className="text-xs font-medium text-brand-muted">
+                    <p className="text-[11.5px] font-medium leading-tight text-brand-muted sm:text-xs">
                       {stat.label}
                     </p>
                   </div>
@@ -646,7 +646,7 @@ function Careers() {
                     viewport={viewportConfig}
                   >
                     <h2 className="text-xl font-bold text-heading">
-                      Life at FounderCode
+                      Life at Founder Code
                     </h2>
 
                     <p className="mt-1 text-xs leading-relaxed text-brand-muted">

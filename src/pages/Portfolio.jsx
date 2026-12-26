@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import rocketSvga from '../assets/rocket_animation_2.0.svga';
 import AnimatedStatValue from '../components/common/AnimatedStatValue';
@@ -33,23 +33,71 @@ function Portfolio() {
   const [activeCategory, setActiveCategory] = useState('All Projects');
   const [testimonialStart, setTestimonialStart] = useState(0);
   const [expandedTestimonialId, setExpandedTestimonialId] = useState(null);
+  const [isTestimonialHovered, setIsTestimonialHovered] = useState(false);
+  const testimonialsTrackRef = useRef(null);
 
   useEffect(() => {
-    const intervalId = window.setInterval(() => {
-      if (window.innerWidth >= 768) return;
-      setTestimonialStart((prev) =>
-        prev >= TESTIMONIALS_DATA.length - 1 ? 0 : prev + 1
-      );
-    }, 3500);
+    const slider = testimonialsTrackRef.current;
+    if (
+      !slider ||
+      window.innerWidth >= 768 ||
+      expandedTestimonialId !== null ||
+      isTestimonialHovered
+    ) {
+      return undefined;
+    }
 
-    return () => window.clearInterval(intervalId);
-  }, []);
-  const [isTestimonialHovered, setIsTestimonialHovered] = useState(false);
+    let rafId = null;
+
+    const animateScroll = (targetLeft, duration = 900) => {
+      const startLeft = slider.scrollLeft;
+      const distance = targetLeft - startLeft;
+      if (Math.abs(distance) < 1) return;
+
+      const startTime = performance.now();
+      const easeInOutCubic = (t) =>
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+      const step = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        slider.scrollLeft = startLeft + distance * easeInOutCubic(progress);
+        if (progress < 1) {
+          rafId = window.requestAnimationFrame(step);
+        }
+      };
+
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    const interval = window.setInterval(() => {
+      const card = slider.firstElementChild;
+      if (!card) return;
+
+      const maxScroll = slider.scrollWidth - slider.clientWidth;
+      if (maxScroll <= 4) return;
+
+      const stepSize = card.offsetWidth + 16;
+      const nextScroll = slider.scrollLeft + stepSize;
+      const targetLeft =
+        slider.scrollLeft >= maxScroll - 8 || nextScroll >= maxScroll - 5
+          ? 0
+          : Math.min(nextScroll, maxScroll);
+
+      animateScroll(targetLeft);
+    }, 3000);
+
+    return () => {
+      window.clearInterval(interval);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [expandedTestimonialId, isTestimonialHovered]);
 
   const maxTestimonialStart = Math.max(TESTIMONIALS_DATA.length - 3, 0);
 
   useEffect(() => {
     if (
+      window.innerWidth < 768 ||
       maxTestimonialStart <= 0 ||
       expandedTestimonialId !== null ||
       isTestimonialHovered
@@ -304,7 +352,7 @@ function Portfolio() {
                 );
               }}
               aria-label="Previous testimonials"
-              className="absolute top-1/2 -left-4 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-md transition hover:border-blue-600 hover:text-blue-600"
+              className="absolute top-1/2 -left-4 z-10 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-md transition hover:border-blue-600 hover:text-blue-600 md:flex"
             >
               <svg
                 className="h-4 w-4"
@@ -322,7 +370,84 @@ function Portfolio() {
               </svg>
             </motion.button>
 
-            <div className="-mx-3 overflow-hidden py-2">
+            <div
+              ref={testimonialsTrackRef}
+              onTouchStart={() => setIsTestimonialHovered(true)}
+              onTouchEnd={() => setIsTestimonialHovered(false)}
+              className="flex items-start gap-4 overflow-x-auto px-1 pb-3 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden"
+            >
+              {TESTIMONIALS_DATA.map((item) => {
+                const isExpanded = expandedTestimonialId === item.id;
+                return (
+                  <div key={item.id} className="w-[99%] shrink-0">
+                    <article className="flex flex-col justify-between rounded-xl border border-slate-100 bg-white py-5 pl-3 pr-4 shadow-sm transition-shadow hover:shadow-md hover:shadow-blue-100">
+                      <div className="flex items-start gap-3">
+                        <img
+                          src={item.avatar}
+                          alt={item.name}
+                          className="h-14 w-14 shrink-0 rounded-full object-cover"
+                          loading="lazy"
+                        />
+                        <div className="min-w-0">
+                          <p
+                            className={`text-sm leading-relaxed text-text-gray italic ${
+                              isExpanded ? '' : 'line-clamp-4'
+                            }`}
+                          >
+                            {item.quote}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedTestimonialId(
+                                isExpanded ? null : item.id,
+                              )
+                            }
+                            className="mt-1.5 mb-3 cursor-pointer text-xs font-semibold text-blue-600 not-italic"
+                          >
+                            {isExpanded ? 'Read Less' : 'Read More'}
+                          </button>
+
+                          <div>
+                            <h3 className="text-[15px] font-bold text-heading">
+                              {item.name}
+                            </h3>
+                            <p className="text-[13px] text-text-gray">
+                              {item.role}
+                            </p>
+                            <div
+                              className="mt-1.5 flex items-center gap-1"
+                              aria-label="5 out of 5 stars"
+                            >
+                              {Array.from({ length: 5 }).map((_, starIdx) => (
+                                <svg
+                                  key={starIdx}
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width="24"
+                                  height="24"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="2"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  className="h-3.5 w-3.5 fill-current text-yellow-400"
+                                  aria-hidden="true"
+                                >
+                                  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+                                </svg>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="-mx-3 hidden overflow-hidden py-2 md:block">
               <motion.div
                 className="flex items-start"
                 animate={{ x: `-${testimonialStart * (100 / 3)}%` }}
@@ -414,7 +539,7 @@ function Portfolio() {
                 );
               }}
               aria-label="Next testimonials"
-              className="absolute top-1/2 -right-4 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-md transition hover:border-blue-600 hover:text-blue-600"
+              className="absolute top-1/2 -right-4 z-10 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-md transition hover:border-blue-600 hover:text-blue-600 md:flex"
             >
               <svg
                 className="h-4 w-4"
@@ -434,7 +559,7 @@ function Portfolio() {
           </motion.div>
 
           {maxTestimonialStart > 0 ? (
-            <div className="mt-6 flex items-center justify-center gap-2">
+            <div className="mt-6 hidden items-center justify-center gap-2 md:flex">
               {Array.from({ length: maxTestimonialStart + 1 }).map((_, idx) => (
                 <button
                   key={idx}

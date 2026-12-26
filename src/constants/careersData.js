@@ -20,7 +20,7 @@ export const CAREERS_HERO = {
   subtitle:
     'Join a team of passionate innovators and problem solvers who are building digital products that create real impact for businesses worldwide.',
   primaryCta: 'View Open Positions',
-  secondaryCta: 'Life at FounderCode',
+  secondaryCta: 'Life at Founder Code',
   heroImage: careersHeroImg,
 };
 
@@ -31,13 +31,6 @@ export const CAREERS_STATS = [
     label: 'Team Members',
     icon: 'users',
     circleClass: 'bg-blue-50 text-blue-600',
-  },
-  {
-    id: 'c2',
-    value: '50+',
-    label: 'Open Positions Filled',
-    icon: 'building',
-    circleClass: 'bg-amber-50 text-amber-600',
   },
   {
     id: 'c3',
@@ -226,7 +219,7 @@ export const HIRING_PROCESS = [
   {
     step: '5',
     title: 'Offer & Onboarding',
-    description: 'Welcome to the FounderCode family!',
+    description: 'Welcome to the Founder Code family!',
     icon: 'gift',
   },
 ];

@@ -6,6 +6,7 @@ import buildingIcon from '../assets/icons/building.png';
 import celebrationIcon from '../assets/icons/giftBox.png';
 import workIcon from '../assets/icons/work.png';
 import csrIcon from '../assets/icons/csr.png';
+import awardIcon from '../assets/icons/award-icon.webp';
 
 import gallery6 from '../assets/gallery/gallery6.jpeg';
 import gallery7 from '../assets/gallery/gallery7.jpeg';
@@ -26,6 +27,7 @@ export const GALLERY_CATEGORIES = [
   { id: 'Celebrations', label: 'Celebrations', iconImg: celebrationIcon },
   { id: 'Work', label: 'Work', iconImg: workIcon },
   { id: 'CSR', label: 'CSR', iconImg: csrIcon },
+  { id: 'Award', label: 'Award', iconImg: awardIcon, iconClassName: 'scale-125' },
 ];
 
 export const GALLERY_TOPICS = [

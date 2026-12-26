@@ -83,7 +83,7 @@ function SoftwareDevelopment() {
           <p className="text-sm font-bold tracking-[0.18em] text-blue-600 uppercase">Software Development</p>
           <h1 className="mt-3 text-[40px] leading-tight font-semibold tracking-tight text-slate-900">Software that moves your business forward.</h1>
           <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            FounderCode designs, develops, deploys, and maintains custom software for enterprises and growing businesses—built for real outcomes and sustainable scale.
+            Founder Code designs, develops, deploys, and maintains custom software for enterprises and growing businesses—built for real outcomes and sustainable scale.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to="/contact" className="inline-flex items-center gap-2 rounded-lg bg-btn-bg px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">Start Your Project <Icon name="arrowRight" className="h-4 w-4" /></Link>
@@ -122,7 +122,7 @@ function SoftwareDevelopment() {
       <DevelopmentProcess sectionClassName="bg-white py-10 lg:py-12" eyebrow="HOW WE WORK" title="Agile Development Methodology" />
 
       <section className="bg-slate-50 py-10 lg:py-12">
-        <div className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8"><div className="text-center"><p className="text-sm font-bold tracking-widest text-blue-600 uppercase">Why FounderCode</p><h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Built around your success</h2><p className="mx-auto mt-4 max-w-4xl text-slate-600">Advanced technology, experienced engineering, and a delivery process that gives your product the care it deserves.</p></div><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{strengths.map(([title, icon, color]) => <article key={title} className="flex items-center gap-4 rounded-xl bg-white p-5 shadow-sm"><div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white ${color}`}><Icon name={icon} className="h-6 w-6" /></div><h3 className="font-bold text-slate-900">{title}</h3></article>)}</div></div>
+        <div className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8"><div className="text-center"><p className="text-sm font-bold tracking-widest text-blue-600 uppercase">Why Founder Code</p><h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Built around your success</h2><p className="mx-auto mt-4 max-w-4xl text-slate-600">Advanced technology, experienced engineering, and a delivery process that gives your product the care it deserves.</p></div><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{strengths.map(([title, icon, color]) => <article key={title} className="flex items-center gap-4 rounded-xl bg-white p-5 shadow-sm"><div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white ${color}`}><Icon name={icon} className="h-6 w-6" /></div><h3 className="font-bold text-slate-900">{title}</h3></article>)}</div></div>
       </section>
       <CtaBanner eyebrow="READY TO START?" title="Let’s build your next software product together." ctaLabel="Get a Free Estimate" />
     </div>

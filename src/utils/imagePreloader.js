@@ -338,8 +338,6 @@ const preloadAssetGroup = async (
 export const preloadHomepageAssets = async () => {
   const criticalAssets = getCriticalAssets();
 
-  console.log('Homepage preloading started');
-
   // Homepage images and SVGA download together.
   await preloadAssetGroup(
     criticalAssets,
@@ -359,8 +357,6 @@ export const preloadHomepageAssets = async () => {
     );
   }
 
-  console.log('Homepage assets ready');
-
   return true;
 };
 
@@ -379,17 +375,13 @@ export const preloadRemainingAssets = () => {
     (src) => !criticalSet.has(src)
   );
 
-  console.log(
-    'Background preloading started:',
-    remainingAssets.length
-  );
+
 
   backgroundPromise = preloadAssetGroup(
     remainingAssets,
     'low'
   )
     .then(() => {
-      console.log('ALL WEBSITE ASSETS READY');
 
       return true;
     })

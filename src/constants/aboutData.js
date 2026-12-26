@@ -37,7 +37,7 @@ export const ABOUT_HERO = {
   titleLine1: 'We Build Digital Products',
   titleHighlight: 'That Create Impact',
   paragraphs: [
-    'FounderCode is a leading IT solutions company delivering innovative and scalable digital solutions for startups, enterprises and businesses worldwide.',
+    'Founder Code is a leading IT solutions company delivering innovative and scalable digital solutions for startups, enterprises and businesses worldwide.',
     'We combine creativity, technology and strategy to help businesses grow faster and smarter.',
   ],
   primaryCta: 'Get Free Consultation',
@@ -102,7 +102,7 @@ export const JOURNEY_MILESTONES = [
   {
     year: '2022',
     description:
-      'FounderCode was founded with a vision to help businesses with quality digital solutions.',
+      'Founder Code was founded with a vision to help businesses with quality digital solutions.',
   },
   {
     year: '2023',

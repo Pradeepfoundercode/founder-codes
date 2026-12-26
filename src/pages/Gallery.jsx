@@ -363,7 +363,7 @@ function Gallery() {
                     src={cat.iconImg}
                     alt=""
                     aria-hidden="true"
-                    className={`h-4 w-4 object-contain transition ${
+                    className={`h-4 w-4 object-contain transition ${cat.iconClassName || ''} ${
                       isActive
                         ? 'brightness-0 invert'
                         : 'group-hover:brightness-0 group-hover:invert'

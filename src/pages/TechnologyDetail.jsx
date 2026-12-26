@@ -300,7 +300,7 @@ function TechnologyDetail({ slug: propSlug }) {
             className="text-center"
           >
             <p className="text-[11px] font-bold tracking-widest text-blue-600 uppercase">
-              WHY FOUNDERCODE
+              WHY FOUNDER CODE
             </p>
             <h2 className="mt-1.5 text-2xl font-semibold text-heading sm:text-3xl">
               {whyChooseHeading}

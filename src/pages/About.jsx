@@ -166,7 +166,7 @@ function About() {
                   animate={{ scale: 1 }}
                   transition={{ duration: 1.15, delay: 0.16, ease: silkyEase }}
                   src={ABOUT_HERO.officeImage}
-                  alt="FounderCode team working in office"
+                  alt="Founder Code team working in office"
                   className="aspect-[16/10] w-full object-fill lg:aspect-auto lg:h-[388px]"
                 />
               </motion.div>
@@ -410,7 +410,7 @@ function About() {
                 >
                   <SectionHeader
                     eyebrow="OUR TEAM"
-                    title="Meet the People Behind FounderCode"
+                    title="Meet the People Behind Founder Code"
                     eyebrowClassName="text-xs font-bold tracking-[0.12em] text-[#22c55e] uppercase"
                     titleClassName="mt-1.5 mb-3.5 text-3xl font-semibold leading-tight text-[#111827]"
                     className="mt-2"
@@ -503,7 +503,7 @@ function About() {
               >
                 <SectionHeader
                   eyebrow="WHY CHOOSE US"
-                  title="Why Clients Choose FounderCode"
+                  title="Why Clients Choose Founder Code"
                   titleClassName="mt-1.5 mb-6 text-2xl font-bold text-[#111827] md:text-3xl"
                 />
               </motion.div>
