@@ -13,6 +13,11 @@ import {
   preloadRemainingAssets,
 } from './utils/imagePreloader';
 import { StructuredData } from './components/seo/SEO';
+import { queryClient } from './lib/queryClient';
+import {
+  fetchPortfolioProjects,
+  PORTFOLIO_QUERY_KEY,
+} from './services/portfolioApi';
 
 // --------------------------------------------------
 // INITIAL LOADING CACHE
@@ -40,6 +45,14 @@ function AppContent() {
 
     const initializeWebsite = async () => {
       try {
+        // Prefetch portfolio API data + images in the background while homepage assets initialize.
+        void queryClient
+          .prefetchQuery({
+            queryKey: PORTFOLIO_QUERY_KEY,
+            queryFn: fetchPortfolioProjects,
+          })
+          .catch(() => {});
+
         // STEP 1: Homepage SVGA + images.
         await initializeHomepage();
 

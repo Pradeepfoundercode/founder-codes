@@ -71,9 +71,9 @@ const rise = {
 
 function SoftwareDevelopment() {
   return (
-    <div className="overflow-x-clip bg-white">
+    <div className="overflow-x-clip bg-page-bg">
       <SEO {...SEO_DATA.softwareDevelopment} />
-      <Breadcrumb current="Software Development" />
+      <Breadcrumb current="Software Development" className="pt-3.5 pb-1" />
 
       {/* Intentionally text-led: this hero has no banner image. */}
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50/70 pt-9 pb-10 sm:pt-10 sm:pb-12 lg:pt-11 lg:pb-13">
@@ -86,7 +86,7 @@ function SoftwareDevelopment() {
             FounderCode designs, develops, deploys, and maintains custom software for enterprises and growing businesses—built for real outcomes and sustainable scale.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to="/contact" className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">Start Your Project <Icon name="arrowRight" className="h-4 w-4" /></Link>
+            <Link to="/contact" className="inline-flex items-center gap-2 rounded-lg bg-btn-bg px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">Start Your Project <Icon name="arrowRight" className="h-4 w-4" /></Link>
             <Link to="/portfolio" className="inline-flex items-center rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 transition hover:border-blue-400 hover:text-blue-600">View Our Work</Link>
           </div>
         </motion.div>
@@ -100,7 +100,7 @@ function SoftwareDevelopment() {
             <p className="mt-4 text-slate-600">From ERP and CRM applications to entirely new digital products, our team handles every stage of the software lifecycle.</p>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {offerings.map((item, index) => <motion.article key={item.title} variants={rise} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }} transition={{ delay: index * 0.05 }} className="flex gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-md">
+            {offerings.map((item, index) => <motion.article key={item.title} variants={rise} initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.15 }} transition={{ delay: index * 0.05 }} className="flex gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-md hover:shadow-blue-100">
               <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${item.color}`}><Icon name={item.icon} className="h-6 w-6" /></div>
               <div><h3 className="text-lg font-bold text-slate-900">{item.title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">{item.description}</p></div>
             </motion.article>)}

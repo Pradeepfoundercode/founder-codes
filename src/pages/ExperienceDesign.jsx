@@ -109,7 +109,7 @@ const viewportConfig = {
 // Main Component
 function ExperienceDesign() {
   return (
-    <div className="overflow-x-clip bg-white">
+    <div className="overflow-x-clip bg-page-bg">
       <SEO {...SEO_DATA.experienceDesign} />
 
       {/* Breadcrumb */}
@@ -118,7 +118,11 @@ function ExperienceDesign() {
         initial="hidden"
         animate="visible"
       >
-        <Breadcrumb current="Experience Design" />
+        <Breadcrumb
+          current="Experience Design"
+          parent={{ label: 'Services', to: '/services' }}
+          className="pt-3.5 pb-1"
+        />
       </motion.div>
 
       {/* Hero Section */}

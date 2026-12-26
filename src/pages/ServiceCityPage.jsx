@@ -38,7 +38,7 @@ const smoothCard = {
   },
 };
 
-const viewportConfig = { once: true, amount: 0.12 };
+const viewportConfig = { once: false, amount: 0.12 };
 
 const OFFERING_ICONS = {
   code: (
@@ -101,15 +101,12 @@ function ServiceCityPage() {
     cta,
   } = pageData;
 
-  const mailtoHref = `mailto:info@foundercodes.com?subject=${encodeURIComponent(
-    `${serviceName} Consultation in ${city}`,
-  )}`;
-
   return (
-    <div className="overflow-x-clip bg-white">
+    <div key={slug} className="overflow-x-clip bg-page-bg">
       <Breadcrumb
         current={serviceName}
         parent={{ label: 'Services', to: '/services' }}
+        className="pt-3.5 pb-1"
       />
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-b from-slate-50/70 to-white pt-4 pb-7 lg:pb-8">
@@ -146,26 +143,47 @@ function ServiceCityPage() {
                 custom={0.32}
                 className="flex flex-wrap items-center justify-center gap-3.5"
               >
-                <motion.a
-                  whileHover={{ scale: 1.03, y: -1 }}
+                <motion.div
+                  whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ duration: 0.25, ease: silkyEase }}
-                  href={mailtoHref}
-                  className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-7.5 py-2.5 text-base font-semibold text-white shadow-sm transition-colors duration-250 hover:bg-blue-700"
                 >
-                  {hero.primaryCta}
-                  <Icon name="arrowRight" className="h-4 w-4" />
-                </motion.a>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-2 rounded-lg bg-btn-bg px-7.5 py-2.5 text-base font-semibold text-white shadow-sm transition-colors duration-250 hover:bg-blue-700"
+                  >
+                    {hero.primaryCta}
+                    <Icon name="arrowRight" className="h-4 w-4" />
+                  </Link>
+                </motion.div>
                 <motion.div
-                  whileHover={{ scale: 1.03, y: -1 }}
+                  whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ duration: 0.25, ease: silkyEase }}
                 >
                   <Link
                     to="/portfolio"
-                    className="inline-flex items-center rounded-lg border-2 border-gray-300 bg-white px-7.5 py-2 text-base font-semibold text-heading transition-colors duration-250 hover:border-blue-400 hover:text-blue-600"
+                    className="inline-flex items-center justify-center rounded-lg border-2 border-gray-300 bg-white px-7.5 py-2 text-base font-semibold text-heading transition-colors duration-300 hover:border-btn-bg hover:bg-btn-bg hover:text-white"
                   >
-                    {hero.secondaryCta}
+                    <span>{hero.secondaryCta}</span>
+                    <span
+                      className="ml-2 flex h-4 w-4 items-center justify-center rounded-full border border-current"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="ml-0.5 h-3 w-3"
+                        aria-hidden="true"
+                      >
+                        <polygon points="6 3 20 12 6 21 6 3" />
+                      </svg>
+                    </span>
                   </Link>
                 </motion.div>
               </motion.div>
@@ -207,7 +225,7 @@ function ServiceCityPage() {
                   y: -5,
                   transition: { duration: 0.35, ease: silkyEase },
                 }}
-                className="group min-h-[195px] rounded-xl border border-slate-100 bg-white p-6 shadow-2xs transition-shadow duration-300 hover:shadow-md"
+                className="group min-h-[195px] rounded-xl border border-slate-100 bg-white p-6 shadow-2xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100"
               >
                 <div className="mb-5 flex h-13 w-13 items-center justify-center rounded-xl bg-blue-50 transition-all duration-300 group-hover:scale-105 group-hover:bg-blue-600">
                   <svg
@@ -271,7 +289,7 @@ function ServiceCityPage() {
                   y: -3,
                   transition: { duration: 0.25, ease: silkyEase },
                 }}
-                className="group flex items-center gap-3.5 rounded-xl border border-slate-100 bg-white px-5 py-4 shadow-2xs transition-colors duration-250 hover:border-emerald-200 hover:shadow-sm"
+                className="group flex items-center gap-3.5 rounded-xl border border-slate-100 bg-white px-5 py-4 shadow-2xs transition-colors duration-250 hover:border-emerald-200 hover:shadow-sm hover:shadow-blue-100"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-green/10 transition-colors duration-300 group-hover:bg-accent-green">
                   <svg
@@ -334,7 +352,7 @@ function ServiceCityPage() {
                   scale: 1.03,
                   transition: { duration: 0.25, ease: silkyEase },
                 }}
-                className="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-4.5 py-2.5 text-[13px] font-semibold text-heading shadow-2xs transition-shadow hover:shadow-sm last:odd:col-span-2"
+                className="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-4.5 py-2.5 text-[13px] font-semibold text-heading shadow-2xs transition-shadow hover:shadow-sm hover:shadow-blue-100 last:odd:col-span-2"
               >
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-50 text-blue-600">
                   <Icon name={tech.icon} className="h-3.5 w-3.5" />
@@ -379,7 +397,7 @@ function ServiceCityPage() {
                   y: -5,
                   transition: { duration: 0.35, ease: silkyEase },
                 }}
-                className="group flex min-h-[236px] flex-col justify-between rounded-xl border border-slate-100 bg-white p-[21px] shadow-2xs transition-shadow duration-300 hover:shadow-md"
+                className="group flex min-h-[236px] flex-col justify-between rounded-xl border border-slate-100 bg-white p-[21px] shadow-2xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100"
               >
                 <div>
                   <div className="flex items-start justify-between">
@@ -527,7 +545,7 @@ function ServiceCityPage() {
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={viewportConfig}
             transition={{ duration: 0.8, ease: silkyEase }}
-            className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-emerald-500 p-6 text-white shadow-lg lg:flex-row lg:items-center lg:gap-5 lg:p-5"
+            className="flex flex-col items-start justify-between gap-5 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-emerald-500 p-5 text-white shadow-lg lg:flex-row lg:items-center lg:gap-5 lg:px-5 lg:py-3.5"
           >
             <div className="flex items-start gap-4">
               <motion.div
@@ -537,7 +555,7 @@ function ServiceCityPage() {
                   repeat: Infinity,
                   ease: 'easeInOut',
                 }}
-                className="hidden h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur-sm lg:flex"
+                className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur-sm lg:flex"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -560,10 +578,10 @@ function ServiceCityPage() {
                 </svg>
               </motion.div>
               <div>
-                <h2 className="max-w-[580px] text-xl font-bold sm:text-2xl">
+                <h2 className="max-w-[580px] text-[19px] font-bold sm:text-[23px]">
                   {cta.title}
                 </h2>
-                <p className="mt-1.5 max-w-xl text-[15px] leading-relaxed text-blue-50">
+                <p className="mt-1.5 max-w-xl text-[14px] leading-relaxed text-blue-50">
                   {cta.subtitle}
                 </p>
               </div>
@@ -571,7 +589,7 @@ function ServiceCityPage() {
 
             <div className="flex w-full flex-col items-center gap-3 lg:w-auto lg:shrink-0">
               <motion.div
-                whileHover={{ scale: 1.03, y: -1 }}
+                whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: 0.25, ease: silkyEase }}
                 className="w-full lg:w-auto"
@@ -583,16 +601,20 @@ function ServiceCityPage() {
                   {cta.secondaryCta}
                 </Link>
               </motion.div>
-              <motion.a
-                whileHover={{ scale: 1.03, y: -1 }}
+              <motion.div
+                whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: 0.25, ease: silkyEase }}
-                href={mailtoHref}
-                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-blue-500/40 bg-white px-7 py-2.5 text-[15px] font-semibold text-blue-600 shadow-sm transition hover:bg-blue-50 lg:w-auto lg:py-2"
+                className="w-full lg:w-auto"
               >
-                {cta.primaryCta}
-                <Icon name="arrowRight" className="h-4 w-4" />
-              </motion.a>
+                <Link
+                  to="/contact"
+                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-blue-500/40 bg-white px-7 py-2.5 text-[15px] font-semibold text-blue-600 shadow-sm transition hover:bg-blue-50 lg:w-auto lg:py-2"
+                >
+                  {cta.primaryCta}
+                  <Icon name="arrowRight" className="h-4 w-4" />
+                </Link>
+              </motion.div>
             </div>
           </motion.div>
         </div>

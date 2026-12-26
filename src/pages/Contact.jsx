@@ -21,6 +21,7 @@ import { SEO_DATA } from '../constants/seoData';
 import SvgaPlayer from '../components/common/SvgaPlayer';
 
 const smoothEase = [0.22, 1, 0.36, 1];
+const silkyEase = [0.16, 1, 0.3, 1];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -123,11 +124,17 @@ function Contact() {
     <SEO {...SEO_DATA.contact} />
       <div className="bg-white">
       {/* Breadcrumb */}
-      <Breadcrumb current="Contact Us" className="pt-8 pb-2" />
+      <motion.div
+        initial={{ opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: silkyEase }}
+      >
+        <Breadcrumb current="Contact Us" className="pt-5 pb-1" />
+      </motion.div>
 
       {/* Hero + Send Us a Message Form */}
-      <section className="bg-gradient-to-b from-slate-50/60 to-white pt-0 pb-12 lg:pb-14">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <section className="bg-gradient-to-b from-slate-50/60 to-white pt-3 pb-12 lg:pt-4 lg:pb-14">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[33px]">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
             {/* Left Info */}
             <div className="lg:col-span-6">
@@ -136,7 +143,7 @@ function Contact() {
                 initial="hidden"
                 animate="visible"
                 custom={0.08}
-                className=" text-[40px] leading-[1.15] font-semibold tracking-tight text-heading md:text-3xl lg:text-[2.75rem] lg:py-5"
+                className="mb-4 text-3xl leading-[1.1] font-semibold text-heading md:text-4xl lg:text-[47px]"
               >
                 {CONTACT_HERO.titleLine1}
                 <span className="block text-accent-green">
@@ -149,7 +156,7 @@ function Contact() {
                 initial="hidden"
                 animate="visible"
                 custom={0.2}
-                className="max-w-lg text-[16px] leading-relaxed text-text-gray"
+                className="mb-[31px] max-w-lg text-base leading-relaxed font-medium text-gray-600"
               >
                 {CONTACT_HERO.subtitle}
               </motion.p>
@@ -422,7 +429,7 @@ function Contact() {
                     ? 'noopener noreferrer'
                     : undefined
                 }
-                className="flex flex-col items-center rounded-2xl border border-slate-100 bg-white px-6 py-7 text-center shadow-[0_2px_10px_rgba(15,23,42,0.06)] transition hover:-translate-y-0.5 hover:shadow-md"
+                className="flex flex-col items-center rounded-2xl border border-slate-100 bg-white px-6 py-7 text-center shadow-[0_2px_10px_rgba(15,23,42,0.06)] transition hover:-translate-y-0.5 hover:shadow-md hover:shadow-blue-100"
               >
                 <span className={ch.iconColor}>
                   <Icon name={ch.icon} className="h-10 w-10" />
@@ -477,7 +484,7 @@ function Contact() {
                 <motion.article
                   key={loc.id}
                   variants={cardItem}
-                  className="rounded-xl border border-slate-100 bg-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.06)] transition hover:border-blue-200 hover:shadow-sm"
+                  className="rounded-xl border border-slate-100 bg-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.06)] transition hover:border-blue-200 hover:shadow-sm hover:shadow-blue-100"
                 >
                   <div className="flex items-start gap-3">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600">
@@ -609,7 +616,7 @@ function Contact() {
                 </p>
                 <a
                   href="#contact-form"
-                  className="mt-5 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-[15px] font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                  className="mt-5 inline-flex items-center gap-2 rounded-lg bg-btn-bg px-5 py-2.5 text-[15px] font-semibold text-white shadow-sm transition hover:bg-blue-700"
                 >
                   Get Free Consultation
                   <Icon name="arrowRight" className="h-3.5 w-3.5" />

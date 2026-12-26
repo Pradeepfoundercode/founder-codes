@@ -67,7 +67,7 @@ function Navbar() {
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.65, ease: silkyEase }}
-      className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur-md"
+      className="sticky top-0 z-50 border-b border-slate-100 bg-navbar-bg"
     >
       <div className="mx-auto flex h-18 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-9">
         <BrandLogo />
@@ -124,13 +124,13 @@ function Navbar() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.25, ease: silkyEase }}
-            whileHover={{ scale: 1.03, y: -1 }}
+            whileHover={{ y: -1 }}
             whileTap={{ scale: 0.97 }}
             className="hidden lg:inline-flex"
           >
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center rounded-lg bg-[#2563EB] px-5.5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-blue-700"
+              className="inline-flex items-center justify-center rounded-lg bg-btn-bg px-5.5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-blue-700"
             >
               Contact Us
             </Link>
@@ -245,7 +245,7 @@ function Navbar() {
                   <Link
                     to="/contact"
                     onClick={() => setMobileOpen(false)}
-                    className="mt-3 block rounded-md bg-blue-600 px-3 py-1.5 text-center text-[14px] font-semibold text-white transition-colors hover:bg-blue-700"
+                    className="mt-3 block rounded-md bg-btn-bg px-3 py-1.5 text-center text-[14px] font-semibold text-white transition-colors hover:bg-blue-700"
                   >
                     Contact Us
                   </Link>

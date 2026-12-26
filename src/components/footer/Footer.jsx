@@ -2,13 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import fcLogo from '../../assets/fcLogo.png';
-import twiterIcon from '../../assets/icons/twiterIcon.png';
 import { FOOTER_SECTIONS } from '../../constants/navigation';
 import { SERVICE_OFFERING_ROUTES } from '../../constants/serviceCityData';
 import AskAiWidget from '../common/AskAiWidget';
 
 const silkyEase = [0.16, 1, 0.3, 1];
-const viewportConfig = { once: true, amount: 0.1 };
+const viewportConfig = { once: false, amount: 0.1 };
 
 const footerContainer = {
   hidden: { opacity: 0 },
@@ -45,7 +44,6 @@ export const SOCIAL_LINKS = [
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="text-slate-900"
         aria-hidden="true"
       >
         <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
@@ -68,7 +66,6 @@ export const SOCIAL_LINKS = [
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="text-slate-900"
         aria-hidden="true"
       >
         <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
@@ -91,7 +88,6 @@ export const SOCIAL_LINKS = [
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="text-slate-900"
         aria-hidden="true"
       >
         <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
@@ -102,12 +98,16 @@ export const SOCIAL_LINKS = [
     name: 'X',
     href: 'https://x.com/foundercodetech',
     icon: (
-      <img
-        src={twiterIcon}
-        alt=""
-        className="h-4 w-4 object-contain"
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="currentColor"
         aria-hidden="true"
-      />
+      >
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+      </svg>
     ),
   },
   {
@@ -124,7 +124,6 @@ export const SOCIAL_LINKS = [
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="text-slate-900"
         aria-hidden="true"
       >
         <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
@@ -137,29 +136,31 @@ export const SOCIAL_LINKS = [
 function Footer() {
   const { brand, serviceOfferings, technologies, corporateInfo, contact } =
     FOOTER_SECTIONS;
-  const [showAllFooter, setShowAllFooter] = useState(false);
+  const [showAllServices, setShowAllServices] = useState(false);
+  const [showAllTechnologies, setShowAllTechnologies] = useState(false);
   const lastScrollYRef = useRef(0);
 
   useEffect(() => {
-    if (!showAllFooter) return undefined;
+    if (!showAllServices && !showAllTechnologies) return undefined;
     lastScrollYRef.current = window.scrollY;
 
     const handleScroll = () => {
       const currentY = window.scrollY;
       if (currentY < lastScrollYRef.current - 30) {
-        setShowAllFooter(false);
+        setShowAllServices(false);
+        setShowAllTechnologies(false);
       }
       lastScrollYRef.current = currentY;
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [showAllFooter]);
+  }, [showAllServices, showAllTechnologies]);
 
-  const visibleServices = showAllFooter
+  const visibleServices = showAllServices
     ? serviceOfferings
     : serviceOfferings.slice(0, 4);
-  const visibleTechnologies = showAllFooter
+  const visibleTechnologies = showAllTechnologies
     ? technologies
     : technologies.slice(0, 5);
 
@@ -200,10 +201,9 @@ function Footer() {
                       : undefined
                   }
                   aria-label={item.name}
-                  whileHover={{ y: -3, scale: 1.08 }}
                   whileTap={{ scale: 0.94 }}
                   transition={{ duration: 0.22, ease: silkyEase }}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-blue-500 bg-white transition-colors duration-200 hover:bg-blue-50"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-btn-bg bg-white text-slate-900 transition-colors duration-300 hover:bg-btn-bg hover:text-white"
                 >
                   {item.icon}
                 </motion.a>
@@ -238,11 +238,11 @@ function Footer() {
                   </li>
                 );
               })}
-              {!showAllFooter && serviceOfferings.length > 4 && (
+              {!showAllServices && serviceOfferings.length > 4 && (
                 <li>
                   <button
                     type="button"
-                    onClick={() => setShowAllFooter(true)}
+                    onClick={() => setShowAllServices(true)}
                     className="cursor-pointer text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700"
                   >
                     More
@@ -264,7 +264,7 @@ function Footer() {
                   'Python Developer': '/technology/python-developer',
                   'Flutter Developer': '/technology/flutter-developer',
                   'Business Development': '/technology/business-development',
-                  'Dot net Developer': '/technology/dotnet-developer',
+                  '.NET Developer': '/technology/dotnet-developer',
                   'Android Developer': '/technology/android-developer',
                 };
                 const target = techRoutes[tech];
@@ -288,11 +288,11 @@ function Footer() {
                   </li>
                 );
               })}
-              {!showAllFooter && technologies.length > 5 && (
+              {!showAllTechnologies && technologies.length > 5 && (
                 <li>
                   <button
                     type="button"
-                    onClick={() => setShowAllFooter(true)}
+                    onClick={() => setShowAllTechnologies(true)}
                     className="cursor-pointer text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700"
                   >
                     More
@@ -309,7 +309,11 @@ function Footer() {
             <ul className="mt-3 space-y-2">
               {corporateInfo.map((item) => (
                 <li key={item.label}>
-                  {item.href.startsWith('/') ? (
+                  {!item.href ? (
+                    <span className="inline-block cursor-default text-sm text-gray-700 transition-all duration-200 hover:translate-x-1 hover:text-blue-600">
+                      {item.label}
+                    </span>
+                  ) : item.href.startsWith('/') ? (
                     <Link
                       to={item.href}
                       className="inline-block text-sm text-gray-700 transition-all duration-200 hover:translate-x-1 hover:text-blue-600"

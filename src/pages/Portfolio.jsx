@@ -12,9 +12,9 @@ import {
   PORTFOLIO_CATEGORIES,
   PORTFOLIO_CTA,
   PORTFOLIO_HERO,
-  PORTFOLIO_PROJECTS,
   PORTFOLIO_STATS,
 } from '../constants/portfolioData';
+import { usePortfolioProjects } from '../hooks/usePortfolioProjects';
 import { SEO_DATA } from '../constants/seoData';
 import SEO from '../components/seo/SEO';
 import SvgaPlayer from '../components/common/SvgaPlayer';
@@ -29,6 +29,7 @@ import {
 } from '../constants/motionVariants';
 
 function Portfolio() {
+  const { data: portfolioProjects = [] } = usePortfolioProjects();
   const [activeCategory, setActiveCategory] = useState('All Projects');
   const [testimonialStart, setTestimonialStart] = useState(0);
   const [expandedTestimonialId, setExpandedTestimonialId] = useState(null);
@@ -67,12 +68,12 @@ function Portfolio() {
 
   const filteredProjects =
     activeCategory === 'All Projects'
-      ? PORTFOLIO_PROJECTS
+      ? portfolioProjects
       : activeCategory === 'Others'
-        ? PORTFOLIO_PROJECTS.filter(
+        ? portfolioProjects.filter(
             (item) =>
               ![
-                'AI Solutions',
+                'Service Provider',
                 'E-Commerce',
                 'Healthcare',
                 'Hospitality',
@@ -82,7 +83,7 @@ function Portfolio() {
                 'Dating & Matrimony',
               ].includes(item.category),
           )
-        : PORTFOLIO_PROJECTS.filter((item) => item.category === activeCategory);
+        : portfolioProjects.filter((item) => item.category === activeCategory);
 
   return (
     <>
@@ -93,7 +94,7 @@ function Portfolio() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: silkyEase }}
       >
-        <Breadcrumb current="Portfolio" className="pt-5" />
+        <Breadcrumb current="Portfolio" className="pt-5 pb-1" />
       </motion.div>
 
       <section className="bg-gradient-to-b from-slate-50/60 to-white pt-3 pb-2 lg:pt-4 lg:pb-3">
@@ -105,7 +106,7 @@ function Portfolio() {
                 initial="hidden"
                 animate="visible"
                 custom={0.08}
-                className="mb-4 text-3xl leading-[1.1] font-semibold text-heading md:text-4xl lg:text-[3rem]"
+                className="mb-4 text-3xl leading-[1.1] font-semibold text-heading md:text-4xl lg:text-[47px]"
               >
                 {PORTFOLIO_HERO.titleLine1}
                 <span className="block text-accent-green">
@@ -223,8 +224,8 @@ function Portfolio() {
                   onClick={() => setActiveCategory(cat.id)}
                   className={`group inline-flex shrink-0 cursor-pointer items-center gap-2.5 rounded-xl border px-[16px] py-[5px] text-sm font-semibold whitespace-nowrap transition-colors duration-250 ${
                     isActive
-                      ? 'border-blue-600 bg-blue-600 text-white shadow-sm'
-                      : 'border-slate-200 bg-white text-brand-muted hover:border-blue-600 hover:bg-blue-600 hover:text-white hover:shadow-sm'
+                      ? 'border-btn-bg bg-btn-bg text-white shadow-sm'
+                      : 'border-slate-200 bg-white text-brand-muted hover:border-btn-bg hover:bg-btn-bg hover:text-white hover:shadow-sm hover:shadow-blue-100'
                   }`}
                 >
                   <img
@@ -243,21 +244,18 @@ function Portfolio() {
             })}
           </motion.div>
 
-          <motion.div
-            layout
-            className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
+          <div
+            key={activeCategory}
+            className="mt-7 grid grid-cols-1 items-start gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
           >
-            <AnimatePresence mode="popLayout">
-              {filteredProjects.map((project, index) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  index={index}
-                  enableLayout
-                />
-              ))}
-            </AnimatePresence>
-          </motion.div>
+            {filteredProjects.map((project, index) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+              />
+            ))}
+          </div>
         </div>
       </section>
 
@@ -337,7 +335,7 @@ function Portfolio() {
                       key={item.id}
                       className="w-full shrink-0 px-3 md:w-1/3"
                     >
-                      <article className="flex flex-col justify-between rounded-xl border border-slate-100 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+                      <article className="flex flex-col justify-between rounded-xl border border-slate-100 bg-white p-5 shadow-sm transition-shadow hover:shadow-md hover:shadow-blue-100">
                         <div className="flex items-start gap-4">
                           <img
                             src={item.avatar}
@@ -513,13 +511,13 @@ function Portfolio() {
         className="flex flex-col items-center lg:-translate-x-4 lg:items-start"
       >
         <motion.div
-          whileHover={{ scale: 1.03, y: -1 }}
+          whileHover={{ y: -1 }}
           whileTap={{ scale: 0.98 }}
           transition={{ duration: 0.25, ease: silkyEase }}
         >
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-7 py-3 text-[15px] font-semibold text-white shadow-sm transition-colors duration-250 hover:bg-blue-700"
+            className="inline-flex items-center gap-2 rounded-lg bg-btn-bg px-7 py-3 text-[15px] font-semibold text-white shadow-sm transition-colors duration-250 hover:bg-blue-700"
           >
             <span>Book Free Consultation</span>
             <Icon name="arrowRight" className="h-4 w-4" />

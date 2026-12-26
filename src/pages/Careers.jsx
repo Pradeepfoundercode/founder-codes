@@ -146,26 +146,25 @@ function Careers() {
             duration: 0.55,
             ease: smoothEase,
           }}
-          className="pt-8  bg-gradient-to-b from-slate-50/60 to-white"
         >
-          <Breadcrumb current="Careers" />
+          <Breadcrumb current="Careers" className="pt-8 pb-1 lg:pt-12" />
         </motion.div>
 
         {/* Hero Section */}
-        <section className="bg-gradient-to-b from-slate-50/60 to-white pt-5 pb-6 lg:pb-8">
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <section className="bg-gradient-to-b from-slate-50/60 to-white pt-3 pb-6 lg:pt-4 lg:pb-8">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[33px]">
 
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
 
               {/* Hero Content */}
-              <div className="lg:col-span-6">
+              <div className="lg:col-span-6 lg:pt-3">
 
                 <motion.h1
                   variants={fadeUp}
                   initial="hidden"
                   animate="visible"
                   custom={0.08}
-                  className="mb-5 text-3xl leading-[1.15] font-extrabold tracking-tight text-heading md:text-4xl lg:text-[2.75rem]"
+                  className="mb-5 text-[29px] leading-[1.12] font-extrabold tracking-[0.015em] text-heading md:text-[36px] lg:text-[42px]"
                 >
                   {CAREERS_HERO.titleLine1}{' '}
 
@@ -185,7 +184,7 @@ function Careers() {
                   initial="hidden"
                   animate="visible"
                   custom={0.2}
-                  className="max-w-lg text-[16px] leading-relaxed text-brand-muted"
+                  className="max-w-lg text-base leading-relaxed font-medium text-gray-600"
                 >
                   {CAREERS_HERO.subtitle}
                 </motion.p>
@@ -198,14 +197,14 @@ function Careers() {
                   className="mt-6 flex flex-wrap items-center gap-3.5"
                 >
                   <motion.a
-                    whileHover={{ scale: 1.03, y: -1 }}
+                    whileHover={{ y: -1 }}
                     whileTap={{ scale: 0.98 }}
                     transition={{
                       duration: 0.25,
                       ease: smoothEase,
                     }}
                     href="#positions"
-                    className="inline-flex items-center gap-2.5 rounded-md bg-blue-600 px-6 py-2.5 text-[16px] font-semibold text-white shadow-sm transition-colors duration-300 hover:bg-blue-700"
+                    className="inline-flex items-center gap-2.5 rounded-md bg-btn-bg px-6 py-2.5 text-[16px] font-semibold text-white shadow-sm transition-colors duration-300 hover:bg-blue-700"
                   >
                     <span>{CAREERS_HERO.primaryCta}</span>
 
@@ -216,13 +215,13 @@ function Careers() {
                     href="https://www.youtube.com/@FounderCode/shorts"
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{ scale: 1.03, y: -1 }}
+                    whileHover={{ y: -1 }}
                     whileTap={{ scale: 0.98 }}
                     transition={{
                       duration: 0.25,
                       ease: smoothEase,
                     }}
-                    className="group inline-flex items-center gap-2.5 rounded-md border border-slate-200 bg-white px-6 py-2.5 text-[16px] font-semibold text-black shadow-xs transition-all duration-300 hover:border-blue-600 hover:bg-blue-600 hover:text-white hover:shadow-sm"
+                    className="group inline-flex items-center gap-2.5 rounded-md border border-slate-200 bg-white px-6 py-2.5 text-[16px] font-semibold text-black shadow-xs transition-all duration-300 hover:border-btn-bg hover:bg-btn-bg hover:text-white hover:shadow-sm hover:shadow-blue-100"
                   >
                     <span>{CAREERS_HERO.secondaryCta}</span>
 
@@ -385,7 +384,7 @@ function Careers() {
                       ease: smoothEase,
                     },
                   }}
-                  className="flex items-center gap-3.5 rounded-xl border border-slate-100 bg-white px-4 py-4 shadow-md shadow-slate-200/70 transition-shadow duration-300 hover:shadow-lg"
+                  className="flex items-center gap-3.5 rounded-xl border border-slate-100 bg-white px-4 py-4 shadow-md shadow-slate-200/70 transition-shadow duration-300 hover:shadow-lg hover:shadow-blue-100"
                 >
                   <div
                     className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${stat.circleClass}`}
@@ -455,7 +454,7 @@ function Careers() {
                       ease: smoothEase,
                     },
                   }}
-                  className="group flex flex-col items-center rounded-xl border border-slate-100 bg-white p-5 text-center shadow-2xs transition-shadow duration-300 hover:shadow-md"
+                  className="group flex flex-col items-center rounded-xl border border-slate-100 bg-white p-5 text-center shadow-2xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100"
                 >
                   <motion.div
                     whileHover={{
@@ -532,7 +531,7 @@ function Careers() {
                         className={`relative shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-all duration-250 sm:px-[17px] sm:py-[9px] sm:text-[14px] ${
                           isActive
                             ? 'text-white'
-                            : 'border border-slate-200 bg-white text-brand-muted hover:border-blue-600 hover:bg-blue-600 hover:text-white'
+                            : 'border border-slate-200 bg-white text-brand-muted hover:border-btn-bg hover:bg-btn-bg hover:text-white'
                         }`}
                       >
                         {isActive && (
@@ -543,7 +542,7 @@ function Careers() {
                               stiffness: 360,
                               damping: 30,
                             }}
-                            className="absolute inset-0 rounded-lg bg-blue-600 shadow-sm"
+                            className="absolute inset-0 rounded-lg bg-btn-bg shadow-sm"
                           />
                         )}
 
@@ -593,7 +592,7 @@ function Careers() {
                             ease: smoothEase,
                           },
                         }}
-                        className="flex flex-col justify-between gap-4 rounded-xl border border-slate-100 bg-white p-5 shadow-2xs transition-colors duration-300 hover:border-blue-200 hover:shadow-sm sm:flex-row sm:items-center"
+                        className="flex flex-col justify-between gap-4 rounded-xl border border-slate-100 bg-white p-5 shadow-2xs transition-colors duration-300 hover:border-blue-200 hover:shadow-sm hover:shadow-blue-100 sm:flex-row sm:items-center"
                       >
                         <div>
                           <div className="flex flex-wrap items-center gap-2.5">
@@ -623,7 +622,7 @@ function Careers() {
                           href={`https://mail.google.com/mail/?view=cm&fs=1&to=hr@foundercodes.com&su=${encodeURIComponent(`Application for ${job.title}`)}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="relative z-10 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md bg-blue-600 px-[21px] py-[11px] text-xs font-semibold text-white shadow-xs transition-all duration-200 hover:scale-[1.03] hover:bg-blue-700 active:scale-[0.97]"
+                          className="relative z-10 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md bg-btn-bg px-[21px] py-[11px] text-xs font-semibold text-white shadow-xs transition-all duration-200 hover:bg-blue-700 active:scale-[0.97]"
                         >
                           Apply Now
                         </a>

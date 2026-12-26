@@ -54,7 +54,7 @@ function About() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: silkyEase }}
       >
-        <Breadcrumb current="About Us" />
+        <Breadcrumb current="About Us" className="pt-8 pb-1" />
       </motion.div>
 
       <section className="bg-gradient-to-b from-slate-50/60 to-white pt-3 pb-7 lg:pt-4 lg:pb-8">
@@ -76,7 +76,7 @@ function About() {
                 initial="hidden"
                 animate="visible"
                 custom={0.14}
-                className="mt-2.5 mb-5 text-[29px] leading-[1.0] font-extrabold tracking-[0.015em] text-heading md:text-[36px] lg:text-[42px]"
+                className="mt-2.5 mb-5 text-[29px] leading-[1.12] font-extrabold tracking-[0.015em] text-heading md:text-[36px] lg:text-[42px]"
               >
                 {ABOUT_HERO.titleLine1}
                 <br />
@@ -90,7 +90,7 @@ function About() {
                 initial="hidden"
                 animate="visible"
                 custom={0.25}
-                className="mt-4 max-w-[490px] space-y-3.5 text-base leading-[1.65] text-brand-muted"
+                className="mt-4 max-w-[490px] space-y-3.5 text-base leading-[1.65] font-medium text-gray-600"
               >
                 {ABOUT_HERO.paragraphs.map((text) => (
                   <p key={text}>{text}</p>
@@ -107,13 +107,13 @@ function About() {
 >
   {/* Get Free Estimate */}
   <motion.div
-    whileHover={{ scale: 1.03, y: -1 }}
+    whileHover={{ y: -1 }}
     whileTap={{ scale: 0.98 }}
     transition={{ duration: 0.3, ease: silkyEase }}
   >
     <Link
       to="/contact"
-      className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-7 py-2.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-blue-700"
+      className="inline-flex items-center justify-center gap-2 rounded-lg bg-btn-bg px-7 py-2.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-blue-700"
     >
       <span>{ABOUT_HERO.primaryCta}</span>
       <Icon name="arrowRight" className="h-4 w-4" />
@@ -122,13 +122,13 @@ function About() {
 
   {/* View Our Work */}
   <motion.div
-    whileHover={{ scale: 1.03, y: -1 }}
+    whileHover={{ y: -1 }}
     whileTap={{ scale: 0.98 }}
     transition={{ duration: 0.3, ease: silkyEase }}
   >
     <Link
       to="/portfolio"
-      className="inline-flex items-center justify-center rounded-lg border-2 border-gray-300 bg-white px-7 py-2 text-base font-semibold text-heading transition-colors duration-300 hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white"
+      className="inline-flex items-center justify-center rounded-lg border-2 border-gray-300 bg-white px-7 py-2 text-base font-semibold text-heading transition-colors duration-300 hover:border-btn-bg hover:bg-btn-bg hover:text-white"
     >
       <span>{ABOUT_HERO.secondaryCta}</span>
 
@@ -244,7 +244,7 @@ function About() {
                   y: -4,
                   transition: { duration: 0.35, ease: silkyEase },
                 }}
-                className="flex items-center gap-2 rounded-xl border border-slate-100 bg-white px-2.5 py-2.5 shadow-xs transition-shadow duration-300 hover:shadow-md sm:gap-3.5 sm:px-4 sm:py-4"
+                className="flex items-center gap-2 rounded-xl border border-slate-100 bg-white px-2.5 py-2.5 shadow-xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 sm:gap-3.5 sm:px-4 sm:py-4"
               >
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-50 sm:h-11 sm:w-11">
                   <img
@@ -298,7 +298,7 @@ function About() {
                   y: -5,
                   transition: { duration: 0.35, ease: silkyEase },
                 }}
-                className="flex flex-col items-center rounded-xl border border-slate-100 bg-white p-6 text-center shadow-2xs transition-shadow duration-300 hover:shadow-md"
+                className="flex flex-col items-center rounded-xl border border-slate-100 bg-white p-6 text-center shadow-2xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100"
               >
                 <motion.div
                   whileHover={{ scale: 1.08, rotate: [0, -4, 4, 0] }}
@@ -432,7 +432,7 @@ function About() {
                         y: -5,
                         transition: { duration: 0.35, ease: silkyEase },
                       }}
-                      className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-center shadow-2xs transition-shadow duration-300 hover:shadow-md"
+                      className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-center shadow-2xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100"
                     >
                       <div className="aspect-square w-full overflow-hidden bg-slate-100">
                         <motion.img
@@ -615,7 +615,7 @@ function About() {
                       transition: { duration: 0.3, ease: silkyEase },
                     }}
                     title={tech.name}
-                    className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-slate-100 bg-white px-2 py-1.5 text-center shadow-2xs transition-shadow duration-300 hover:shadow-md sm:h-11 sm:gap-2 sm:px-4 sm:py-2"
+                    className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-slate-100 bg-white px-2 py-1.5 text-center shadow-2xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 sm:h-11 sm:gap-2 sm:px-4 sm:py-2"
                   >
                     <TechIcon id={tech.id} />
                     <span className="text-[11px] font-bold whitespace-nowrap text-[#6B7280] sm:text-xs">

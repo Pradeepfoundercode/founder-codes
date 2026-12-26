@@ -578,8 +578,8 @@ const SERVICE_CONFIGS = [
 ];
 
 export const SERVICE_OFFERING_ROUTES = {
-  'Audio Video Chat App Development in Lucknow':
-    '/audio-video-chat-application-development-company-in-lucknow',
+  'Achat Mobile App Development Company in Lucknow':
+    '/top-achat-mobile-app-devlopment-company-in-lucknow',
   'CRM Development in Lucknow': '/crm-development-company-in-lucknow',
   'Custom Software Development in Lucknow':
     '/custom-software-development-company-in-lucknow',

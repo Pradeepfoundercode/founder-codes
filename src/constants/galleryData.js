@@ -3,7 +3,7 @@ import blackGridIcon from '../assets/icons/blackGrid.png';
 import teamIcon from '../assets/icons/team.png';
 import eventIcon from '../assets/icons/event.png';
 import buildingIcon from '../assets/icons/building.png';
-import celebrationIcon from '../assets/icons/blurCelebrationIcon.png';
+import celebrationIcon from '../assets/icons/giftBox.png';
 import workIcon from '../assets/icons/work.png';
 import csrIcon from '../assets/icons/csr.png';
 

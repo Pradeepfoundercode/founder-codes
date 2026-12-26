@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import AnimatedStatValue from '../components/common/AnimatedStatValue';
 import Breadcrumb from '../components/common/Breadcrumb';
@@ -25,6 +26,59 @@ import {
 } from '../constants/motionVariants';
 
 function Experts() {
+  const mentorsTrackRef = useRef(null);
+  const [isMentorsPaused, setIsMentorsPaused] = useState(false);
+
+  useEffect(() => {
+    const slider = mentorsTrackRef.current;
+    if (!slider || isMentorsPaused) return;
+
+    let rafId = null;
+
+    const animateScroll = (targetLeft, duration = 650) => {
+      const startLeft = slider.scrollLeft;
+      const distance = targetLeft - startLeft;
+      if (Math.abs(distance) < 1) return;
+
+      const startTime = performance.now();
+      const easeInOutCubic = (t) =>
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+      const step = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        slider.scrollLeft = startLeft + distance * easeInOutCubic(progress);
+        if (progress < 1) {
+          rafId = window.requestAnimationFrame(step);
+        }
+      };
+
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    const interval = window.setInterval(() => {
+      const card = slider.firstElementChild;
+      if (!card) return;
+
+      const maxScroll = slider.scrollWidth - slider.clientWidth;
+      if (maxScroll <= 4) return;
+
+      const gap = window.innerWidth >= 1024 ? 32 : 16;
+      const stepSize = card.offsetWidth + gap;
+      const targetLeft =
+        slider.scrollLeft >= maxScroll - 8
+          ? 0
+          : Math.min(slider.scrollLeft + stepSize, maxScroll);
+
+      animateScroll(targetLeft);
+    }, 2800);
+
+    return () => {
+      window.clearInterval(interval);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [isMentorsPaused]);
+
   return (
     <>
 
@@ -35,13 +89,13 @@ function Experts() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: silkyEase }}
         >
-          <Breadcrumb current="Experts" />
+          <Breadcrumb current="Experts" className="pt-5 pb-1" />
         </motion.div>
 
         <section className="bg-gradient-to-b from-slate-50/60 to-white pt-3 pb-10 lg:pt-4 lg:pb-12">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[33px]">
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-6 lg:pt-3 lg:pl-[2px]">
+              <div className="lg:col-span-6">
                 <motion.p
                   variants={fadeUp}
                   initial="hidden"
@@ -57,15 +111,13 @@ function Experts() {
                   initial="hidden"
                   animate="visible"
                   custom={0.14}
-                  className="mt-2.5 mb-5 text-3xl leading-[1.05] font-semibold text-heading md:text-4xl lg:text-[40px]"
+                  className="mt-2.5 mb-4 text-3xl leading-[1.1] font-semibold text-heading md:text-4xl lg:text-[46px]"
                 >
                   {EXPERTS_HERO.titleLine1}
-                  <br />
-                  <span className="text-accent-green">
+                  <span className="block text-accent-green">
                     {EXPERTS_HERO.titleHighlight}
                   </span>
-                  <br />
-                  {EXPERTS_HERO.titleLine3}
+                  <span className="block">{EXPERTS_HERO.titleLine3}</span>
                 </motion.h1>
 
                 <motion.p
@@ -73,7 +125,7 @@ function Experts() {
                   initial="hidden"
                   animate="visible"
                   custom={0.25}
-                  className="max-w-lg text-[16px] leading-relaxed text-brand-muted"
+                  className="mb-[31px] max-w-lg text-base leading-relaxed font-medium text-gray-600"
                 >
                   {EXPERTS_HERO.subtitle}
                 </motion.p>
@@ -88,11 +140,11 @@ function Experts() {
                 >
                   {/* Explore Mentors */}
                   <motion.a
-                    whileHover={{ scale: 1.03, y: -1 }}
+                    whileHover={{ y: -1 }}
                     whileTap={{ scale: 0.98 }}
                     transition={{ duration: 0.3, ease: silkyEase }}
                     href="#mentors"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-[26px] py-2 text-base font-semibold text-white shadow-sm transition-colors duration-300 hover:bg-blue-700"
+                    className="inline-flex items-center gap-2 rounded-lg bg-btn-bg px-[26px] py-2 text-base font-semibold text-white shadow-sm transition-colors duration-300 hover:bg-blue-700"
                   >
                     <Icon name="users" className="h-4 w-4" />
                     <span>{EXPERTS_HERO.primaryCta}</span>
@@ -100,13 +152,13 @@ function Experts() {
 
                   {/* Book a Consultation */}
                   <motion.div
-                    whileHover={{ scale: 1.03, y: -1 }}
+                    whileHover={{ y: -1 }}
                     whileTap={{ scale: 0.98 }}
                     transition={{ duration: 0.3, ease: silkyEase }}
                   >
                     <Link
                       to="/contact"
-                      className="inline-flex items-center gap-2 rounded-lg border-2 border-[#2563EB] bg-white px-[26px] py-2 text-base font-semibold text-[#2563EB] transition-colors duration-300 hover:bg-[#2563EB] hover:text-white"
+                      className="inline-flex items-center gap-2 rounded-lg border-2 border-btn-bg bg-white px-[26px] py-2 text-base font-semibold text-btn-bg transition-colors duration-300 hover:bg-btn-bg hover:text-white"
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -309,13 +361,18 @@ function Experts() {
 
             {/* Mentor Cards - Horizontal Scroll */}
             <motion.div
+              ref={mentorsTrackRef}
+              onMouseEnter={() => setIsMentorsPaused(true)}
+              onMouseLeave={() => setIsMentorsPaused(false)}
+              onTouchStart={() => setIsMentorsPaused(true)}
+              onTouchEnd={() => setIsMentorsPaused(false)}
               variants={staggerContainer}
               initial="hidden"
               whileInView="visible"
               viewport={viewportConfig}
               className="
-        mt-5 flex snap-x snap-mandatory items-stretch
-        gap-4 overflow-x-auto pb-3 pt-3 scroll-smooth
+        mt-5 flex snap-x snap-proximity items-stretch
+        gap-4 overflow-x-auto pb-3 pt-3 lg:snap-none lg:gap-8
         [scrollbar-width:none]
         [&::-webkit-scrollbar]:hidden
       "
@@ -332,13 +389,13 @@ function Experts() {
                     },
                   }}
                   className="
-            relative flex w-[72%] shrink-0 snap-start
+            relative flex w-[94%] shrink-0 snap-center
             flex-col items-center justify-between
             rounded-2xl border border-slate-100
-            bg-white px-4 py-3.5 text-center
+            bg-white px-4 py-5 text-center
             shadow-[0_2px_10px_rgba(15,23,42,0.06)]
-            transition-shadow duration-300 hover:shadow-md
-            sm:w-[35%] md:w-[24%] lg:w-[19%]
+            transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100
+            sm:w-[32%] sm:snap-start sm:py-3.5 md:w-[22%] lg:w-[calc((100%-8rem)/5)]
           "
                 >
                   {/* Settings Icon */}
@@ -535,7 +592,7 @@ function Experts() {
                     y: -4,
                     transition: { duration: 0.3, ease: silkyEase },
                   }}
-                  className="flex flex-col items-center justify-center rounded-xl border border-slate-100 bg-white px-3 py-5 text-center shadow-[0_2px_8px_rgba(15,23,42,0.05)] transition-colors duration-300 hover:border-blue-100 hover:shadow-sm"
+                  className="flex flex-col items-center justify-center rounded-xl border border-slate-100 bg-white px-3 py-5 text-center shadow-[0_2px_8px_rgba(15,23,42,0.05)] transition-colors duration-300 hover:border-blue-100 hover:shadow-sm hover:shadow-blue-100"
                 >
                   <motion.img
                     whileHover={{ scale: 1.08 }}
@@ -642,7 +699,7 @@ function Experts() {
                       y: -4,
                       transition: { duration: 0.35, ease: silkyEase },
                     }}
-                    className="flex items-center gap-2.5 rounded-xl border border-slate-100 bg-white p-3 shadow-[0_2px_10px_rgba(15,23,42,0.05)] transition-shadow duration-300 hover:shadow-md sm:gap-4 sm:px-5 sm:py-6"
+                    className="flex items-center gap-2.5 rounded-xl border border-slate-100 bg-white p-3 shadow-[0_2px_10px_rgba(15,23,42,0.05)] transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 sm:gap-4 sm:px-5 sm:py-6"
                   >
                     <div
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full sm:h-12 sm:w-12 ${stat.circleClass}`}
@@ -700,7 +757,7 @@ function Experts() {
 
                 <div className="flex justify-start lg:col-span-3 lg:justify-center">
                   <motion.div
-                    whileHover={{ scale: 1.04, y: -2 }}
+                    whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.97 }}
                     transition={{ duration: 0.25, ease: silkyEase }}
                   >

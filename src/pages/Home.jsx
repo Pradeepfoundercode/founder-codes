@@ -25,8 +25,8 @@ import {
   TESTIMONIALS_DATA,
   WHY_CHOOSE_DATA,
 } from '../constants/homeData';
-import { PORTFOLIO_PROJECTS } from '../constants/portfolioData';
-import SEO, { StructuredData } from '../components/seo/SEO';
+import { usePortfolioProjects } from '../hooks/usePortfolioProjects';
+import SEO from '../components/seo/SEO';
 import { SEO_DATA } from '../constants/seoData';
 
 import {
@@ -64,8 +64,60 @@ const portfolioViewport = {
 };
 
 function Home() {
+  const { data: portfolioProjects = [] } = usePortfolioProjects();
   const [expandedTestimonials, setExpandedTestimonials] = useState({});
+  const [isProjectsPaused, setIsProjectsPaused] = useState(false);
   const testimonialsTrackRef = useRef(null);
+  const projectsTrackRef = useRef(null);
+
+  useEffect(() => {
+    const slider = projectsTrackRef.current;
+    if (!slider || isProjectsPaused) return;
+
+    let rafId = null;
+
+    const animateScroll = (targetLeft, duration = 650) => {
+      const startLeft = slider.scrollLeft;
+      const distance = targetLeft - startLeft;
+      if (Math.abs(distance) < 1) return;
+
+      const startTime = performance.now();
+      const easeInOutCubic = (t) =>
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+      const step = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        slider.scrollLeft = startLeft + distance * easeInOutCubic(progress);
+        if (progress < 1) {
+          rafId = window.requestAnimationFrame(step);
+        }
+      };
+
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    const interval = window.setInterval(() => {
+      const card = slider.firstElementChild;
+      if (!card) return;
+
+      const maxScroll = slider.scrollWidth - slider.clientWidth;
+      if (maxScroll <= 4) return;
+
+      const stepSize = card.offsetWidth + 16;
+      const targetLeft =
+        slider.scrollLeft >= maxScroll - 8
+          ? 0
+          : Math.min(slider.scrollLeft + stepSize, maxScroll);
+
+      animateScroll(targetLeft);
+    }, 2800);
+
+    return () => {
+      window.clearInterval(interval);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [isProjectsPaused]);
 
   useEffect(() => {
   const slider = testimonialsTrackRef.current;
@@ -100,9 +152,7 @@ function Home() {
     <>
 
 
-  <SEO {...SEO_DATA.home} />
-
-      <StructuredData />
+      <SEO {...SEO_DATA.home} />
       <div className="overflow-x-clip">
 
 <section
@@ -176,13 +226,13 @@ function Home() {
         >
           {/* Primary Button */}
           <motion.div
-            whileHover={{ scale: 1.03, y: -1 }}
+            whileHover={{ y: -1 }}
             whileTap={{ scale: 0.98 }}
             transition={{ duration: 0.3, ease: silkyEase }}
           >
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-7 py-2.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-blue-700"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-btn-bg px-7 py-2.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-blue-700"
             >
               <span>{HERO_DATA.primaryCta}</span>
               <Icon name="arrowRight" className="h-4 w-4" />
@@ -191,13 +241,13 @@ function Home() {
 
           {/* Secondary Button */}
           <motion.div
-            whileHover={{ scale: 1.03, y: -1 }}
+            whileHover={{ y: -1 }}
             whileTap={{ scale: 0.98 }}
             transition={{ duration: 0.3, ease: silkyEase }}
           >
             <Link
               to="/portfolio"
-              className="inline-flex items-center justify-center rounded-lg border-2 border-gray-300 bg-white px-7 py-2 text-base font-semibold text-heading transition-colors duration-300 hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white"
+              className="inline-flex items-center justify-center rounded-lg border-2 border-gray-300 bg-white px-7 py-2 text-base font-semibold text-heading transition-colors duration-300 hover:border-btn-bg hover:bg-btn-bg hover:text-white"
             >
               <span>{HERO_DATA.secondaryCta}</span>
 
@@ -325,7 +375,7 @@ function Home() {
                   y: -4,
                   transition: { duration: 0.35, ease: silkyEase },
                 }}
-                className="flex items-center gap-2 rounded-xl border border-slate-200/70 bg-white px-2.5 py-2.5 shadow-[0_8px_28px_rgba(15,23,42,0.06)] transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(15,23,42,0.09)] sm:gap-4 sm:px-5 sm:py-4"
+                className="flex items-center gap-2 rounded-xl border border-slate-200/70 bg-white px-2.5 py-2.5 shadow-[0_8px_28px_rgba(15,23,42,0.06)] transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 sm:gap-4 sm:px-5 sm:py-4"
               >
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 sm:h-14 sm:w-14">
                   <Icon name={stat.icon} className="h-4.5 w-4.5 sm:h-7 sm:w-7" />
@@ -454,26 +504,33 @@ function Home() {
    
 {/* Project Cards - Same animation as Services section */}
 <motion.div
+  ref={projectsTrackRef}
+  onMouseEnter={() => setIsProjectsPaused(true)}
+  onMouseLeave={() => setIsProjectsPaused(false)}
+  onTouchStart={() => setIsProjectsPaused(true)}
+  onTouchEnd={() => setIsProjectsPaused(false)}
   variants={staggerContainer}
   initial="hidden"
   whileInView="visible"
-  viewport={viewportConfig}
+  viewport={{ once: true, amount: 0.15 }}
   className="
-    mt-5 flex snap-x snap-mandatory items-stretch
-    gap-5 overflow-x-auto pb-3 pt-5 scroll-smooth
+    mt-5 flex snap-x snap-proximity items-start
+    gap-4 overflow-x-auto pb-3 pt-5 lg:snap-none
     [scrollbar-width:none]
     [&::-webkit-scrollbar]:hidden
   "
 >
  
-{PORTFOLIO_PROJECTS.slice(0, 6).map((project, index) => (
+{portfolioProjects.slice(0, 6).map((project, index) => (
   <ProjectCard
     key={project.id}
     project={project}
     index={index}
     headingAs="h3"
     imageLoading="eager"
-    className="w-full shrink-0 snap-start sm:w-[calc((100%-20px)/2)] md:w-[calc((100%-40px)/3)] lg:w-[calc((100%-80px)/5)]"
+    to="/portfolio"
+    variants={smoothCard}
+    className="w-full shrink-0 snap-start sm:w-[calc((100%-12px)/2)] md:w-[calc((100%-24px)/3)] lg:w-[calc((100%-48px)/5)]"
   />
 ))}
 
@@ -629,7 +686,7 @@ function Home() {
                   y: -4,
                   transition: { duration: 0.3, ease: silkyEase },
                 }}
-                className="flex flex-col items-center justify-center rounded-xl border border-slate-100 bg-white px-2.5 py-3.5 text-center shadow-md transition-colors duration-300 hover:border-blue-100 hover:shadow-blue-200 sm:px-3 sm:py-5"
+                className="flex flex-col items-center justify-center rounded-xl border border-slate-100 bg-white px-2.5 py-3.5 text-center shadow-md transition-colors duration-300 hover:border-blue-100 hover:shadow-blue-100 sm:px-3 sm:py-5"
               >
                 <motion.div
                   whileHover={{ scale: 1.08 }}

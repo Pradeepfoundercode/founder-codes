@@ -38,9 +38,13 @@ function SeoServices() {
   const [openSignal, setOpenSignal] = useState(0);
 
   return (
-    <div className="overflow-x-clip bg-white">
+    <div className="overflow-x-clip bg-page-bg">
       <SEO {...SEO_DATA.services} />
-      <Breadcrumb current="SEO Services" />
+      <Breadcrumb
+        current="SEO Services"
+        parent={{ label: 'Services', to: '/services' }}
+        className="pt-3.5 pb-1"
+      />
 
       {/* Hero (no banner image) */}
       <section className="bg-gradient-to-br from-slate-50 via-white to-teal-50/70 pt-5 pb-10 sm:pt-6 sm:pb-12 lg:pt-7">

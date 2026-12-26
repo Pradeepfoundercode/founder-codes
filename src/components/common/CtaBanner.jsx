@@ -7,7 +7,7 @@ import Icon from './Icon';
 import SvgaPlayer from './SvgaPlayer';
 
 const silkyEase = [0.16, 1, 0.3, 1];
-const viewportConfig = { once: true, amount: 0.2 };
+const viewportConfig = { once: false, amount: 0.2 };
 
 function CtaBanner({
   eyebrow = 'Have an Idea?',
@@ -59,13 +59,13 @@ function CtaBanner({
 
             <div>
               <motion.div
-                whileHover={{ scale: 1.03, y: -1 }}
+                whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: 0.25, ease: silkyEase }}
               >
                 <Link
                   to="/contact"
-                  className="inline-flex w-auto items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors duration-250 hover:bg-blue-700"
+                  className="inline-flex w-auto items-center justify-center gap-2 rounded-lg bg-btn-bg px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors duration-250 hover:bg-blue-700"
                 >
                   <span>{ctaLabel}</span>
                   <Icon name="arrowRight" className="h-4 w-4" />

@@ -81,25 +81,22 @@ function Services() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: silkyEase }}
       >
-        <Breadcrumb current="Services" className="pt-12 lg:translate-x-2" />
+        <Breadcrumb current="Services" className="pt-5 pb-1 lg:pt-12" />
       </motion.div>
 
-      
-
- <section className="bg-gradient-to-b from-slate-50/60 to-white pt-3 pb-3 lg:pt-4 lg:pb-4">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <section className="bg-gradient-to-b from-slate-50/60 to-white pt-3 pb-3 lg:pt-4 lg:pb-4">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[33px]">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6 lg:pt-[22px] lg:pl-2">
+            <div className="lg:col-span-6">
               <motion.h1
                 variants={fadeUp}
                 initial="hidden"
                 animate="visible"
                 custom={0.08}
-                className="mb-5 text-3xl leading-tight font-semibold tracking-tight text-[#111827] md:text-4xl lg:text-[48px] lg:leading-[40px]"
+                className="mb-4 text-3xl leading-[1.1] font-semibold text-heading md:text-4xl lg:text-[47px]"
               >
                 {SERVICES_HERO.titleLine1}
-                <br />
-                <span className="text-[#22C55E]">
+                <span className="block text-accent-green">
                   {SERVICES_HERO.titleHighlight}
                 </span>
               </motion.h1>
@@ -109,7 +106,7 @@ function Services() {
                 initial="hidden"
                 animate="visible"
                 custom={0.2}
-                className="mt-4 max-w-lg text-[15.5px] leading-relaxed text-[#6B7280] sm:text-[16.5px]"
+                className="mb-[31px] max-w-lg text-base leading-relaxed font-medium text-gray-600"
               >
                 {SERVICES_HERO.subtitle}
               </motion.p>
@@ -124,13 +121,13 @@ function Services() {
 >
   {/* Get Free Consultation */}
   <motion.div
-    whileHover={{ scale: 1.03, y: -1 }}
+    whileHover={{ y: -1 }}
     whileTap={{ scale: 0.98 }}
     transition={{ duration: 0.3, ease: silkyEase }}
   >
     <Link
       to="/contact"
-      className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-7 py-[9px] text-[15.5px] font-semibold text-white shadow-sm transition-colors duration-300 hover:bg-blue-700"
+      className="inline-flex items-center gap-2 rounded-md bg-btn-bg px-7 py-[9px] text-[15.5px] font-semibold text-white shadow-sm transition-colors duration-300 hover:bg-blue-700"
     >
       <span>{SERVICES_HERO.primaryCta}</span>
       <Icon name="arrowRight" className="h-4 w-4" />
@@ -139,21 +136,33 @@ function Services() {
 
   {/* View Portfolio */}
   <motion.div
-    whileHover={{ scale: 1.03, y: -1 }}
+    whileHover={{ y: -1 }}
     whileTap={{ scale: 0.98 }}
     transition={{ duration: 0.3, ease: silkyEase }}
   >
     <Link
       to="/portfolio"
-      className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-7 py-[9px] text-[15.5px] font-semibold text-black shadow-2xs transition-colors duration-300 hover:border-slate-300 hover:bg-slate-50"
+      className="group inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-7 py-[9px] text-[15.5px] font-semibold text-black shadow-2xs transition-colors duration-300 hover:border-btn-bg hover:bg-btn-bg hover:text-white"
     >
       <span>{SERVICES_HERO.secondaryCta}</span>
 
       <span
-        className="flex h-4 w-4 items-center justify-center rounded-full border border-slate-400 text-[9px]"
+        className="flex h-4 w-4 items-center justify-center rounded-full border border-current"
         aria-hidden="true"
       >
-        ▶
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="ml-0.5 h-3 w-3"
+          aria-hidden="true"
+        >
+          <polygon points="6 3 20 12 6 21 6 3" />
+        </svg>
       </span>
     </Link>
   </motion.div>
@@ -314,7 +323,7 @@ function Services() {
               {
                 to: '/enterprices',
                 icon: '🏢',
-                title: 'Enterprise',
+                title: 'Experience Design',
                 desc: 'Scalable enterprise software architecture and human-centered digital experience design.',
               },
               {
@@ -384,7 +393,7 @@ function Services() {
                   y: -4,
                   transition: { duration: 0.35, ease: silkyEase },
                 }}
-                className="flex flex-col items-center rounded-xl border border-slate-100 bg-slate-50/40 px-1 py-4 text-center transition-shadow duration-300 hover:shadow-sm"
+                className="flex flex-col items-center rounded-xl border border-slate-100 bg-slate-50/40 px-1 py-4 text-center transition-shadow duration-300 hover:shadow-sm hover:shadow-blue-100"
               >
                 <motion.div
                   whileHover={{ scale: 1.08 }}
@@ -482,14 +491,14 @@ function Services() {
 
 <div className="px-4 pt-2 pb-5">
   <motion.div
-    whileHover={{ scale: 1.03 }}
+    whileHover={{ y: -1 }}
     whileTap={{ scale: 0.98 }}
     transition={{ duration: 0.25, ease: silkyEase }}
     className="inline-block"
   >
     <Link
       to="/portfolio"
-      className="inline-flex items-center gap-2 rounded-md border-2 border-blue-500 px-4 py-2 text-sm font-semibold text-blue-600 transition-all duration-300 hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+      className="inline-flex items-center gap-2 rounded-md border-2 border-blue-500 px-4 py-2 text-sm font-semibold text-blue-600 transition-all duration-300 hover:border-btn-bg hover:bg-btn-bg hover:text-white"
     >
       <span>View Case Study</span>
       <Icon name="arrowRight" className="h-4 w-4" />
@@ -511,14 +520,14 @@ function Services() {
   className="mt-5 text-center"
 >
   <motion.div
-    whileHover={{ scale: 1.03, y: -1 }}
+    whileHover={{ y: -1 }}
     whileTap={{ scale: 0.98 }}
     transition={{ duration: 0.25, ease: silkyEase }}
     className="inline-block"
   >
     <Link
       to="/portfolio"
-      className="inline-flex items-center gap-2 rounded-md border-2 border-slate-300 px-6 py-2 text-[15px] font-semibold text-blue-600 transition-all duration-300 hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+      className="inline-flex items-center gap-2 rounded-md border-2 border-slate-300 px-6 py-2 text-[15px] font-semibold text-blue-600 transition-all duration-300 hover:border-btn-bg hover:bg-btn-bg hover:text-white"
     >
       <span>View All Projects</span>
       <Icon name="arrowRight" className="h-4 w-4" />

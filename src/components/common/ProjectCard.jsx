@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import flutterLogo from '../../assets/technology/flutterlogo.png';
 import mongodbLogo from '../../assets/technology/mongodbLogo.png';
@@ -39,22 +40,42 @@ function PlatformIcon({ type }) {
 
 function ProjectDescription({ text }) {
   const [expanded, setExpanded] = useState(false);
-  const isLong = text.length > 165;
+  const [isTruncated, setIsTruncated] = useState(false);
+  const textRef = useRef(null);
+
+  useEffect(() => {
+    const el = textRef.current;
+    if (!el || expanded) return;
+
+    const checkTruncation = () => {
+      setIsTruncated(el.scrollHeight > el.clientHeight + 1);
+    };
+
+    checkTruncation();
+
+    const observer = new ResizeObserver(checkTruncation);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [text, expanded]);
 
   return (
     <div className="relative mt-1.5">
       <p
+        ref={textRef}
         className={`text-[14px] leading-relaxed font-medium text-text-gray ${
           !expanded ? 'line-clamp-5' : ''
         }`}
       >
         {text}
       </p>
-      {isLong && (
+      {(isTruncated || expanded) && (
         <button
           type="button"
-          onClick={() => setExpanded((prev) => !prev)}
-          className={`text-[14px] font-medium text-text-gray ${
+          onClick={(e) => {
+            e.stopPropagation();
+            setExpanded((prev) => !prev);
+          }}
+          className={`cursor-pointer text-[14px] font-medium text-text-gray ${
             !expanded
               ? 'absolute right-0 bottom-0 bg-white pl-2'
               : 'mt-1 inline-block'
@@ -77,7 +98,10 @@ function ProjectCard({
   enableLayout = false,
   headingAs = 'h2',
   imageLoading = 'lazy',
+  to,
+  variants,
 }) {
+  const navigate = useNavigate();
   const HeadingTag = headingAs;
   const platforms = (
     project.platforms?.some((p) => typeof p === 'object')
@@ -88,37 +112,42 @@ function ProjectCard({
         ]
   ).filter((p) => p.type === 'web' || p.type === 'android');
 
-  return (
-    <motion.article
-      layout={enableLayout}
-      initial={{ opacity: 0, y: 35, scale: 0.98 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      exit={
-        enableLayout
+  const motionProps = variants
+    ? { variants }
+    : {
+        layout: enableLayout,
+        initial: { opacity: 0, y: 35, scale: 0.98 },
+        whileInView: { opacity: 1, y: 0, scale: 1 },
+        exit: enableLayout
           ? {
               opacity: 0,
               scale: 0.96,
               transition: { duration: 0.25 },
             }
-          : undefined
-      }
-      viewport={{ once: false, amount: 0.2 }}
-      transition={{
-        duration: 1,
-        delay: Math.min(index * 0.08, 0.4),
-        ease: silkyEase,
-      }}
+          : undefined,
+        viewport: { once: false, amount: 0.15 },
+        transition: {
+          duration: 1,
+          delay: Math.min(index * 0.08, 0.4),
+          ease: silkyEase,
+        },
+      };
+
+  return (
+    <motion.article
+      {...motionProps}
       whileHover={{
         y: -5,
         transition: { duration: 0.35, ease: silkyEase },
       }}
-      className={`flex flex-col justify-between rounded-2xl border border-slate-100 bg-white p-2 shadow-xs transition-shadow duration-300 hover:shadow-md ${className}`}
+      onClick={to ? () => navigate(to) : undefined}
+      className={`flex flex-col justify-between rounded-2xl border border-slate-100 bg-white p-2 shadow-xs transition-all duration-300 hover:border-blue-50 hover:shadow-md hover:shadow-blue-100 ${
+        to ? 'cursor-pointer' : ''
+      } ${className}`}
     >
       <div>
         <div className="relative h-48 w-full overflow-hidden rounded-xl bg-slate-50">
-          <span
-            className={`absolute top-2.5 left-2.5 z-10 rounded-full px-2.5 py-0.5 text-[11px] font-bold shadow-2xs ${project.badgeColor}`}
-          >
+          <span className="absolute top-2.5 left-2.5 z-10 rounded-full bg-blue-600 px-2.5 py-0.5 text-[11px] font-bold text-white shadow-2xs">
             {project.badge}
           </span>
           <motion.img
@@ -156,13 +185,10 @@ function ProjectCard({
             key={`${platform.type}-${idx}`}
             whileHover={{ scale: 1.08 }}
             transition={{ duration: 0.2 }}
-            className="group relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-blue-500/40 bg-white text-blue-600 transition hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+            aria-label={platform.label}
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-blue-500/40 bg-white text-blue-600 transition hover:border-btn-bg hover:bg-btn-bg hover:text-white"
           >
             <PlatformIcon type={platform.type} />
-            <span className="pointer-events-none absolute -top-9 left-1/2 z-20 -translate-x-1/2 rounded-md bg-slate-900 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-white opacity-0 shadow-md transition group-hover:opacity-100">
-              {platform.label}
-              <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-slate-900" />
-            </span>
           </motion.span>
         ))}
       </div>

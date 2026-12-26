@@ -7,8 +7,9 @@
   --font-display: "Poppins", system-ui, sans-serif;
 
   /* Brand Colors */
-  --color-brand-primary: #1d63ed;
+  --color-brand-primary: #2563eb;
   --color-brand-primary-hover: #1550c8;
+  --color-btn-bg: #2563eb;
   --color-brand-accent: #22c55e;
   --color-accent-green: #22c55e;
 
@@ -18,6 +19,8 @@
   --color-text-gray: #6b7280;
 
   /* Background Colors */
+  --color-page-bg: #fbfdff;
+  --color-navbar-bg: #ffffff;
   --color-brand-surface: #f8fafc;
   --color-brand-badge: #e3ebfa;
 }
@@ -32,7 +35,7 @@ body,
 
 html,
 body {
-  background-color: #ffffff;
+  background-color: var(--color-page-bg);
 }
 
 body {

@@ -95,9 +95,13 @@ function Blockchain() {
   const [openWhyUsFaq, setOpenWhyUsFaq] = useState(0);
 
   return (
-    <div className="overflow-x-clip bg-white">
+    <div className="overflow-x-clip bg-page-bg">
       <SEO {...SEO_DATA.blockchain} />
-      <Breadcrumb current="Blockchain" />
+      <Breadcrumb
+        current="Blockchain"
+        parent={{ label: 'Services', to: '/services' }}
+        className="pt-3.5 pb-1"
+      />
 
       {/* Hero Section */}
       <section className="relative isolate overflow-hidden bg-gradient-to-br from-slate-50 via-white to-teal-50/70 pt-5 pb-10 sm:pt-6 sm:pb-12 lg:pt-7 lg:pb-13">

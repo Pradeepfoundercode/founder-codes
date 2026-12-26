@@ -18,8 +18,6 @@ import {
   STATS_DATA,
 } from '../constants/homeData';
 
-import { PORTFOLIO_PROJECTS } from '../constants/portfolioData';
-
 // --------------------------------------------------
 // SHARED CACHE
 // --------------------------------------------------
@@ -109,8 +107,6 @@ export const getCriticalAssets = () => {
     PROCESS_STEPS,
     TECH_STACK,
     STATS_DATA,
-
-    PORTFOLIO_PROJECTS.slice(0, 6),
   ])];
 };
 

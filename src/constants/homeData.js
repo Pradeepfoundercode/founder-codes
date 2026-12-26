@@ -273,10 +273,10 @@ export const TESTIMONIALS_DATA = [
   {
     id: 't4',
     name: 'Ganga Gupta',
-    role: 'Founder & CEO, Finance Cart',
+    role: 'Founder & CEO, Financekaart',
     avatar: client5,
     quote:
-      "Founder Code Technology was instrumental in developing Finance Cart's website, CRM, and loan mobile application. Their team demonstrated strong technical depth, timely delivery, and responsive support that helped streamline our entire digital lending workflow.",
+      "Founder Code Technology was instrumental in developing Financekaart's website, CRM, and loan mobile application. Their team demonstrated strong technical depth, timely delivery, and responsive support that helped streamline our entire digital lending workflow.",
   },
 ];
 

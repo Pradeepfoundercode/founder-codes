@@ -213,21 +213,20 @@ function Gallery() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: silkyEase }}
-        className="pt-8 bg-gradient-to-b from-slate-50/60 to-white"
       >
-        <Breadcrumb current="Gallery" />
+        <Breadcrumb current="Gallery" className="pt-8 pb-1" />
       </motion.div>
 
-      <section className="bg-gradient-to-b from-slate-50/60 to-white pt-0 pb-6">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <section className="bg-gradient-to-b from-slate-50/60 to-white pt-3 pb-6 lg:pt-4 lg:pb-8">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[33px]">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-            <div className="pt-3 lg:col-span-6">
+            <div className="lg:col-span-6 lg:pt-3">
               <motion.h1
                 variants={fadeUp}
                 initial="hidden"
                 animate="visible"
                 custom={0.08}
-                className="mb-4 text-4xl leading-[1.15] font-extrabold tracking-tight text-heading sm:text-5xl lg:text-[56px]"
+                className="mb-5 text-4xl leading-[1.22] font-extrabold tracking-tight text-heading sm:text-5xl lg:text-[56px]"
               >
                 {GALLERY_HERO.title}{' '}
               </motion.h1>
@@ -237,7 +236,7 @@ function Gallery() {
                 initial="hidden"
                 animate="visible"
                 custom={0.2}
-                className="max-w-lg text-[16px] leading-relaxed text-brand-muted"
+                className="max-w-lg text-base leading-relaxed font-medium text-gray-600"
               >
                 {GALLERY_HERO.subtitle}
               </motion.p>
@@ -359,8 +358,8 @@ function Gallery() {
                   onClick={() => handleCategoryChange(cat.id)}
                   className={`group inline-flex cursor-pointer items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors duration-250 ${
                     isActive
-                      ? 'bg-blue-600 text-white shadow-sm'
-                      : 'border border-slate-200 bg-white text-brand-muted hover:border-blue-600 hover:bg-blue-600 hover:text-white'
+                      ? 'bg-btn-bg text-white shadow-sm'
+                      : 'border border-slate-200 bg-white text-brand-muted hover:border-btn-bg hover:bg-btn-bg hover:text-white'
                   }`}
                 >
                   <img
@@ -395,7 +394,7 @@ function Gallery() {
                     scale: 0.96,
                     transition: { duration: 0.25 },
                   }}
-                  viewport={{ once: true, amount: 0.1 }}
+                  viewport={{ once: false, amount: 0.1 }}
                   transition={{
                     duration: 0.65,
                     delay: Math.min(index * 0.05, 0.25),
@@ -405,7 +404,7 @@ function Gallery() {
                     y: -4,
                     transition: { duration: 0.35, ease: silkyEase },
                   }}
-                  className="group overflow-hidden rounded-2xl border border-slate-100 bg-slate-50 shadow-2xs transition-shadow duration-300 hover:shadow-md"
+                  className="group overflow-hidden rounded-2xl border border-slate-100 bg-slate-50 shadow-2xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100"
                 >
                   <div className="relative">
                     <img
@@ -453,11 +452,11 @@ function Gallery() {
             >
               <motion.button
                 type="button"
-                whileHover={{ scale: 1.03, y: -1 }}
+                whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ duration: 0.25, ease: silkyEase }}
                 onClick={() => setShowAll(true)}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-8 py-3 text-sm font-semibold text-blue-600 shadow-2xs transition-colors duration-250 hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-8 py-3 text-sm font-semibold text-blue-600 shadow-2xs transition-colors duration-250 hover:border-btn-bg hover:bg-btn-bg hover:text-white"
               >
                 Load More Photos
                 <svg

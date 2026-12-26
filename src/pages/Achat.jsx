@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Link, useParams } from 'react-router-dom';
 import Breadcrumb from '../components/common/Breadcrumb';
 import CtaBanner from '../components/common/CtaBanner';
@@ -65,7 +65,7 @@ const smoothCard = {
   },
 };
 
-const viewportConfig = { once: true, amount: 0.15 };
+const viewportConfig = { once: false, amount: 0.15 };
 
 function Achat() {
   const { slug } = useParams();
@@ -73,8 +73,8 @@ function Achat() {
   const [openFaq, setOpenFaq] = useState(0);
 
   return (
-    <div className="overflow-x-clip bg-white">
-      <Breadcrumb current="Achat App Development" />
+    <div className="overflow-x-clip bg-page-bg">
+      <Breadcrumb current="Achat App Development" className="pt-3.5 pb-1" />
 
       {/* Hero Section — Clean white/light background like Blockchain */}
       <section className="relative isolate overflow-hidden bg-gradient-to-br from-slate-50 via-white to-teal-50/70 pt-5 pb-10 sm:pt-6 sm:pb-12 lg:pt-7 lg:pb-13">
@@ -119,7 +119,7 @@ function Achat() {
           >
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+              className="inline-flex items-center gap-2 rounded-lg bg-btn-bg px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
             >
               Request a Free Quote
             </Link>
@@ -232,7 +232,7 @@ function Achat() {
               <motion.div
                 key={feat.title}
                 variants={smoothCard}
-                className="rounded-2xl border border-slate-100 bg-white p-6 text-center shadow-[0_2px_10px_rgba(15,23,42,0.05)] transition hover:-translate-y-1 hover:shadow-md"
+                className="rounded-2xl border border-slate-100 bg-white p-6 text-center shadow-[0_2px_10px_rgba(15,23,42,0.05)] transition hover:-translate-y-1 hover:shadow-md hover:shadow-blue-100"
               >
                 <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#e3ebfa] text-2xl">
                   <span aria-hidden="true">{feat.icon}</span>
@@ -253,16 +253,28 @@ function Achat() {
       <section className="bg-slate-50/60 py-10 lg:py-12">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-4 lg:grid-cols-12">
-            <div className="flex justify-center lg:col-span-5">
+            <motion.div
+              variants={fadeLeft}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportConfig}
+              className="flex justify-center lg:col-span-5"
+            >
               <img
                 src={ACHAT_IMAGES.homeBanner}
                 alt="Voice Chat App Features"
                 className="w-full max-w-md rounded-2xl object-contain shadow-md"
                 loading="lazy"
               />
-            </div>
+            </motion.div>
 
-            <div className="lg:col-span-7">
+            <motion.div
+              variants={fadeRight}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportConfig}
+              className="lg:col-span-7"
+            >
               <h2 className="text-2xl font-bold text-heading sm:text-[30px]">
                 Voice Chat App
               </h2>
@@ -275,20 +287,31 @@ function Achat() {
                 voice-based communication experience.
               </p>
 
-              <div className="mt-6 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+              <motion.div
+                variants={staggerContainer}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportConfig}
+                className="mt-6 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2"
+              >
                 {VOICE_APP_HIGHLIGHTS.map((item) => (
-                  <div
+                  <motion.div
                     key={item.text}
-                    className="flex items-start gap-3.5 rounded-xl border border-slate-100 bg-white p-4 text-xs leading-relaxed text-slate-700 shadow-[0_4px_16px_rgba(15,23,42,0.05)] sm:text-[13px]"
+                    variants={smoothCard}
+                    whileHover={{
+                      y: -3,
+                      transition: { duration: 0.25, ease: silkyEase },
+                    }}
+                    className="flex items-start gap-3.5 rounded-xl border border-slate-100 bg-white p-4 text-xs leading-relaxed text-slate-700 shadow-[0_4px_16px_rgba(15,23,42,0.05)] transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 sm:text-[13px]"
                   >
                     <span className="mt-0.5 shrink-0 text-lg" aria-hidden="true">
                       {item.icon}
                     </span>
                     <span>{item.text}</span>
-                  </div>
+                  </motion.div>
                 ))}
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -296,7 +319,13 @@ function Achat() {
       {/* Admin App */}
       <section className="bg-white py-10 lg:py-12">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="mx-auto max-w-3xl text-center"
+          >
             <h2 className="text-2xl font-bold text-heading sm:text-[30px]">
               Admin App
             </h2>
@@ -312,30 +341,48 @@ function Achat() {
               quality. Smart automation minimizes manual workload, enabling
               teams to focus on innovation and user experience.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="mt-8 flex justify-center">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            custom={0.12}
+            className="mt-8 flex justify-center"
+          >
             <img
               src={ACHAT_IMAGES.adminBanner}
               alt="Achat Admin Dashboard"
               className="w-full max-w-4xl rounded-2xl border border-slate-100 object-contain shadow-lg"
               loading="lazy"
             />
-          </div>
+          </motion.div>
 
-          <div className="mx-auto mt-8 grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="mx-auto mt-8 grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          >
             {ADMIN_FEATURES.map((item) => (
-              <div
+              <motion.div
                 key={item}
-                className="flex min-h-[96px] items-start gap-2.5 rounded-xl border border-slate-100 bg-slate-50/70 px-4 py-5 text-xs leading-relaxed text-text-gray sm:text-sm"
+                variants={smoothCard}
+                whileHover={{
+                  y: -3,
+                  transition: { duration: 0.25, ease: silkyEase },
+                }}
+                className="flex min-h-[96px] items-start gap-2.5 rounded-xl border border-slate-100 bg-slate-50/70 px-4 py-5 text-xs leading-relaxed text-text-gray transition-shadow duration-300 hover:bg-white hover:shadow-md hover:shadow-blue-100 sm:text-sm"
               >
                 <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#134c78] text-[11px] font-bold text-white">
                   ✓
                 </span>
                 <span>{item}</span>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -343,7 +390,13 @@ function Achat() {
       <section className="bg-slate-50/60 py-10 lg:py-12">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-4 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+            <motion.div
+              variants={fadeLeft}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportConfig}
+              className="lg:col-span-7"
+            >
               <h2 className="text-2xl font-bold text-heading sm:text-[30px]">
                 Popular On-Demand{' '}
                 <span className="text-blue-600">App Categories</span>
@@ -354,23 +407,40 @@ function Achat() {
                 on-demand E-commerce delivery app features or categories
                 required by our clients at affordable cost.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="flex justify-center lg:col-span-5">
+            <motion.div
+              variants={fadeRight}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportConfig}
+              className="flex justify-center lg:col-span-5"
+            >
               <img
                 src={ACHAT_IMAGES.homeBanner}
                 alt="Popular On-Demand App Categories"
                 className="w-full max-w-sm rounded-2xl object-contain shadow-sm"
                 loading="lazy"
               />
-            </div>
+            </motion.div>
           </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="mt-8 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5"
+          >
             {POPULAR_CATEGORIES.map((cat) => (
-              <div
+              <motion.div
                 key={cat.title}
-                className="flex items-center gap-3 rounded-xl border border-slate-100 bg-white px-4 py-3.5 shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition hover:-translate-y-0.5 hover:shadow-md"
+                variants={smoothCard}
+                whileHover={{
+                  y: -3,
+                  transition: { duration: 0.25, ease: silkyEase },
+                }}
+                className="flex items-center gap-3 rounded-xl border border-slate-100 bg-white px-4 py-3.5 shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100"
               >
                 <span className="text-xl" aria-hidden="true">
                   {cat.icon}
@@ -378,24 +448,41 @@ function Achat() {
                 <span className="text-xs font-semibold text-heading sm:text-sm">
                   {cat.title}
                 </span>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Development Process */}
       <section className="bg-white py-10 lg:py-12">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center text-2xl font-bold text-heading sm:text-[30px]">
+          <motion.h2
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="text-center text-2xl font-bold text-heading sm:text-[30px]"
+          >
             Voice Chat App Development Process
-          </h2>
+          </motion.h2>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          >
             {DEV_PROCESS.map((item) => (
-              <div
+              <motion.div
                 key={item.step}
-                className="rounded-2xl border border-slate-100 bg-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.05)]"
+                variants={smoothCard}
+                whileHover={{
+                  y: -4,
+                  transition: { duration: 0.25, ease: silkyEase },
+                }}
+                className="rounded-2xl border border-slate-100 bg-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.05)] transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100"
               >
                 <span className="inline-block rounded-md bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-600">
                   {item.step}
@@ -406,30 +493,49 @@ function Achat() {
                 <p className="mt-1.5 text-xs leading-relaxed text-text-gray sm:text-sm">
                   {item.desc}
                 </p>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Factors Affecting Cost */}
       <section className="bg-white py-10 lg:py-12">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center text-2xl font-bold text-heading sm:text-[30px]">
-            Factors Affecting The Cost of Developing{' '}
-            <span className="text-blue-600">Voice Chat Application</span>
-          </h2>
-          <p className="mx-auto mt-2 max-w-4xl text-center text-sm leading-relaxed text-text-gray">
-            The cost of building a Voice Chat App depends on various factors such
-            as the level of AI sophistication, technology stack, design
-            quality, and voice processing features integrated into the platform.
-          </p>
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="text-center"
+          >
+            <h2 className="text-2xl font-bold text-heading sm:text-[30px]">
+              Factors Affecting The Cost of Developing{' '}
+              <span className="text-blue-600">Voice Chat Application</span>
+            </h2>
+            <p className="mx-auto mt-2 max-w-4xl text-sm leading-relaxed text-text-gray">
+              The cost of building a Voice Chat App depends on various factors such
+              as the level of AI sophistication, technology stack, design
+              quality, and voice processing features integrated into the platform.
+            </p>
+          </motion.div>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          >
             {COST_FACTORS.map((item) => (
-              <div
+              <motion.div
                 key={item.title}
-                className="rounded-2xl border border-slate-100 bg-slate-50/60 p-6 text-center"
+                variants={smoothCard}
+                whileHover={{
+                  y: -4,
+                  transition: { duration: 0.25, ease: silkyEase },
+                }}
+                className="rounded-2xl border border-slate-100 bg-slate-50/60 p-6 text-center transition-shadow duration-300 hover:bg-white hover:shadow-md hover:shadow-blue-100"
               >
                 <div className="mb-3 text-2xl" aria-hidden="true">
                   {item.icon}
@@ -440,24 +546,40 @@ function Achat() {
                 <p className="mt-1.5 text-xs leading-relaxed text-text-gray sm:text-sm">
                   {item.desc}
                 </p>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Enrich your Communication With Voice Chat App Development */}
       <section className="bg-slate-50/60 py-10 lg:py-12">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center text-2xl font-bold text-heading sm:text-[30px]">
+          <motion.h2
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="text-center text-2xl font-bold text-heading sm:text-[30px]"
+          >
             Enrich your Communication
             <br />
             With <span className="text-blue-600">Voice Chat App Development</span>
-          </h2>
+          </motion.h2>
 
           <div className="mx-auto mt-8 grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-2">
             {/* Card 1 */}
-            <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-[0_4px_20px_rgba(15,23,42,0.05)] sm:p-8">
+            <motion.div
+              variants={fadeLeft}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportConfig}
+              whileHover={{
+                y: -3,
+                transition: { duration: 0.25, ease: silkyEase },
+              }}
+              className="rounded-2xl border border-slate-100 bg-white p-6 shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition-shadow duration-300 hover:shadow-lg hover:shadow-blue-100 sm:p-8"
+            >
               <h3 className="text-xl font-bold text-heading">
                 <span className="text-blue-600">Voice Chat</span> Interaction
                 Model
@@ -489,10 +611,20 @@ function Achat() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
 
             {/* Card 2 */}
-            <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-[0_4px_20px_rgba(15,23,42,0.05)] sm:p-8">
+            <motion.div
+              variants={fadeRight}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportConfig}
+              whileHover={{
+                y: -3,
+                transition: { duration: 0.25, ease: silkyEase },
+              }}
+              className="rounded-2xl border border-slate-100 bg-white p-6 shadow-[0_4px_20px_rgba(15,23,42,0.05)] transition-shadow duration-300 hover:shadow-lg hover:shadow-blue-100 sm:p-8"
+            >
               <h3 className="text-xl font-bold text-heading">
                 Flexible <span className="text-blue-600">Subscription</span>{' '}
                 Plans
@@ -524,7 +656,7 @@ function Achat() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -532,17 +664,30 @@ function Achat() {
       {/* FAQ */}
       <section className="bg-slate-50/60 py-10 lg:py-12">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center text-2xl font-bold text-heading sm:text-[30px]">
+          <motion.h2
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="text-center text-2xl font-bold text-heading sm:text-[30px]"
+          >
             FAQ
-          </h2>
+          </motion.h2>
 
-          <div className="mt-6 space-y-3">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="mt-6 space-y-3"
+          >
             {ACHAT_FAQS.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div
+                <motion.div
                   key={faq.q}
-                  className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+                  variants={smoothCard}
+                  className="overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow duration-300 hover:shadow-sm hover:shadow-blue-100"
                 >
                   <button
                     type="button"
@@ -554,15 +699,25 @@ function Achat() {
                       {isOpen ? '−' : '+'}
                     </span>
                   </button>
-                  {isOpen && (
-                    <div className="border-t border-slate-100 px-5 py-3.5 text-xs leading-relaxed text-text-gray sm:text-sm">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.28, ease: silkyEase }}
+                        className="overflow-hidden"
+                      >
+                        <div className="border-t border-slate-100 px-5 py-3.5 text-xs leading-relaxed text-text-gray sm:text-sm">
+                          {faq.a}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
               );
             })}
-          </div>
+          </motion.div>
         </div>
       </section>
 
