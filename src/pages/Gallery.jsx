@@ -5,10 +5,10 @@ import Breadcrumb from '../components/common/Breadcrumb';
 import {
   GALLERY_CATEGORIES,
   GALLERY_HERO,
-  GALLERY_PHOTOS,
   GALLERY_STATS,
   GALLERY_TOPICS,
 } from '../constants/galleryData';
+import { useGalleryPhotos } from '../hooks/useGalleryPhotos';
 import SEO from '../components/seo/SEO';
 import { SEO_DATA } from '../constants/seoData';
 
@@ -189,16 +189,13 @@ function Gallery() {
   const [collageKey, setCollageKey] = useState(0);
   const [selectedPhoto, setSelectedPhoto] = useState(null);
 
-  const filteredPhotos =
-    selectedCategory === 'All Photos'
-      ? GALLERY_PHOTOS
-      : GALLERY_PHOTOS.filter((photo) => photo.category === selectedCategory);
+  const { data: galleryPhotos = [] } = useGalleryPhotos(selectedCategory);
 
   const visiblePhotos = showAll
-    ? filteredPhotos
-    : filteredPhotos.slice(0, INITIAL_COUNT);
+    ? galleryPhotos
+    : galleryPhotos.slice(0, INITIAL_COUNT);
 
-  const hasMore = filteredPhotos.length > INITIAL_COUNT && !showAll;
+  const hasMore = galleryPhotos.length > INITIAL_COUNT && !showAll;
 
   const handleCategoryChange = (catId) => {
     setSelectedCategory(catId);
@@ -380,7 +377,7 @@ function Gallery() {
 
           <motion.div
             layout
-            className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+            className="mx-auto mt-8 mb-8 grid max-w-[1340px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
           >
             <AnimatePresence mode="popLayout">
               {visiblePhotos.map((photo, index) => (
@@ -404,14 +401,14 @@ function Gallery() {
                     y: -4,
                     transition: { duration: 0.35, ease: silkyEase },
                   }}
-                  className="group overflow-hidden rounded-2xl border border-slate-100 bg-slate-50 shadow-2xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100"
+                  className="group overflow-hidden rounded-xl bg-slate-50 shadow-2xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100"
                 >
                   <div className="relative">
                     <img
                       src={photo.src}
                       alt={photo.alt}
                       loading="lazy"
-                      className="h-56 w-full object-fill transition duration-500 sm:h-68"
+                      className="h-60 w-full object-fill transition duration-500 sm:h-[272px]"
                     />
                     <button
                       type="button"

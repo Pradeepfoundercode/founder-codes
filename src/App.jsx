@@ -18,6 +18,7 @@ import {
   fetchPortfolioProjects,
   PORTFOLIO_QUERY_KEY,
 } from './services/portfolioApi';
+import { fetchGalleryPhotos } from './services/galleryApi';
 
 // --------------------------------------------------
 // INITIAL LOADING CACHE
@@ -45,11 +46,17 @@ function AppContent() {
 
     const initializeWebsite = async () => {
       try {
-        // Prefetch portfolio API data + images in the background while homepage assets initialize.
+        // Prefetch portfolio & gallery API data + images in the background while homepage assets initialize.
         void queryClient
           .prefetchQuery({
             queryKey: PORTFOLIO_QUERY_KEY,
             queryFn: fetchPortfolioProjects,
+          })
+          .catch(() => {});
+        void queryClient
+          .prefetchQuery({
+            queryKey: ['gallery-photos', 'All Photos'],
+            queryFn: () => fetchGalleryPhotos('All Photos'),
           })
           .catch(() => {});
 

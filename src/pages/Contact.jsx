@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
+import { contactSchema } from '../validation/contactSchema';
 import Breadcrumb from '../components/common/Breadcrumb';
 import Icon from '../components/common/Icon';
 import contactMail from '../assets/contactMail.png';
@@ -55,25 +55,10 @@ const cardItem = {
 
 const viewportConfig = { once: false, amount: 0.12 };
 
-const contactSchema = z.object({
-  name: z.string().trim().min(2, 'Please enter your name'),
-  email: z.string().trim().email('Please enter a valid email address'),
-  phone: z
-    .string()
-    .trim()
-    .optional()
-    .refine((val) => !val || /^[+\d\s()-]{7,18}$/.test(val), {
-      message: 'Please enter a valid phone number',
-    }),
-  company: z.string().trim().optional(),
-  service: z.string().optional(),
-  message: z.string().trim().min(10, 'Message must be at least 10 characters'),
-});
-
 const INITIAL_FORM = {
   name: '',
   email: '',
-  phone: '',
+  phone: '+91 ',
   company: '',
   service: '',
   message: '',
@@ -330,8 +315,20 @@ function Contact() {
                   <div>
                     <input
                       type="tel"
-                      placeholder="Phone Number"
-                      {...register('phone')}
+                      inputMode="numeric"
+                      placeholder="+91 Phone Number"
+                      {...register('phone', {
+                        onChange: (e) => {
+                          const raw = e.target.value;
+                          const withoutPrefix = raw.startsWith('+91')
+                            ? raw.slice(3)
+                            : raw.replace(/^\+?91/, '');
+                          const digits = withoutPrefix
+                            .replace(/\D/g, '')
+                            .slice(0, 10);
+                          e.target.value = `+91 ${digits}`;
+                        },
+                      })}
                       className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs text-heading placeholder-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none sm:text-sm"
                     />
                     {errors.phone && (

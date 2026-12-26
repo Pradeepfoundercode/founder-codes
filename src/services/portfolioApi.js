@@ -41,7 +41,12 @@ function mapApiProject(item) {
     category: CATEGORY_MAP[categoryKey] || 'Others',
     image: item.logo,
     description: item.description || '',
-    platforms: (item.links || [])
+    tags: [...(item.technologies || [])]
+      .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+      .map((tech) => tech.name)
+      .filter(Boolean),
+    platforms: [...(item.links || [])]
+      .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
       .map((link) => {
         const type = (link.name || '').trim().toLowerCase();
         if (type === 'web') return { type: 'web', label: `${item.name} Web`, url: link.url };

@@ -1,18 +1,54 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import androidLogo from '../../assets/technology/AndroidDevelopmentLogo.png';
+import awsLogo from '../../assets/technology/awslogo.png';
+import dockerLogo from '../../assets/technology/dockerLogo.png';
+import dotnetLogo from '../../assets/technology/dotnetLogo.png';
 import flutterLogo from '../../assets/technology/flutterlogo.png';
+import laravelLogo from '../../assets/technology/laravelLogo.png';
 import mongodbLogo from '../../assets/technology/mongodbLogo.png';
+import mysqlLogo from '../../assets/technology/mysqlLogo.png';
 import nodeLogo from '../../assets/technology/nodeLogo.png';
+import phpLogo from '../../assets/technology/phpLogo.png';
+import pythonLogo from '../../assets/technology/PythonLogo.png';
+import radisLogo from '../../assets/technology/radisLogo.png';
+import reactLogo from '../../assets/technology/reactLogo.png';
+import socketLogo from '../../assets/technology/socketLogo.png';
 import Icon from './Icon';
 
 const silkyEase = [0.22, 1, 0.36, 1];
 
-const CARD_TECH_LOGOS = [
-  { name: 'Flutter', logo: flutterLogo },
-  { name: 'Nodejs', logo: nodeLogo },
-  { name: 'MongoDB', logo: mongodbLogo },
-];
+const TECH_LOGO_MAP = {
+  android: androidLogo,
+  aws: awsLogo,
+  docker: dockerLogo,
+  '.net': dotnetLogo,
+  dotnet: dotnetLogo,
+  'dot net': dotnetLogo,
+  flutter: flutterLogo,
+  laravel: laravelLogo,
+  mongodb: mongodbLogo,
+  mongo: mongodbLogo,
+  mysql: mysqlLogo,
+  nodejs: nodeLogo,
+  'node.js': nodeLogo,
+  node: nodeLogo,
+  php: phpLogo,
+  python: pythonLogo,
+  redis: radisLogo,
+  radis: radisLogo,
+  react: reactLogo,
+  reactjs: reactLogo,
+  'react.js': reactLogo,
+  socket: socketLogo,
+  socketio: socketLogo,
+  'socket.io': socketLogo,
+};
+
+function getTechLogo(name = '') {
+  return TECH_LOGO_MAP[name.trim().toLowerCase()] || null;
+}
 
 function PlatformIcon({ type }) {
   if (type === 'web') {
@@ -103,14 +139,12 @@ function ProjectCard({
 }) {
   const navigate = useNavigate();
   const HeadingTag = headingAs;
-  const platforms = (
-    project.platforms?.some((p) => typeof p === 'object')
-      ? project.platforms
-      : [
-          { type: 'android', label: `${project.title} App` },
-          { type: 'web', label: `${project.title} Web` },
-        ]
-  ).filter((p) => p.type === 'web' || p.type === 'android');
+  const technologies = Array.isArray(project.tags) ? project.tags : [];
+  const platforms = Array.isArray(project.platforms)
+    ? project.platforms.filter(
+        (p) => typeof p === 'object' && (p.type === 'web' || p.type === 'android'),
+      )
+    : [];
 
   const motionProps = variants
     ? { variants }
@@ -165,33 +199,63 @@ function ProjectCard({
           </HeadingTag>
           <ProjectDescription text={project.description} />
 
-          <div className="mt-3 flex flex-wrap items-center gap-3">
-            {CARD_TECH_LOGOS.map((tech) => (
-              <img
-                key={tech.name}
-                src={tech.logo}
-                alt={tech.name}
-                className="h-5 w-auto object-contain"
-                loading="lazy"
-              />
-            ))}
-          </div>
+          {technologies.length > 0 && (
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              {technologies.map((techName) => {
+                const logo = getTechLogo(techName);
+                return (
+                  <span
+                    key={techName}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-text-gray"
+                  >
+                    {logo && (
+                      <img
+                        src={logo}
+                        alt={techName}
+                        className="h-5 w-auto object-contain"
+                        loading="lazy"
+                      />
+                    )}
+                    <span>{techName}</span>
+                  </span>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
 
-      <div className="mt-3 flex items-center gap-2.5 px-[7.5px] pt-2">
-        {platforms.map((platform, idx) => (
-          <motion.span
-            key={`${platform.type}-${idx}`}
-            whileHover={{ scale: 1.08 }}
-            transition={{ duration: 0.2 }}
-            aria-label={platform.label}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-blue-500/40 bg-white text-blue-600 transition hover:border-btn-bg hover:bg-btn-bg hover:text-white"
-          >
-            <PlatformIcon type={platform.type} />
-          </motion.span>
-        ))}
-      </div>
+      {platforms.length > 0 && (
+        <div className="mt-3 flex items-center gap-2.5 px-[7.5px] pt-2">
+          {platforms.map((platform, idx) =>
+            platform.url ? (
+              <motion.a
+                key={`${platform.type}-${idx}`}
+                href={platform.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                whileHover={{ scale: 1.08 }}
+                transition={{ duration: 0.2 }}
+                aria-label={platform.label}
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-blue-500/40 bg-white text-blue-600 transition hover:border-btn-bg hover:bg-btn-bg hover:text-white"
+              >
+                <PlatformIcon type={platform.type} />
+              </motion.a>
+            ) : (
+              <motion.span
+                key={`${platform.type}-${idx}`}
+                whileHover={{ scale: 1.08 }}
+                transition={{ duration: 0.2 }}
+                aria-label={platform.label}
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-blue-500/40 bg-white text-blue-600 transition hover:border-btn-bg hover:bg-btn-bg hover:text-white"
+              >
+                <PlatformIcon type={platform.type} />
+              </motion.span>
+            ),
+          )}
+        </div>
+      )}
     </motion.article>
   );
 }
