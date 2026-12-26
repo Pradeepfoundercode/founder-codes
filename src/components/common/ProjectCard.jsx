@@ -99,7 +99,7 @@ function ProjectDescription({ text }) {
       <p
         ref={textRef}
         className={`text-[14px] leading-relaxed font-medium text-text-gray ${
-          !expanded ? 'line-clamp-5' : ''
+          !expanded ? 'line-clamp-4' : ''
         }`}
       >
         {text}
@@ -203,20 +203,20 @@ function ProjectCard({
             <div className="mt-3 flex flex-wrap items-center gap-3">
               {technologies.map((techName) => {
                 const logo = getTechLogo(techName);
-                return (
+                return logo ? (
+                  <img
+                    key={techName}
+                    src={logo}
+                    alt={techName}
+                    className="h-5 w-auto object-contain"
+                    loading="lazy"
+                  />
+                ) : (
                   <span
                     key={techName}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-text-gray"
+                    className="text-xs font-medium text-text-gray"
                   >
-                    {logo && (
-                      <img
-                        src={logo}
-                        alt={techName}
-                        className="h-5 w-auto object-contain"
-                        loading="lazy"
-                      />
-                    )}
-                    <span>{techName}</span>
+                    {techName}
                   </span>
                 );
               })}
