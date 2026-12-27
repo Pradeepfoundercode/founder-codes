@@ -164,7 +164,7 @@ function TechnologyDetail({ slug: propSlug }) {
               initial="hidden"
               animate="visible"
               custom={0.16}
-              className="flex justify-center lg:col-span-5 lg:-translate-x-6 lg:-translate-y-4 lg:justify-end"
+              className="hidden justify-center lg:col-span-5 lg:flex lg:-translate-x-6 lg:-translate-y-4 lg:justify-end"
             >
               <motion.img
                 animate={{ y: [0, -6, 0] }}
@@ -361,9 +361,9 @@ function TechnologyDetail({ slug: propSlug }) {
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={viewportConfig}
             transition={{ duration: 0.8, ease: silkyEase }}
-            className="flex flex-col items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-600 to-emerald-500 px-6 py-6 text-center text-white shadow-lg sm:px-8 lg:flex-row lg:items-center lg:gap-6 lg:py-5 lg:text-left"
+            className="flex flex-col items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-600 to-emerald-500 px-6 py-6 text-center text-white shadow-lg sm:px-8 md:flex-row md:items-center md:gap-5 md:py-5 md:text-left lg:gap-6"
           >
-            <div className="flex flex-col items-center gap-4 lg:flex-row lg:items-center">
+            <div className="flex flex-col items-center gap-4 md:flex-row md:items-center">
               <motion.div
                 animate={{ y: [0, -4, 0] }}
                 transition={{
@@ -371,7 +371,7 @@ function TechnologyDetail({ slug: propSlug }) {
                   repeat: Infinity,
                   ease: 'easeInOut',
                 }}
-                className="hidden h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur-sm lg:flex"
+                className="hidden h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur-sm md:flex md:h-16 md:w-16 lg:h-20 lg:w-20"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -394,14 +394,14 @@ function TechnologyDetail({ slug: propSlug }) {
                 </svg>
               </motion.div>
               <div>
-                <h2 className="text-xl font-bold sm:text-2xl">{cta.title}</h2>
-                <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-blue-50">
+                <h2 className="text-xl font-bold sm:text-2xl md:text-lg lg:text-xl xl:text-2xl">{cta.title}</h2>
+                <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-blue-50 md:text-xs lg:text-sm">
                   {cta.subtitle}
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-col items-center gap-3 lg:shrink-0">
+            <div className="flex flex-col items-center gap-3 md:shrink-0">
               <motion.div
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}

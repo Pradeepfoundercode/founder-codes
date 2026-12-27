@@ -395,7 +395,7 @@ function Experts() {
             bg-white px-4 py-5 text-center
             shadow-[0_2px_10px_rgba(15,23,42,0.06)]
             transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100
-            md:w-[22%] md:shrink-0 md:py-3.5 lg:w-[calc((100%-8rem)/5)]
+            md:w-[calc((100%-2rem)/3)] md:shrink-0 md:py-3.5 lg:w-[calc((100%-6rem)/4)] xl:w-[calc((100%-8rem)/5)]
           "
                 >
                   {/* Mentor Details */}
@@ -465,7 +465,7 @@ function Experts() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: false, amount: 0.05 }}
-            className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-3"
+            className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
           >
             {LEGAL_EXPERTS.map((expert) => (
               <motion.article
@@ -475,7 +475,7 @@ function Experts() {
                   y: -5,
                   transition: { duration: 0.35, ease: silkyEase },
                 }}
-                className="relative flex flex-row items-start gap-3 rounded-2xl border border-slate-100 bg-white px-3.5 py-4 shadow-xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 sm:gap-4"
+                className="relative flex flex-row items-start gap-3 rounded-2xl border border-slate-100 bg-white px-3.5 py-4 shadow-xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 sm:gap-4 lg:gap-3 xl:gap-4"
               >
                 <span
                   className={`absolute top-3 left-3 z-10 flex h-8 w-8 items-center justify-center rounded-md text-white shadow-xs ${expert.badgeBg}`}
@@ -484,7 +484,7 @@ function Experts() {
                   <Icon name={expert.badgeIcon} className="h-4 w-4" />
                 </span>
 
-                <div className="mt-2 ml-5 flex h-32 w-24 shrink-0 items-center justify-center sm:mt-0 sm:ml-6 sm:h-38 sm:w-30">
+                <div className="mt-2 ml-4 flex h-32 w-24 shrink-0 items-center justify-center sm:mt-0 sm:ml-5 sm:h-36 sm:w-28 lg:ml-4 lg:h-32 lg:w-22 xl:ml-6 xl:h-38 xl:w-30">
                   <img
                     src={expert.avatar}
                     alt={expert.name}
@@ -494,7 +494,7 @@ function Experts() {
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-sm font-bold text-heading sm:text-base">
+                  <h3 className="text-sm font-bold text-heading sm:text-base lg:text-sm xl:text-base">
                     {expert.name}
                   </h3>
                   <p className="mt-0.5 text-[10px] font-semibold text-accent-green">
@@ -505,7 +505,7 @@ function Experts() {
                     {expert.points.map((point) => (
                       <li
                         key={point}
-                        className="flex items-center gap-2 text-sm text-text-gray"
+                        className="flex items-start gap-2 text-xs leading-snug text-text-gray xl:text-sm"
                       >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
@@ -517,13 +517,13 @@ function Experts() {
                           strokeWidth="2"
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          className="h-4 w-4 shrink-0 text-accent-green"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-accent-green"
                           aria-hidden="true"
                         >
                           <path d="M21.801 10A10 10 0 1 1 17 3.335" />
                           <path d="m9 11 3 3L22 4" />
                         </svg>
-                        <span>{point}</span>
+                        <span className="break-words">{point}</span>
                       </li>
                     ))}
                   </ul>
@@ -639,7 +639,7 @@ function Experts() {
                         <path d="M21.801 10A10 10 0 1 1 17 3.335" />
                         <path d="m9 11 3 3L22 4" />
                       </svg>
-                      <span className="text-sm font-medium text-text-gray">
+                      <span className="text-sm font-medium text-text-gray lg:text-[13px] xl:text-sm">
                         {point}
                       </span>
                     </motion.li>
@@ -653,7 +653,7 @@ function Experts() {
                     repeat: Infinity,
                     ease: 'easeInOut',
                   }}
-                  className="pointer-events-none mt-4 ml-auto block h-40 w-full sm:absolute sm:right-0 sm:bottom-0 sm:mt-0 sm:h-[190px] sm:w-[58%] sm:max-w-none"
+                  className="pointer-events-none mt-4 ml-auto block h-40 w-full sm:absolute sm:right-0 sm:bottom-0 sm:mt-0 sm:h-[190px] sm:w-[58%] sm:max-w-none lg:h-[148px] lg:w-[46%] xl:h-[190px] xl:w-[58%]"
                 >
                   <SvgaPlayer
                     src={EXPERTS_TRUST.illustration}
@@ -716,24 +716,24 @@ function Experts() {
                 className="pointer-events-none absolute -top-12 -right-8 h-52 w-52 rounded-full bg-white/[0.03]"
                 aria-hidden="true"
               />
-              <div className="relative z-10 grid grid-cols-1 items-center gap-5 lg:grid-cols-12">
+              <div className="relative z-10 grid grid-cols-1 items-center gap-5 md:grid-cols-12">
                 <motion.div
                   variants={fadeUp}
                   initial="hidden"
                   whileInView="visible"
                   viewport={viewportConfig}
                   custom={0.08}
-                  className="lg:col-span-5"
+                  className="md:col-span-5"
                 >
-                  <h2 className="text-xl font-extrabold sm:text-2xl">
+                  <h2 className="text-xl font-extrabold sm:text-2xl md:text-lg lg:text-xl xl:text-2xl">
                     {EXPERTS_CTA.title}
                   </h2>
-                  <p className="mt-1 text-sm text-blue-100">
+                  <p className="mt-1 text-sm text-blue-100 md:text-[11px] lg:text-xs xl:text-sm">
                     {EXPERTS_CTA.subtitle}
                   </p>
                 </motion.div>
 
-                <div className="flex justify-start lg:col-span-3 lg:justify-center">
+                <div className="flex justify-start md:col-span-3 md:justify-center">
                   <motion.div
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.97 }}
@@ -741,22 +741,22 @@ function Experts() {
                   >
                     <Link
                       to="/contact"
-                      className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-blue-600 shadow-sm transition-colors duration-250 hover:bg-blue-50"
+                      className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-blue-600 shadow-sm transition-colors duration-250 hover:bg-blue-50 md:px-3.5 md:text-xs lg:px-5 lg:text-sm"
                     >
                       <span>{EXPERTS_CTA.ctaLabel}</span>
-                      <Icon name="arrowRight" className="h-4 w-4" />
+                      <Icon name="arrowRight" className="h-4 w-4 shrink-0" />
                     </Link>
                   </motion.div>
                 </div>
 
-                <div className="flex items-center justify-between gap-4 lg:col-span-4">
-                  <div className="flex items-center gap-4">
+                <div className="flex items-center justify-between gap-4 md:col-span-4 md:gap-2 lg:gap-4">
+                  <div className="flex items-center gap-4 md:gap-2.5 lg:gap-4">
                     <span
-                      className="hidden h-10 w-px bg-white/25 lg:block"
+                      className="hidden h-10 w-px bg-white/25 md:block"
                       aria-hidden="true"
                     />
 
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-white/10">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/35 bg-white/10 md:h-9 md:w-9 lg:h-10 lg:w-10">
                       <span className="text-lg leading-none" aria-hidden="true">
                         ☎
                       </span>
@@ -766,7 +766,7 @@ function Experts() {
                       <p className="text-xs text-blue-100">Call Us Now</p>
                       <a
                         href="tel:+917705015444"
-                        className="text-base font-extrabold text-white hover:underline"
+                        className="whitespace-nowrap text-base font-extrabold text-white hover:underline md:text-sm lg:text-base"
                       >
                         {EXPERTS_CTA.phone}
                       </a>
@@ -781,7 +781,7 @@ function Experts() {
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
-                    className="h-14 w-14 shrink-0 overflow-hidden"
+                    className="h-14 w-14 shrink-0 overflow-hidden md:h-11 md:w-11 lg:h-14 lg:w-14"
                   >
                     <SvgaPlayer
                       src={EXPERTS_CTA.targetImage}

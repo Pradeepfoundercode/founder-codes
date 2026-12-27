@@ -182,8 +182,8 @@ function Portfolio() {
                   <motion.div
                     key={stat.id}
                     variants={smoothCard}
-                    className={`flex items-center gap-3 ${
-                      index === 0 ? 'sm:pr-5' : 'sm:px-5'
+                    className={`flex items-center gap-3 lg:gap-2 xl:gap-3 ${
+                      index === 0 ? 'sm:pr-5 lg:pr-2.5 xl:pr-5' : 'sm:px-5 lg:px-2.5 xl:px-5'
                     }`}
                   >
                     <img
@@ -192,10 +192,10 @@ function Portfolio() {
                       className="h-[21px] w-[21px] shrink-0 object-contain"
                     />
                     <div>
-                      <p className="text-lg leading-tight font-extrabold text-heading">
+                      <p className="text-lg leading-tight font-extrabold text-heading lg:text-base xl:text-lg">
                         <AnimatedStatValue value={stat.value} />
                       </p>
-                      <p className="text-xs font-medium whitespace-nowrap text-brand-muted">
+                      <p className="text-xs font-medium whitespace-nowrap text-brand-muted lg:text-[10.5px] xl:text-xs">
                         {stat.label}
                       </p>
                     </div>
@@ -294,7 +294,7 @@ function Portfolio() {
 
           <div
             key={activeCategory}
-            className="mt-7 grid grid-cols-1 items-start gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
+            className="mt-7 grid grid-cols-1 items-start gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5 xl:gap-6"
           >
             {filteredProjects.map((project, index) => (
               <ProjectCard
@@ -352,7 +352,7 @@ function Portfolio() {
                 );
               }}
               aria-label="Previous testimonials"
-              className="absolute top-1/2 -left-4 z-10 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-md transition hover:border-blue-600 hover:text-blue-600 md:flex"
+              className="absolute top-1/2 -left-4 z-10 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-md transition hover:border-blue-600 hover:text-blue-600 md:left-0 md:flex lg:-left-2 xl:-left-4"
             >
               <svg
                 className="h-4 w-4"
@@ -458,19 +458,19 @@ function Portfolio() {
                   return (
                     <div
                       key={item.id}
-                      className="w-full shrink-0 px-3 md:w-1/3"
+                      className="w-full shrink-0 px-3 md:w-1/3 md:px-2 lg:px-2.5 xl:px-3"
                     >
-                      <article className="flex flex-col justify-between rounded-xl border border-slate-100 bg-white p-5 shadow-sm transition-shadow hover:shadow-md hover:shadow-blue-100">
-                        <div className="flex items-start gap-4">
+                      <article className="flex flex-col justify-between rounded-xl border border-slate-100 bg-white p-5 shadow-sm transition-shadow hover:shadow-md hover:shadow-blue-100 md:p-3.5 lg:p-4 xl:p-5">
+                        <div className="flex items-start gap-4 md:gap-2.5 lg:gap-3 xl:gap-4">
                           <img
                             src={item.avatar}
                             alt={item.name}
-                            className="h-14 w-14 shrink-0 rounded-full object-cover"
+                            className="h-14 w-14 shrink-0 rounded-full object-cover md:h-10 md:w-10 lg:h-12 lg:w-12 xl:h-14 xl:w-14"
                             loading="lazy"
                           />
                           <div className="min-w-0">
                             <p
-                              className={`text-sm leading-relaxed text-text-gray italic ${
+                              className={`text-sm leading-relaxed text-text-gray italic md:text-xs lg:text-[13px] xl:text-sm ${
                                 isExpanded ? '' : 'line-clamp-4'
                               }`}
                             >
@@ -539,7 +539,7 @@ function Portfolio() {
                 );
               }}
               aria-label="Next testimonials"
-              className="absolute top-1/2 -right-4 z-10 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-md transition hover:border-blue-600 hover:text-blue-600 md:flex"
+              className="absolute top-1/2 -right-4 z-10 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-md transition hover:border-blue-600 hover:text-blue-600 md:right-0 md:flex lg:-right-2 xl:-right-4"
             >
               <svg
                 className="h-4 w-4"
@@ -585,7 +585,7 @@ function Portfolio() {
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={viewportConfig}
       transition={{ duration: 1.15, ease: silkyEase }}
-      className="flex flex-col items-center justify-between gap-6 rounded-2xl border border-blue-100/70 bg-[#eef4ff] px-6 py-5 shadow-2xs sm:px-10 lg:flex-row"
+      className="flex flex-col items-center justify-between gap-6 rounded-2xl border border-blue-100/70 bg-[#eef4ff] px-6 py-5 shadow-2xs sm:px-10 md:flex-row md:gap-4 md:px-6 lg:gap-6 lg:px-8 xl:px-10"
     >
 
       {/* Left Side - SVGA */}
@@ -598,9 +598,9 @@ function Portfolio() {
           delay: 0.12,
           ease: silkyEase,
         }}
-        className="hidden shrink-0 lg:block"
+        className="hidden shrink-0 md:block"
       >
-        <div className="relative h-32 w-32 overflow-hidden sm:h-36 sm:w-36 lg:ml-5">
+        <div className="relative h-32 w-32 overflow-hidden sm:h-36 sm:w-36 md:h-24 md:w-24 lg:ml-5 lg:h-32 lg:w-32 xl:h-36 xl:w-36">
           <SvgaPlayer
             src={PORTFOLIO_CTA.leftImage}
             className="h-full w-full"
@@ -615,14 +615,14 @@ function Portfolio() {
         whileInView="visible"
         viewport={viewportConfig}
         custom={0.12}
-        className="text-center lg:text-left"
+        className="text-center md:text-left"
       >
-        <h2 className="text-2xl font-bold text-[#111827] sm:text-[28px]">
+        <h2 className="text-2xl font-bold text-[#111827] sm:text-[28px] md:text-lg lg:text-[21px] lg:whitespace-nowrap xl:text-[28px]">
           Have a <span className="text-accent-green">Project</span> in
           Mind?
         </h2>
 
-        <p className="mt-1.5 text-sm text-text-gray sm:text-[15px]">
+        <p className="mt-1.5 text-sm text-text-gray sm:text-[15px] md:text-xs lg:text-sm xl:text-[15px]">
           Let&apos;s build something extraordinary together!
         </p>
       </motion.div>
@@ -633,7 +633,7 @@ function Portfolio() {
         whileInView="visible"
         viewport={viewportConfig}
         custom={0.18}
-        className="flex flex-col items-center lg:-translate-x-4 lg:items-start"
+        className="flex flex-col items-center md:items-start xl:-translate-x-4"
       >
         <motion.div
           whileHover={{ y: -1 }}
@@ -642,14 +642,14 @@ function Portfolio() {
         >
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 rounded-lg bg-btn-bg px-7 py-3 text-[15px] font-semibold text-white shadow-sm transition-colors duration-250 hover:bg-blue-700"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-btn-bg px-7 py-3 text-[15px] font-semibold text-white shadow-sm transition-colors duration-250 hover:bg-blue-700 md:px-4 md:py-2.5 md:text-xs lg:px-6 lg:text-sm xl:px-7 xl:py-3 xl:text-[15px]"
           >
             <span>Book Free Consultation</span>
             <Icon name="arrowRight" className="h-4 w-4" />
           </Link>
         </motion.div>
 
-        <div className="mt-3 space-y-1.5 text-sm text-[#374151]">
+        <div className="mt-3 space-y-1.5 text-sm text-[#374151] md:text-xs lg:text-[13px] xl:text-sm">
           <a
             href="tel:+917705015444"
             className="flex items-center gap-2 hover:text-[#2563EB]"
@@ -684,11 +684,11 @@ function Portfolio() {
           delay: 0.16,
           ease: silkyEase,
         }}
-        className="hidden shrink-0 lg:block"
+        className="hidden shrink-0 md:block"
       >
         <SvgaPlayer
           src={rocketSvga}
-          className="h-[136px] w-[180px]"
+          className="h-[136px] w-[180px] md:h-[96px] md:w-[110px] lg:h-[120px] lg:w-[150px] xl:h-[136px] xl:w-[180px]"
         />
       </motion.div>
 

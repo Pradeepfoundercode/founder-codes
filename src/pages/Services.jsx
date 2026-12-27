@@ -368,7 +368,7 @@ function Services() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportConfig}
-            className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3"
+            className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-4 lg:gap-6"
           >
             {[
               {
@@ -393,7 +393,7 @@ function Services() {
               <motion.div key={item.to} variants={smoothCard}>
                 <Link
                   to={item.to}
-                  className="group flex h-full flex-col justify-between rounded-2xl border border-slate-100 bg-white p-7 shadow-[0_6px_24px_rgba(15,23,42,0.04)] transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-100/70"
+                  className="group flex h-full flex-col justify-between rounded-2xl border border-slate-100 bg-white p-7 shadow-[0_6px_24px_rgba(15,23,42,0.04)] transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-100/70 md:p-5 lg:p-6 xl:p-7"
                 >
                   <div>
                     <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-2xl">
@@ -440,7 +440,7 @@ function Services() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportConfig}
-            className="mt-[14px] grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6"
+            className="mt-[14px] grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6"
           >
             {SERVICES_WHY_CHOOSE.map((item) => (
               <motion.div
@@ -531,7 +531,7 @@ function Services() {
                 imageLoading="eager"
                 to="/portfolio"
                 variants={smoothCard}
-                className="w-full shrink-0 sm:w-[calc((100%-12px)/2)] md:w-[calc((100%-24px)/3)] lg:w-[calc((100%-48px)/5)]"
+                className="w-full shrink-0 sm:w-[calc((100%-12px)/2)] md:w-[calc((100%-24px)/3)] lg:w-[calc((100%-42px)/4)] xl:w-[calc((100%-48px)/5)]"
               />
             ))}
           </motion.div>

@@ -369,7 +369,7 @@ function Home() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportConfig}
-            className="grid grid-cols-2 gap-2 sm:gap-7 lg:grid-cols-4"
+            className="grid grid-cols-2 gap-2 sm:gap-5 md:grid-cols-4 lg:gap-4 xl:gap-7"
           >
             {STATS_DATA.map((stat) => (
               <motion.div
@@ -379,16 +379,16 @@ function Home() {
                   y: -4,
                   transition: { duration: 0.35, ease: silkyEase },
                 }}
-                className="flex min-h-[76px] items-center gap-2 rounded-xl border border-slate-200/70 bg-white px-2.5 py-3 shadow-[0_8px_28px_rgba(15,23,42,0.06)] transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 sm:min-h-0 sm:gap-4 sm:px-5 sm:py-4"
+                className="flex min-h-[76px] items-center gap-2 rounded-xl border border-slate-200/70 bg-white px-2.5 py-3 shadow-[0_8px_28px_rgba(15,23,42,0.06)] transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 sm:min-h-0 sm:gap-3 sm:px-3.5 sm:py-3.5 md:gap-2 md:px-2.5 md:py-3 lg:gap-3 lg:px-3.5 lg:py-3.5 xl:gap-4 xl:px-5 xl:py-4"
               >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 sm:h-14 sm:w-14">
-                  <Icon name={stat.icon} className="h-4.5 w-4.5 sm:h-7 sm:w-7" />
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 sm:h-11 sm:w-11 md:h-9 md:w-9 lg:h-11 lg:w-11 xl:h-14 xl:w-14">
+                  <Icon name={stat.icon} className="h-4.5 w-4.5 sm:h-5.5 sm:w-5.5 md:h-4.5 md:w-4.5 lg:h-5.5 lg:w-5.5 xl:h-7 xl:w-7" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+                  <p className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl md:text-lg lg:text-xl xl:text-2xl">
                     <AnimatedStatValue value={stat.value} />
                   </p>
-                  <p className="text-[11.5px] font-medium leading-tight text-brand-muted sm:text-sm">
+                  <p className="text-[11.5px] font-medium leading-tight text-brand-muted sm:text-xs md:text-[10.5px] lg:text-xs xl:text-sm">
                     {stat.label}
                   </p>
                 </div>
@@ -420,7 +420,7 @@ function Home() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: false, amount: 0.02 }}
-            className="mt-2.5 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6"
+            className="mt-2.5 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6"
           >
             {SERVICES_DATA.map((service) => (
               <motion.article
@@ -534,7 +534,7 @@ function Home() {
     imageLoading="eager"
     to="/portfolio"
     variants={smoothCard}
-    className="w-full shrink-0 snap-start sm:w-[calc((100%-12px)/2)] md:w-[calc((100%-24px)/3)] lg:w-[calc((100%-48px)/5)]"
+    className="w-full shrink-0 snap-start sm:w-[calc((100%-12px)/2)] md:w-[calc((100%-24px)/3)] lg:w-[calc((100%-42px)/4)] xl:w-[calc((100%-48px)/5)]"
   />
 ))}
 
@@ -680,7 +680,7 @@ function Home() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportConfig}
-            className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-4 lg:grid-cols-8"
+            className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-4 lg:grid-cols-4 xl:grid-cols-8"
           >
             {INDUSTRIES_DATA.map((industry) => (
               <motion.div
@@ -733,7 +733,7 @@ function Home() {
       initial="hidden"
       whileInView="visible"
       viewport={viewportConfig}
-      className="mt-3.5 flex items-start gap-4 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-4 lg:gap-[20.5px] lg:overflow-visible lg:pb-0"
+      className="mt-3.5 flex items-start gap-4 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-2 lg:gap-[20.5px] lg:overflow-visible lg:pb-0 xl:grid-cols-4"
     >
       {TESTIMONIALS_DATA.map((item) => {
         const isExpanded = !!expandedTestimonials[item.id];
@@ -817,9 +817,9 @@ function Home() {
 
       <section id="life" className="bg-slate-50/70 pt-5 pb-2 lg:pt-6 lg:pb-2">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-4 lg:gap-8 xl:gap-10">
             
-<div className="lg:col-span-5">
+<div className="md:col-span-5">
   <motion.div
     variants={fadeUp}
     initial="hidden"
@@ -830,7 +830,7 @@ function Home() {
       LIFE AT FOUNDER CODE
     </span>
 
-    <h2 className="mt-3 mb-4 text-2xl font-semibold text-heading md:text-sm lg:text-xl">
+    <h2 className="mt-3 mb-4 text-2xl font-semibold text-heading md:text-base lg:text-xl">
       We build products and create amazing memories
     </h2>
   </motion.div>
@@ -845,7 +845,7 @@ function Home() {
     {/* First Large Image */}
     <motion.div
       variants={smoothCard}
-      className="col-span-1 row-span-2 h-[145px] overflow-hidden rounded-xl sm:h-[178px]"
+      className="col-span-1 row-span-2 h-[145px] overflow-hidden rounded-xl sm:h-[178px] md:h-[148px] lg:h-[178px]"
     >
       <img
         src={GALLERY_IMAGES[0].src}
@@ -859,7 +859,7 @@ function Home() {
     <div className="col-span-1 flex flex-col gap-2">
       <motion.div
         variants={smoothCard}
-        className="h-[70px] overflow-hidden rounded-xl sm:h-[84px]"
+        className="h-[70px] overflow-hidden rounded-xl sm:h-[84px] md:h-[70px] lg:h-[84px]"
       >
         <img
           src={GALLERY_IMAGES[1].src}
@@ -871,7 +871,7 @@ function Home() {
 
       <motion.div
         variants={smoothCard}
-        className="h-[70px] overflow-hidden rounded-xl sm:h-[84px]"
+        className="h-[70px] overflow-hidden rounded-xl sm:h-[84px] md:h-[70px] lg:h-[84px]"
       >
         <img
           src={GALLERY_IMAGES[2].src}
@@ -886,7 +886,7 @@ function Home() {
     <div className="col-span-1 flex flex-col gap-2">
       <motion.div
         variants={smoothCard}
-        className="h-[50px] overflow-hidden rounded-xl sm:h-[58px]"
+        className="h-[50px] overflow-hidden rounded-xl sm:h-[58px] md:h-[48px] lg:h-[58px]"
       >
         <img
           src={GALLERY_IMAGES[3].src}
@@ -898,7 +898,7 @@ function Home() {
 
       <motion.div
         variants={smoothCard}
-        className="h-[50px] overflow-hidden rounded-xl sm:h-[58px]"
+        className="h-[50px] overflow-hidden rounded-xl sm:h-[58px] md:h-[48px] lg:h-[58px]"
       >
         <img
           src={GALLERY_IMAGES[4].src}
@@ -914,7 +914,7 @@ function Home() {
       >
         <Link
           to="/gallery"
-          className="flex h-9 items-center justify-center gap-1 rounded-xl bg-brand-badge px-2 text-[10px] leading-[1.1] font-semibold text-blue-600 transition-colors hover:bg-blue-100 sm:h-11 sm:text-[11px]"
+          className="flex h-9 items-center justify-center gap-1 rounded-xl bg-brand-badge px-2 text-[10px] leading-[1.1] font-semibold text-blue-600 transition-colors hover:bg-blue-100 sm:h-11 sm:text-[11px] md:h-9 md:px-1 md:text-[9px] lg:h-11 lg:px-2 lg:text-[11px]"
         >
           <span>View More Photos</span>
           <Icon name="arrowRight" className="h-3 w-3 shrink-0" />
@@ -925,7 +925,7 @@ function Home() {
 </div>
 
 
-            <div id="leadership" className="lg:col-span-7">
+            <div id="leadership" className="md:col-span-7">
               <motion.span
                 variants={fadeUp}
                 initial="hidden"
@@ -941,7 +941,7 @@ function Home() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={viewportConfig}
-                className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4"
+                className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 md:gap-1.5 lg:gap-2.5 xl:gap-4"
               >
                 {LEADERSHIP_TEAM.map((member) => (
                   <motion.article
@@ -951,19 +951,19 @@ function Home() {
                       y: -5,
                       transition: { duration: 0.35, ease: silkyEase },
                     }}
-                    className="flex min-h-[240px] flex-col items-center justify-center rounded-2xl border border-slate-100 bg-white px-4 py-5 text-center shadow-xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100"
+                    className="flex min-h-[240px] flex-col items-center justify-center rounded-2xl border border-slate-100 bg-white px-4 py-5 text-center shadow-xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 md:min-h-[195px] md:px-1 md:py-3 lg:min-h-[210px] lg:px-2 lg:py-4 xl:min-h-[240px] xl:px-4 xl:py-5"
                   >
                     <ImagePlaceholder
                       src={member.avatar}
                       alt={member.name}
                       label="Photo"
-                      className="h-26 w-26 rounded-full"
-                      imgClassName="h-26 w-26 rounded-full object-cover"
+                      className="h-26 w-26 rounded-full md:h-14 md:w-14 lg:h-18 lg:w-18 xl:h-26 xl:w-26"
+                      imgClassName="h-26 w-26 rounded-full object-cover md:h-14 md:w-14 lg:h-18 lg:w-18 xl:h-26 xl:w-26"
                     />
-                    <h3 className="mt-4 text-sm font-bold text-heading">
+                    <h3 className="mt-4 text-sm font-bold text-heading md:mt-2.5 md:text-[10.5px] lg:mt-3 lg:text-xs xl:mt-4 xl:text-sm">
                       {member.name}
                     </h3>
-                    <p className="mt-0.5 text-xs text-brand-muted">
+                    <p className="mt-0.5 text-xs text-brand-muted md:text-[9px] lg:text-[10.5px] xl:text-xs">
                       {member.role}
                     </p>
 

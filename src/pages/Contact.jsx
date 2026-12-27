@@ -156,9 +156,9 @@ function Contact() {
       {/* Hero + Send Us a Message Form */}
       <section className="bg-gradient-to-b from-slate-50/60 to-white pt-3 pb-12 lg:pt-4 lg:pb-14">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[33px]">
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-12 md:gap-6 lg:gap-8">
             {/* Left Info */}
-            <div className="lg:col-span-6">
+            <div className="md:col-span-5 lg:col-span-6">
               <motion.h1
                 variants={fadeUp}
                 initial="hidden"
@@ -186,7 +186,7 @@ function Contact() {
                 variants={staggerContainer}
                 initial="hidden"
                 animate="visible"
-                className="mt-8 grid max-w-lg grid-cols-1 gap-5 sm:grid-cols-2"
+                className="mt-8 grid max-w-lg grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2"
               >
                 {CONTACT_HERO.quickInfo.map((info) => (
                   <motion.div
@@ -300,7 +300,7 @@ function Contact() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.15, ease: smoothEase }}
-              className="lg:col-span-6 lg:-mt-12"
+              className="md:col-span-7 md:-mt-6 lg:col-span-6 lg:-mt-12"
             >
               <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-md sm:p-7">
                 <h2 className="text-lg font-bold text-heading">
@@ -438,7 +438,7 @@ function Contact() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportConfig}
-            className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-3"
+            className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-4 lg:gap-6"
           >
             {HELP_CHANNELS.map((ch) => (
               <motion.a
@@ -455,7 +455,7 @@ function Contact() {
                     ? 'noopener noreferrer'
                     : undefined
                 }
-                className="flex flex-col items-center rounded-2xl border border-slate-100 bg-white px-6 py-7 text-center shadow-[0_2px_10px_rgba(15,23,42,0.06)] transition hover:-translate-y-0.5 hover:shadow-md hover:shadow-blue-100"
+                className="flex flex-col items-center rounded-2xl border border-slate-100 bg-white px-6 py-7 text-center shadow-[0_2px_10px_rgba(15,23,42,0.06)] transition hover:-translate-y-0.5 hover:shadow-md hover:shadow-blue-100 md:px-4 md:py-5 lg:px-6 lg:py-7"
               >
                 <span className={ch.iconColor}>
                   <Icon name={ch.icon} className="h-10 w-10" />
@@ -497,14 +497,14 @@ function Contact() {
             </p>
           </motion.div>
 
-          <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+          <div className="mt-8 grid grid-cols-1 items-start gap-8 md:grid-cols-12 md:gap-6 lg:gap-8">
             {/* Left Office Cards */}
             <motion.div
               variants={staggerContainer}
               initial="hidden"
               whileInView="visible"
               viewport={viewportConfig}
-              className="space-y-4 lg:col-span-4"
+              className="space-y-4 md:col-span-5 lg:col-span-4"
             >
               {OFFICE_LOCATIONS.map((loc) => (
                 <motion.article
@@ -553,13 +553,13 @@ function Contact() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={viewportConfig}
               transition={{ duration: 0.75, ease: smoothEase }}
-              className="lg:col-span-8"
+              className="md:col-span-7 lg:col-span-8"
             >
               <div className="overflow-hidden rounded-2xl border border-slate-100 shadow-sm">
                 <img
                   src={OFFICE_MAP_IMAGE}
                   alt="FounderCode Office Locations in Lucknow and Noida"
-                  className="h-full w-full object-fill lg:h-[380px]"
+                  className="h-full w-full object-fill md:h-[320px] lg:h-[380px]"
                 />
               </div>
             </motion.div>
@@ -593,10 +593,10 @@ function Contact() {
               viewport={viewportConfig}
               className="lg:col-span-4"
             >
-              <h2 className="text-2xl font-bold text-heading sm:text-[28px]">
+              <h2 className="text-2xl font-bold text-heading sm:text-[28px] lg:text-2xl xl:text-[28px]">
                 Why Contact Founder Code?
               </h2>
-              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-2.5 xl:gap-3">
                 {WHY_CONTACT_POINTS.map((point) => (
                   <div key={point} className="flex items-center gap-2.5">
                     <svg
@@ -615,7 +615,7 @@ function Contact() {
                       <path d="M21.801 10A10 10 0 1 1 17 3.335" />
                       <path d="m9 11 3 3L22 4" />
                     </svg>
-                    <span className="text-xs font-medium text-text-gray sm:text-sm">
+                    <span className="text-xs font-medium text-text-gray sm:text-sm lg:text-xs xl:text-sm">
                       {point}
                     </span>
                   </div>
@@ -661,30 +661,30 @@ function Contact() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportConfig}
-            className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-emerald-500 px-6 py-7 text-white shadow-lg sm:px-10"
+            className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-emerald-500 px-6 py-7 text-white shadow-lg sm:px-10 md:px-5 md:py-5 lg:px-7 lg:py-6 xl:px-10 xl:py-7"
           >
-            <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-              <div className="flex items-center gap-4">
+            <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center md:gap-3 lg:flex-row lg:items-center lg:gap-4 xl:gap-6">
+              <div className="flex min-w-0 flex-1 items-center gap-4 md:gap-2.5 lg:gap-3 xl:gap-4">
                 <img
                   src={contactMail}
                   alt="Newsletter mail"
-                  className="h-14 w-14 shrink-0 object-contain"
+                  className="h-14 w-14 shrink-0 object-contain md:h-10 md:w-10 lg:h-12 lg:w-12 xl:h-14 xl:w-14"
                 />
-                <div>
-                  <h2 className="text-lg font-extrabold sm:text-xl">
+                <div className="min-w-0">
+                  <h2 className="text-lg font-extrabold sm:text-xl md:text-base lg:text-lg xl:text-xl">
                     Stay Updated with Founder Code
                   </h2>
-                  <p className="mt-0.5 text-xs text-blue-50 sm:text-sm">
+                  <p className="mt-0.5 text-xs text-blue-50 sm:text-sm md:text-[11px] lg:text-xs xl:text-sm">
                     Subscribe to get the latest updates on our services, blogs,
                     and technology trends.
                   </p>
                 </div>
               </div>
 
-              <div className="flex w-full items-center gap-5 lg:w-auto">
+              <div className="flex w-full shrink-0 items-center gap-5 md:w-auto md:gap-2.5 lg:w-auto lg:gap-4 xl:gap-5">
                 <form
                   onSubmit={handleNewsletter}
-                  className="flex w-full max-w-md items-center rounded-xl bg-white p-1.5 shadow-sm lg:w-[420px]"
+                  className="flex w-full max-w-md items-center rounded-xl bg-white p-1.5 shadow-sm md:w-[235px] lg:w-[320px] xl:w-[420px]"
                 >
                   <input
                     type="email"
@@ -693,11 +693,11 @@ function Contact() {
                     onChange={(e) => setNewsletterEmail(e.target.value)}
                     placeholder="Enter your email"
                     aria-label="Email address for newsletter"
-                    className="w-full bg-transparent px-3.5 text-xs text-heading placeholder-slate-400 focus:outline-none sm:text-sm"
+                    className="w-full min-w-0 bg-transparent px-3.5 text-xs text-heading placeholder-slate-400 focus:outline-none sm:text-sm md:px-2.5 md:text-xs lg:px-3.5 lg:text-sm"
                   />
                   <button
                     type="submit"
-                    className="shrink-0 cursor-pointer rounded-lg bg-accent-green px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-emerald-600 sm:text-sm"
+                    className="shrink-0 cursor-pointer rounded-lg bg-accent-green px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-emerald-600 sm:text-sm md:px-3 md:py-2 md:text-xs lg:px-4 lg:py-2.5 lg:text-sm xl:px-5"
                   >
                     {subscribed ? 'Subscribed' : 'Subscribe'}
                   </button>
@@ -705,7 +705,7 @@ function Contact() {
 
                 <SvgaPlayer
   src={contactTely}
-  className="hidden h-16 w-56 shrink-0 object-fill sm:block"
+  className="hidden h-16 w-56 shrink-0 object-fill sm:block md:h-10 md:w-20 lg:h-14 lg:w-36 xl:h-16 xl:w-56"
 />
               </div>
             </div>

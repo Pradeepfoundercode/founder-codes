@@ -177,7 +177,7 @@ function Footer() {
           initial="hidden"
           whileInView="visible"
           viewport={viewportConfig}
-          className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5"
+          className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5 xl:gap-8"
         >
           <motion.div variants={footerColumn}>
             <img
@@ -188,7 +188,7 @@ function Footer() {
             <p className="mt-4 text-sm leading-relaxed text-gray-700">
               {brand.description}
             </p>
-            <div className="mt-4 flex items-center gap-2.5">
+            <div className="mt-4 flex flex-wrap items-center gap-2.5 lg:gap-1.5 xl:gap-2.5">
               {SOCIAL_LINKS.map((item) => (
                 <motion.a
                   key={item.name}
@@ -202,7 +202,7 @@ function Footer() {
                   aria-label={item.name}
                   whileTap={{ scale: 0.94 }}
                   transition={{ duration: 0.22, ease: silkyEase }}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-btn-bg bg-white text-slate-900 transition-colors duration-300 hover:bg-btn-bg hover:text-white"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-btn-bg bg-white text-slate-900 transition-colors duration-300 hover:bg-btn-bg hover:text-white lg:h-7.5 lg:w-7.5 xl:h-9 xl:w-9"
                 >
                   {item.icon}
                 </motion.a>

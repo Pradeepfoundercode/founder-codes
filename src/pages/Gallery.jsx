@@ -190,6 +190,8 @@ function Gallery() {
   const [selectedPhoto, setSelectedPhoto] = useState(null);
 
   const { data: galleryPhotos = [] } = useGalleryPhotos(selectedCategory);
+  const { data: allGalleryPhotos = [] } = useGalleryPhotos('All Photos');
+  const heroPhotos = allGalleryPhotos.slice(0, 3);
 
   const visiblePhotos = showAll
     ? galleryPhotos
@@ -216,8 +218,8 @@ function Gallery() {
 
       <section className="bg-gradient-to-b from-slate-50/60 to-white pt-3 pb-6 lg:pt-4 lg:pb-8">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[33px]">
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6 lg:pt-3">
+          <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-12">
+            <div className="md:col-span-6 lg:pt-3">
               <motion.h1
                 variants={fadeUp}
                 initial="hidden"
@@ -244,44 +246,50 @@ function Gallery() {
   initial="hidden"
   animate="visible"
   custom={0.1}
-  className="hidden justify-center lg:col-span-6 lg:-mt-16 lg:flex lg:justify-end"
+  className="hidden justify-center md:col-span-6 md:-mt-14 md:flex md:justify-end lg:-mt-16"
 >
   <div
     key={collageKey}
-    className="relative aspect-[530/356] w-full max-w-[400px]"
+    className="relative aspect-[530/356] w-full max-w-[400px] md:max-w-[330px] lg:max-w-[400px]"
   >
     {/* Top-right card (pehle aata hai) */}
-    <motion.img
-      variants={collageCard}
-      initial="hidden"
-      animate="visible"
-      custom={{ delay: 0.2, rotate: 3 }}
-      src={GALLERY_HERO.collageImages[2]}
-      alt="FounderCode gallery highlight"
-      className="absolute top-0 left-[52.5%] z-0 h-[56%] w-[50%] rounded-lg border-2 border-white object-cover shadow-md"
-    />
+    {heroPhotos[2]?.src ? (
+      <motion.img
+        variants={collageCard}
+        initial="hidden"
+        animate="visible"
+        custom={{ delay: 0.2, rotate: 3 }}
+        src={heroPhotos[2].src}
+        alt={heroPhotos[2].alt || 'FounderCode gallery highlight'}
+        className="absolute top-0 left-[52.5%] z-0 h-[56%] w-[50%] rounded-lg border-2 border-white object-cover shadow-md"
+      />
+    ) : null}
 
     {/* Middle card (dusra) */}
-    <motion.img
-      variants={collageCard}
-      initial="hidden"
-      animate="visible"
-      custom={{ delay: 0.65, rotate: -0.5 }}
-      src={GALLERY_HERO.collageImages[1]}
-      alt="FounderCode team celebration"
-      className="absolute top-[20.5%] left-[31.7%] z-10 h-[57.6%] w-[52.6%] rounded-lg border-2 border-white object-cover shadow-lg"
-    />
+    {heroPhotos[1]?.src ? (
+      <motion.img
+        variants={collageCard}
+        initial="hidden"
+        animate="visible"
+        custom={{ delay: 0.65, rotate: -0.5 }}
+        src={heroPhotos[1].src}
+        alt={heroPhotos[1].alt || 'FounderCode team celebration'}
+        className="absolute top-[20.5%] left-[31.7%] z-10 h-[57.6%] w-[52.6%] rounded-lg border-2 border-white object-cover shadow-lg"
+      />
+    ) : null}
 
     {/* Bottom-left card (teesra) */}
-    <motion.img
-      variants={collageCard}
-      initial="hidden"
-      animate="visible"
-      custom={{ delay: 1.1, rotate: 3 }}
-      src={GALLERY_HERO.collageImages[0]}
-      alt="FounderCode team group"
-      className="absolute top-[50.8%] left-0 z-20 h-[49%] w-[45%] rounded-lg border-2 border-white object-cover shadow-lg"
-    />
+    {heroPhotos[0]?.src ? (
+      <motion.img
+        variants={collageCard}
+        initial="hidden"
+        animate="visible"
+        custom={{ delay: 1.1, rotate: 3 }}
+        src={heroPhotos[0].src}
+        alt={heroPhotos[0].alt || 'FounderCode team group'}
+        className="absolute top-[48%] left-0 z-20 h-[54%] w-[50%] rounded-lg border-2 border-white object-cover shadow-lg"
+      />
+    ) : null}
 
     {/* Center blue icon circle (click karke replay) */}
     <motion.button

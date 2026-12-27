@@ -234,7 +234,7 @@ function About() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportConfig}
-            className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5"
+            className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4 md:grid-cols-5 md:gap-2.5 lg:gap-3 xl:gap-4"
           >
             {ABOUT_STATS.map((stat) => (
               <motion.div
@@ -244,21 +244,21 @@ function About() {
                   y: -4,
                   transition: { duration: 0.35, ease: silkyEase },
                 }}
-                className="flex items-center gap-2 rounded-xl border border-slate-100 bg-white px-2.5 py-2.5 shadow-xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 sm:gap-3.5 sm:px-4 sm:py-4"
+                className="flex items-center gap-2 rounded-xl border border-slate-100 bg-white px-2.5 py-2.5 shadow-xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 sm:gap-3.5 sm:px-4 sm:py-4 md:gap-2 md:px-2.5 md:py-3 lg:gap-2.5 lg:px-3 lg:py-3.5 xl:gap-3.5 xl:px-4 xl:py-4"
               >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-50 sm:h-11 sm:w-11">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-50 sm:h-11 sm:w-11 md:h-9 md:w-9 xl:h-11 xl:w-11">
                   <img
                     src={stat.iconImg}
                     alt={stat.label}
-                    className="h-5 w-5 object-contain sm:h-6 sm:w-6"
+                    className="h-5 w-5 object-contain sm:h-6 sm:w-6 md:h-5 md:w-5 xl:h-6 xl:w-6"
                     loading="lazy"
                   />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-lg font-extrabold tracking-tight text-slate-900">
+                  <p className="text-lg font-extrabold tracking-tight text-slate-900 md:text-base lg:text-lg">
                     <AnimatedStatValue value={stat.value} />
                   </p>
-                  <p className="text-[10.5px] font-medium whitespace-nowrap text-[#6B7280] sm:text-xs">
+                  <p className="text-[10.5px] font-medium whitespace-nowrap text-[#6B7280] sm:text-xs md:text-[10px] lg:text-[11px] xl:text-xs">
                     {stat.label}
                   </p>
                 </div>
@@ -288,7 +288,7 @@ function About() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportConfig}
-            className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5"
+            className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5"
           >
             {ABOUT_VALUES.map((item) => (
               <motion.article
@@ -422,7 +422,7 @@ function About() {
                   initial="hidden"
                   whileInView="visible"
                   viewport={viewportConfig}
-                  className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4"
+                  className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:gap-2.5 xl:gap-4"
                 >
                   {ABOUT_TEAM.map((member) => (
                     <motion.article
@@ -444,11 +444,11 @@ function About() {
                           loading="lazy"
                         />
                       </div>
-                      <div className="px-3 pt-2 pb-3">
-                        <h3 className="text-[14.5px] font-bold text-slate-900">
+                      <div className="px-3 pt-2 pb-3 lg:px-2 xl:px-3">
+                        <h3 className="text-[14.5px] font-bold text-slate-900 lg:text-[13px] xl:text-[14.5px]">
                           {member.name}
                         </h3>
-                        <p className="mt-0.5 text-[12.5px] text-[#6B7280]">
+                        <p className="mt-0.5 text-[12.5px] text-[#6B7280] lg:text-[11px] xl:text-[12.5px]">
                           {member.role}
                         </p>
 
@@ -552,7 +552,7 @@ function About() {
                   ))}
                 </motion.ul>
 
-                <div className="sm:col-span-5 sm:-translate-x-28">
+                <div className="sm:col-span-5 md:-translate-x-6 lg:-translate-x-10 xl:-translate-x-28">
   <motion.div
     variants={fadeRight}
     initial="hidden"

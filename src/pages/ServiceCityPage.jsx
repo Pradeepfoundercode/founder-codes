@@ -387,7 +387,7 @@ function ServiceCityPage() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportConfig}
-            className="mx-auto mt-8 grid max-w-[1366px] grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-5"
+            className="mx-auto mt-8 grid max-w-[1366px] grid-cols-1 gap-7 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 lg:gap-5 xl:grid-cols-5 xl:gap-7"
           >
             {useCases.map((item) => (
               <motion.article
@@ -545,9 +545,9 @@ function ServiceCityPage() {
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={viewportConfig}
             transition={{ duration: 0.8, ease: silkyEase }}
-            className="flex flex-col items-start justify-between gap-5 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-emerald-500 p-5 text-white shadow-lg lg:flex-row lg:items-center lg:gap-5 lg:px-5 lg:py-3.5"
+            className="flex flex-col items-start justify-between gap-5 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-emerald-500 p-5 text-white shadow-lg md:flex-row md:items-center md:gap-4 md:px-5 md:py-3.5 lg:gap-5"
           >
-            <div className="flex items-start gap-4">
+            <div className="flex items-start gap-4 md:items-center md:gap-3 lg:gap-4">
               <motion.div
                 animate={{ y: [0, -4, 0] }}
                 transition={{
@@ -555,7 +555,7 @@ function ServiceCityPage() {
                   repeat: Infinity,
                   ease: 'easeInOut',
                 }}
-                className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur-sm lg:flex"
+                className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur-sm md:flex md:h-12 md:w-12 lg:h-16 lg:w-16"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -567,7 +567,7 @@ function ServiceCityPage() {
                   strokeWidth="1.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="h-12 w-12 text-white/90"
+                  className="h-12 w-12 text-white/90 md:h-8 md:w-8 lg:h-12 lg:w-12"
                   aria-hidden="true"
                 >
                   <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
@@ -578,25 +578,25 @@ function ServiceCityPage() {
                 </svg>
               </motion.div>
               <div>
-                <h2 className="max-w-[580px] text-[19px] font-bold sm:text-[23px]">
+                <h2 className="max-w-[580px] text-[19px] font-bold sm:text-[23px] md:text-lg lg:text-xl xl:text-[23px]">
                   {cta.title}
                 </h2>
-                <p className="mt-1.5 max-w-xl text-[14px] leading-relaxed text-blue-50">
+                <p className="mt-1.5 max-w-xl text-[14px] leading-relaxed text-blue-50 md:text-xs lg:text-[13px] xl:text-[14px]">
                   {cta.subtitle}
                 </p>
               </div>
             </div>
 
-            <div className="flex w-full flex-col items-center gap-3 lg:w-auto lg:shrink-0">
+            <div className="flex w-full flex-col items-center gap-3 md:w-auto md:shrink-0">
               <motion.div
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: 0.25, ease: silkyEase }}
-                className="w-full lg:w-auto"
+                className="w-full md:w-auto"
               >
                 <Link
                   to="/portfolio"
-                  className="inline-flex w-full items-center justify-center rounded-full border border-white/70 px-7 py-2.5 text-[15px] font-semibold text-white transition hover:bg-white/10 lg:w-auto lg:py-2"
+                  className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-white/70 px-7 py-2.5 text-[15px] font-semibold text-white transition hover:bg-white/10 md:w-auto md:px-4 md:py-2 md:text-xs lg:px-6 lg:text-sm xl:px-7 xl:text-[15px]"
                 >
                   {cta.secondaryCta}
                 </Link>
@@ -605,11 +605,11 @@ function ServiceCityPage() {
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: 0.25, ease: silkyEase }}
-                className="w-full lg:w-auto"
+                className="w-full md:w-auto"
               >
                 <Link
                   to="/contact"
-                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-blue-500/40 bg-white px-7 py-2.5 text-[15px] font-semibold text-blue-600 shadow-sm transition hover:bg-blue-50 lg:w-auto lg:py-2"
+                  className="inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-blue-500/40 bg-white px-7 py-2.5 text-[15px] font-semibold text-blue-600 shadow-sm transition hover:bg-blue-50 md:w-auto md:px-4 md:py-2 md:text-xs lg:px-6 lg:text-sm xl:px-7 xl:text-[15px]"
                 >
                   {cta.primaryCta}
                   <Icon name="arrowRight" className="h-4 w-4" />

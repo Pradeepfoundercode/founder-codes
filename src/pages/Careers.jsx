@@ -634,10 +634,10 @@ function Careers() {
               </div>
 
               {/* Right Sidebar */}
-              <aside className="space-y-6 lg:col-span-4">
+              <aside className="space-y-6 md:grid md:grid-cols-12 md:items-start md:gap-6 md:space-y-0 lg:col-span-4 lg:block lg:space-y-6">
 
                 {/* Life at FounderCode */}
-                <div id="life-at-fc">
+                <div id="life-at-fc" className="md:col-span-6 lg:col-span-12">
 
                   <motion.div
                     variants={fadeUp}
@@ -686,7 +686,7 @@ function Careers() {
                   initial="hidden"
                   whileInView="visible"
                   viewport={viewportConfig}
-                  className="rounded-2xl border border-slate-100 bg-slate-50/80 p-6"
+                  className="rounded-2xl border border-slate-100 bg-slate-50/80 p-6 md:col-span-6 lg:col-span-12"
                 >
                   <h2 className="text-lg font-bold text-heading">
                     Our Hiring Process
@@ -764,9 +764,9 @@ function Careers() {
                 duration: 0.7,
                 ease: smoothEase,
               }}
-              className="overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-sky-500 to-emerald-500 px-6 py-4 text-white shadow-lg sm:px-10"
+              className="overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-sky-500 to-emerald-500 px-6 py-4 text-white shadow-lg sm:px-10 md:px-6 lg:px-10"
             >
-              <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+              <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-4 lg:gap-6">
 
                 <motion.div
   animate={{ y: [0, -5, 0] }}
@@ -775,11 +775,11 @@ function Careers() {
     repeat: Infinity,
     ease: 'easeInOut',
   }}
-  className="hidden justify-center lg:col-span-3 lg:flex"
+  className="hidden justify-center md:col-span-3 md:flex"
 >
   <SvgaPlayer
     src={CAREERS_CTA.image}
-    className="h-32 w-auto object-contain"
+    className="h-24 w-auto object-contain lg:h-32"
   />
 </motion.div>
 
@@ -789,18 +789,18 @@ function Careers() {
                   whileInView="visible"
                   viewport={viewportConfig}
                   custom={0.12}
-                  className="text-center lg:col-span-6 lg:text-left"
+                  className="text-center md:col-span-6 md:text-left"
                 >
-                  <h2 className="text-xl font-extrabold sm:text-2xl">
+                  <h2 className="text-xl font-extrabold sm:text-2xl md:text-xl lg:text-2xl">
                     {CAREERS_CTA.title}
                   </h2>
 
-                  <p className="mt-1.5 text-sm text-white/90">
+                  <p className="mt-1.5 text-sm text-white/90 md:text-xs lg:text-sm">
                     {CAREERS_CTA.subtitle}
                   </p>
                 </motion.div>
 
-                <div className="flex justify-center lg:col-span-3 lg:justify-end">
+                <div className="flex justify-center md:col-span-3 md:justify-end">
                   <motion.div
                     variants={cardItem}
                   >
@@ -808,7 +808,7 @@ function Careers() {
                       href="https://mail.google.com/mail/?view=cm&fs=1&to=hr@foundercodes.com&su=Resume%20Submission"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-heading shadow-sm transition hover:bg-slate-50"
+                      className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg bg-white px-5 py-3 text-sm font-semibold text-heading shadow-sm transition hover:bg-slate-50 md:px-3.5 md:py-2.5 md:text-xs lg:px-5 lg:py-3 lg:text-sm"
                     >
                       <span>{CAREERS_CTA.ctaLabel}</span>
 
