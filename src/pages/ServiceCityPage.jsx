@@ -5,7 +5,11 @@ import Breadcrumb from '../components/common/Breadcrumb';
 import Icon from '../components/common/Icon';
 import SEO from '../components/seo/SEO';
 import Achat from './Achat';
-import { parseServiceCitySlug } from '../constants/serviceCityData';
+import NotFound from './NotFound';
+import {
+  isValidServiceCitySlug,
+  parseServiceCitySlug,
+} from '../constants/serviceCityData';
 
 const silkyEase = [0.16, 1, 0.3, 1];
 
@@ -78,7 +82,6 @@ const OFFERING_ICONS = {
 
 function ServiceCityPage() {
   const { slug } = useParams();
-  const pageData = parseServiceCitySlug(slug);
   const [openFaqId, setOpenFaqId] = useState('faq-1');
 
   if (
@@ -89,6 +92,12 @@ function ServiceCityPage() {
   ) {
     return <Achat />;
   }
+
+  if (!isValidServiceCitySlug(slug)) {
+    return <NotFound />;
+  }
+
+  const pageData = parseServiceCitySlug(slug);
 
   const {
     city,

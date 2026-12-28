@@ -15,6 +15,7 @@ import Blockchain from '../pages/Blockchain';
 import ExperienceDesign from '../pages/ExperienceDesign';
 import SeoServices from '../pages/SeoServices';
 import Achat from '../pages/Achat';
+import NotFound from '../pages/NotFound';
 
 export default function AppRoutes() {
   return (
@@ -39,6 +40,7 @@ export default function AppRoutes() {
         />
         <Route path="technology/:slug" element={<TechnologyDetail />} />
         <Route path=":slug" element={<ServiceCityPage />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );

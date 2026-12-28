@@ -1,4 +1,202 @@
+
 {
+  "redirects": [
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about.php",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/services.php",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/careers.php",
+      "destination": "/careers",
+      "permanent": true
+    },
+    {
+      "source": "/contact.php",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/privacy.php",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/software%20development.php",
+      "destination": "/software-development",
+      "permanent": true
+    },
+    {
+      "source": "/web%20development.php",
+      "destination": "/web-development",
+      "permanent": true
+    },
+    {
+      "source": "/mobile%20development.php",
+      "destination": "/mobile-development",
+      "permanent": true
+    },
+    {
+      "source": "/enterprices.php",
+      "destination": "/enterprices",
+      "permanent": true
+    },
+    {
+      "source": "/marketing.php",
+      "destination": "/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/blockchain.php",
+      "destination": "/blockchain",
+      "permanent": true
+    },
+    {
+      "source": "/CRM-development-Company.php",
+      "destination": "/crm-development-company",
+      "permanent": true
+    },
+    {
+      "source": "/CRM-development-company-in-noida.php",
+      "destination": "/crm-development-company-in-noida",
+      "permanent": true
+    },
+    {
+      "source": "/CRM-development-company-in-delhi.php",
+      "destination": "/crm-development-company-in-delhi",
+      "permanent": true
+    },
+    {
+      "source": "/CRM-development-company-in-lucknow.php",
+      "destination": "/crm-development-company-in-lucknow",
+      "permanent": true
+    },
+    {
+      "source": "/Custom-Software-Development-company.php",
+      "destination": "/custom-software-development-company",
+      "permanent": true
+    },
+    {
+      "source": "/Custom-Software-Development-Company-in-Delhi.php",
+      "destination": "/custom-software-development-company-in-delhi",
+      "permanent": true
+    },
+    {
+      "source": "/Custom-Software-Development-company-in-noida.php",
+      "destination": "/custom-software-development-company-in-noida",
+      "permanent": true
+    },
+    {
+      "source": "/Software-Maintenance.php",
+      "destination": "/software-maintenance",
+      "permanent": true
+    },
+    {
+      "source": "/software-maintenance-and-support-in-delhi.php",
+      "destination": "/software-maintenance-and-support-in-delhi",
+      "permanent": true
+    },
+    {
+      "source": "/Softwar-Maintenance-and-Support-in-noida.php",
+      "destination": "/software-maintenance-and-support-in-noida",
+      "permanent": true
+    },
+    {
+      "source": "/LMS-development-company.php",
+      "destination": "/lms-development-company",
+      "permanent": true
+    },
+    {
+      "source": "/LMS-development-company-in-noida.php",
+      "destination": "/lms-development-company-in-noida",
+      "permanent": true
+    },
+    {
+      "source": "/LMS-development-company-in-delhi.php",
+      "destination": "/lms-development-company-in-delhi",
+      "permanent": true
+    },
+    {
+      "source": "/ios-app-development-company-delhi.php",
+      "destination": "/ios-app-development-company-delhi",
+      "permanent": true
+    },
+    {
+      "source": "/web-app-development-company-in-delhi.php",
+      "destination": "/web-app-development-company-in-delhi",
+      "permanent": true
+    },
+    {
+      "source": "/web-app-development-company.php",
+      "destination": "/web-app-development-company",
+      "permanent": true
+    },
+    {
+      "source": "/ios-app-development-company.php",
+      "destination": "/ios-app-development-company",
+      "permanent": true
+    },
+    {
+      "source": "/ios-app-development-company-in-noida.php",
+      "destination": "/ios-app-development-company-in-noida",
+      "permanent": true
+    },
+    {
+      "source": "/ios-app-development-company-in-lucknow.php",
+      "destination": "/ios-app-development-company-in-lucknow",
+      "permanent": true
+    },
+    {
+      "source": "/ERP-Software-Solutions-in-Delhi.php",
+      "destination": "/erp-software-solutions-in-delhi",
+      "permanent": true
+    },
+    {
+      "source": "/ERP-development-company-in-delhi.php",
+      "destination": "/erp-development-company-in-delhi",
+      "permanent": true
+    },
+    {
+      "source": "/ERP-development-company.php",
+      "destination": "/erp-development-company",
+      "permanent": true
+    },
+    {
+      "source": "/e-commerce-website-development-company.php",
+      "destination": "/e-commerce-website-development-company",
+      "permanent": true
+    },
+    {
+      "source": "/E-commerce.website-development-company-in-Delhi.php",
+      "destination": "/e-commerce-website-development-company-in-delhi",
+      "permanent": true
+    },
+    {
+      "source": "/e-commerce-website-development-company-in-noida.php",
+      "destination": "/e-commerce-website-development-company-in-noida",
+      "permanent": true
+    },
+    {
+      "source": "/web-app-development-company-in-noida.php",
+      "destination": "/web-app-development-company-in-noida",
+      "permanent": true
+    },
+    {
+      "source": "/digital%20transformation.php",
+      "destination": "/digital-transformation",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

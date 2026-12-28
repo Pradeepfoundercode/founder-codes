@@ -637,6 +637,22 @@ function resolveCityName(rawCity) {
   return CITY_MAP[normalizedCity] || 'Lucknow';
 }
 
+const VALID_SERVICE_OFFERING_SLUGS = new Set(
+  Object.values(SERVICE_OFFERING_ROUTES).map((route) =>
+    route.replace(/^\/+/, '').toLowerCase()
+  )
+);
+
+export function isValidServiceCitySlug(rawSlug = '') {
+  const normalized = rawSlug.trim().toLowerCase();
+  if (!normalized) return false;
+  if (VALID_SERVICE_OFFERING_SLUGS.has(normalized)) return true;
+
+  return SERVICE_CONFIGS.some((cfg) =>
+    cfg.matchers.some((keyword) => normalized.includes(keyword))
+  );
+}
+
 export function parseServiceCitySlug(rawSlug = '') {
   const normalized = rawSlug.trim().toLowerCase();
   const segments = normalized.split('-').filter(Boolean);

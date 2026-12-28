@@ -3,6 +3,7 @@ import path from 'node:path';
 import { SEO_DATA } from '../src/constants/seoData.js';
 import {
   SERVICE_OFFERING_ROUTES,
+  isValidServiceCitySlug,
   parseServiceCitySlug,
 } from '../src/constants/serviceCityData.js';
 
@@ -87,7 +88,12 @@ const resolveRouteSeo = (rawPath) => {
     return buildAchatSeo(cleanPath);
   }
 
-  if (slug && !slug.includes('/') && !slug.includes('.')) {
+  if (
+    slug &&
+    !slug.includes('/') &&
+    !slug.includes('.') &&
+    isValidServiceCitySlug(slug)
+  ) {
     const parsed = parseServiceCitySlug(slug);
     return {
       title: `Best ${parsed.serviceName} Company in ${parsed.city} | Founder Code`,
@@ -143,9 +149,74 @@ const applyRouteSeoToHtml = (html, seoEntry) => {
     );
 };
 
+const getStaticRoutesFromAppRoutes = () => {
+  const routesFile = path.resolve(process.cwd(), 'src/routes/AppRoutes.jsx');
+  if (!fs.existsSync(routesFile)) return [];
+
+  const content = fs.readFileSync(routesFile, 'utf8');
+  const paths = ['/'];
+  const regex = /<Route\s+[^>]*path="([^"]+)"/g;
+  let match;
+
+  while ((match = regex.exec(content)) !== null) {
+    const routePath = match[1];
+    if (
+      !routePath ||
+      routePath === '/' ||
+      routePath === '*' ||
+      routePath.includes(':')
+    ) {
+      continue;
+    }
+    paths.push(routePath.startsWith('/') ? routePath : `/${routePath}`);
+  }
+
+  return paths;
+};
+
+const getAllSitemapPaths = () => {
+  const allPaths = new Set([
+    ...getStaticRoutesFromAppRoutes(),
+    ...TECHNOLOGY_SLUGS.map((slug) => `/technology/${slug}`),
+    ...Object.values(SERVICE_OFFERING_ROUTES),
+  ]);
+  return [...allPaths];
+};
+
+const buildSitemapXml = () => {
+  const today = new Date().toISOString().split('T')[0];
+  const urls = getAllSitemapPaths()
+    .map((routePath) => {
+      const loc = `${SITE_URL}${routePath === '/' ? '/' : routePath}`;
+      const priority = routePath === '/' ? '1.0' : '0.8';
+      return [
+        '  <url>',
+        `    <loc>${escapeHtml(loc)}</loc>`,
+        `    <lastmod>${today}</lastmod>`,
+        `    <priority>${priority}</priority>`,
+        '  </url>',
+      ].join('\n');
+    })
+    .join('\n');
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    urls,
+    '</urlset>',
+    '',
+  ].join('\n');
+};
+
 export default function routeSeoPlugin() {
   return {
     name: 'route-seo-html',
+    configureServer(server) {
+      server.middlewares.use('/sitemap.xml', (_req, res) => {
+        res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+        res.end(buildSitemapXml());
+      });
+    },
     transformIndexHtml(html, ctx) {
       return applyRouteSeoToHtml(html, resolveRouteSeo(ctx.originalUrl));
     },
@@ -177,6 +248,12 @@ export default function routeSeoPlugin() {
           'utf8'
         );
       }
+
+      fs.writeFileSync(
+        path.join(distDir, 'sitemap.xml'),
+        buildSitemapXml(),
+        'utf8'
+      );
     },
   };
 }
