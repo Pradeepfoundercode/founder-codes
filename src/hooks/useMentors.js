@@ -1,34 +1,17 @@
 import { useQuery } from '@tanstack/react-query';
-import { getMentors } from '../services/mentorsApi';
+import { getMentors } from '../services/expertsApi';
 import { preloadImage } from '../utils/imagePreloader';
 
 export const MENTORS_QUERY_KEY = ['mentors'];
 
-function mapMentor(item) {
-  const logos = [...(item.logos || [])]
-    .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
-    .filter((logo) => Boolean(logo?.image_url));
-
-  return {
-    id: String(item.id),
-    name: item.name,
-    designation: item.designation || '',
-    organization: item.organization || '',
-    imageUrl: item.image_url,
-    logos,
-  };
-}
-
 export async function fetchAndPreloadMentors() {
   const payload = await getMentors();
-  const mentors = [...(payload?.data || [])]
-    .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
-    .map(mapMentor);
+  const mentors = payload?.data || [];
 
   const imageUrls = mentors
     .flatMap((mentor) => [
-      mentor.imageUrl,
-      ...mentor.logos.map((logo) => logo.image_url),
+      mentor.image_url,
+      ...(mentor.logos || []).map((logo) => logo.image_url),
     ])
     .filter(Boolean);
 

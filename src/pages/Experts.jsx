@@ -9,9 +9,9 @@ import {
   EXPERTS_CTA,
   EXPERTS_HERO,
   EXPERTS_TRUST,
-  LEGAL_EXPERTS,
 } from '../constants/expertsData';
 import { useMentors } from '../hooks/useMentors';
+import { useLegalExperts } from '../hooks/useLegalExperts';
 import SEO from '../components/seo/SEO';
 import { SEO_DATA } from '../constants/seoData';
 import SvgaPlayer from '../components/common/SvgaPlayer';
@@ -25,8 +25,15 @@ import {
   viewportConfig,
 } from '../constants/motionVariants';
 
+const LEGAL_BADGES = [
+  { bg: 'bg-emerald-500', icon: 'scale' },
+  { bg: 'bg-blue-600', icon: 'shield' },
+  { bg: 'bg-emerald-500', icon: 'fileText' },
+];
+
 function Experts() {
   const { data: mentors = [] } = useMentors();
+  const { data: legalExperts = [] } = useLegalExperts();
   const mentorsTrackRef = useRef(null);
   const [isMentorsPaused, setIsMentorsPaused] = useState(false);
 
@@ -403,7 +410,7 @@ function Experts() {
                   <div className="flex flex-col items-center">
                     <div className="h-20 w-20 overflow-hidden rounded-full border-2 border-slate-100 bg-slate-50">
                       <img
-                        src={mentor.imageUrl}
+                        src={mentor.image_url}
                         alt={mentor.name}
                         className="h-full w-full object-fill"
                         decoding="async"
@@ -429,7 +436,7 @@ function Experts() {
 
                   {/* Organization Logos */}
                   <div className="mt-2 flex w-full flex-wrap items-center justify-center gap-2 border-t border-slate-100 pt-2">
-                    {mentor.logos.map((logo, idx) => (
+                    {(mentor.logos || []).map((logo, idx) => (
                       <img
                         key={logo.image_url || idx}
                         src={logo.image_url}
@@ -476,7 +483,9 @@ function Experts() {
             viewport={{ once: false, amount: 0.05 }}
             className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
           >
-            {LEGAL_EXPERTS.map((expert) => (
+            {legalExperts.map((expert, idx) => {
+              const badge = LEGAL_BADGES[idx % LEGAL_BADGES.length];
+              return (
               <motion.article
                 key={expert.id}
                 variants={smoothCard}
@@ -487,18 +496,18 @@ function Experts() {
                 className="relative flex flex-row items-start gap-3 rounded-2xl border border-slate-100 bg-white px-3.5 py-4 shadow-xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 sm:gap-4 lg:gap-3 xl:gap-4"
               >
                 <span
-                  className={`absolute top-3 left-3 z-10 flex h-8 w-8 items-center justify-center rounded-md text-white shadow-xs ${expert.badgeBg}`}
+                  className={`absolute top-3 left-3 z-10 flex h-8 w-8 items-center justify-center rounded-md text-white shadow-xs ${badge.bg}`}
                   aria-hidden="true"
                 >
-                  <Icon name={expert.badgeIcon} className="h-4 w-4" />
+                  <Icon name={badge.icon} className="h-4 w-4" />
                 </span>
 
                 <div className="mt-2 ml-4 flex h-32 w-24 shrink-0 items-center justify-center sm:mt-0 sm:ml-5 sm:h-36 sm:w-28 lg:ml-4 lg:h-32 lg:w-22 xl:ml-6 xl:h-38 xl:w-30">
                   <img
-                    src={expert.avatar}
+                    src={expert.image_url}
                     alt={expert.name}
                     className="h-full w-full object-contain"
-                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
 
@@ -507,13 +516,13 @@ function Experts() {
                     {expert.name}
                   </h3>
                   <p className="mt-0.5 text-[10px] font-semibold text-accent-green">
-                    {expert.role}
+                    {expert.designation}
                   </p>
 
                   <ul className="mt-3.5 space-y-2">
-                    {expert.points.map((point) => (
+                    {(expert.expertise || []).map((item) => (
                       <li
-                        key={point}
+                        key={item.name}
                         className="flex items-start gap-2 text-xs leading-snug text-text-gray xl:text-sm"
                       >
                         <svg
@@ -532,13 +541,14 @@ function Experts() {
                           <path d="M21.801 10A10 10 0 1 1 17 3.335" />
                           <path d="m9 11 3 3L22 4" />
                         </svg>
-                        <span className="break-words">{point}</span>
+                        <span className="break-words">{item.name}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
               </motion.article>
-            ))}
+              );
+            })}
           </motion.div>
           </div>
         </section>

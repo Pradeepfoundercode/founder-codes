@@ -3,10 +3,6 @@ import expertHeroImg from '../assets/expert/hero.png';
 import client_trust_handshake from '../assets/expert/client_trust_handshake.svga';
 import target_hit_v2 from '../assets/expert/target_hit_v2.svga';
 
-import advSarveshImg from '../assets/expert/Adv.Suresh.png';
-import advRajeevImg from '../assets/expert/Adv.Rajeev.png';
-import csPradeepImg from '../assets/expert/pradeep.png';
-
 import network1Img from '../assets/expert/network1.png';
 import network2Img from '../assets/expert/network2.png';
 import network3Img from '../assets/expert/network3.png';
@@ -27,51 +23,6 @@ export const EXPERTS_HERO = {
   secondaryCta: 'Book a Consultation',
   heroImage: expertHeroImg,
 };
-
-export const LEGAL_EXPERTS = [
-  {
-    id: 'leg1',
-    name: 'Adv. Sarvesh Kumar Gupta',
-    role: 'Advocate Supreme Court Of India',
-    avatar: advSarveshImg,
-    badgeBg: 'bg-emerald-500',
-    badgeIcon: 'scale',
-    points: [
-      'Supreme Court Litigation',
-      'Constitutional Law',
-      'Civil & Criminal Matters',
-      'Writ Petitions & Appeals',
-    ],
-  },
-  {
-    id: 'leg2',
-    name: 'Adv. Rajeev Nayan Singh',
-    role: 'Senior Advocate High Court',
-    avatar: advRajeevImg,
-    badgeBg: 'bg-blue-600',
-    badgeIcon: 'shield',
-    points: [
-      'High Court Litigation',
-      'Civil & Criminal Cases',
-      'Writ Petitions',
-      'Appeals & Legal Representation',
-    ],
-  },
-  {
-    id: 'leg3',
-    name: 'CS Pradeep Singh',
-    role: 'Corporate Law Expert',
-    avatar: csPradeepImg,
-    badgeBg: 'bg-emerald-500',
-    badgeIcon: 'fileText',
-    points: [
-      'Company Law & Compliance',
-      'ROC Filings',
-      'Corporate Governance',
-      'Secretarial & Regulatory Compliance',
-    ],
-  },
-];
 
 export const EXPERTISE_NETWORK = [
   { id: 'n1', title: 'Startup Advisory', iconImg: network1Img },

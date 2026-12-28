@@ -25,6 +25,10 @@ import {
   fetchAndPreloadMentors,
   MENTORS_QUERY_KEY,
 } from './hooks/useMentors';
+import {
+  fetchAndPreloadLegalExperts,
+  LEGAL_EXPERTS_QUERY_KEY,
+} from './hooks/useLegalExperts';
 
 // --------------------------------------------------
 // INITIAL LOADING CACHE
@@ -69,6 +73,12 @@ function AppContent() {
           .prefetchQuery({
             queryKey: MENTORS_QUERY_KEY,
             queryFn: fetchAndPreloadMentors,
+          })
+          .catch(() => {});
+        void queryClient
+          .prefetchQuery({
+            queryKey: LEGAL_EXPERTS_QUERY_KEY,
+            queryFn: fetchAndPreloadLegalExperts,
           })
           .catch(() => {});
 
