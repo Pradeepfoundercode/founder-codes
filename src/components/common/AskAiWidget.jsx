@@ -28,23 +28,21 @@ function AskAiWidget() {
             role="dialog"
             aria-label="Founder Code Assistant"
             aria-hidden={!isOpen}
-            initial={{ opacity: 0, y: 18, scale: 0.96 }}
-            animate={
-              isOpen
-                ? {
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    visibility: 'visible',
-                  }
-                : {
-                    opacity: 0,
-                    y: 14,
-                    scale: 0.96,
-                    transitionEnd: { visibility: 'hidden' },
-                  }
-            }
-            transition={{ duration: 0.28, ease: silkyEase }}
+            
+initial={{ opacity: 0 }}
+animate={
+  isOpen
+    ? {
+        opacity: 1,
+        visibility: 'visible',
+      }
+    : {
+        opacity: 0,
+        transitionEnd: { visibility: 'hidden' },
+      }
+}
+transition={{ duration: 0.25, ease: silkyEase }}
+
             style={{
               width: 'min(400px, calc(100vw - 2.5rem))',
               height: 'min(680px, calc(100dvh - 2.5rem))',
@@ -83,27 +81,29 @@ function AskAiWidget() {
                 </svg>
               </button>
             </div>
+            
+{/* AI Assistant Iframe */}
+<div className="relative flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-white">
+  {!isLoaded && (
+    <div className="absolute inset-0 z-10 flex items-center justify-center bg-white">
+      <span
+        className="h-6 w-6 animate-spin rounded-full border-2 border-slate-200 border-t-blue-600"
+        aria-label="Loading assistant"
+      />
+    </div>
+  )}
 
-            {/* AI Assistant Iframe */}
-            <div className="relative flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-white">
-              {!isLoaded ? (
-                <div className="absolute inset-0 z-10 flex items-center justify-center bg-white">
-                  <span
-                    className="h-6 w-6 animate-spin rounded-full border-2 border-slate-200 border-t-blue-600"
-                    aria-label="Loading assistant"
-                  />
-                </div>
-              ) : null}
-              <iframe
-                src="https://aiassistance.foundercodes.in/"
-                title="Founder Code AI assistant chat"
-                scrolling="no"
-                onLoad={() => setIsLoaded(true)}
-                referrerPolicy="strict-origin-when-cross-origin"
-                className="absolute top-0 left-0 h-full w-full border-0 [@media(max-height:740px)]:sm:h-[121.95%] [@media(max-height:740px)]:sm:w-[121.95%] [@media(max-height:740px)]:sm:origin-top-left [@media(max-height:740px)]:sm:scale-[0.82] [@media(max-height:590px)]:sm:h-[147.06%] [@media(max-height:590px)]:sm:w-[147.06%] [@media(max-height:590px)]:sm:scale-[0.68]"
-                allow="clipboard-write; microphone"
-              />
-            </div>
+  <iframe
+    src="https://aiassistance.foundercodes.in/"
+    title="Founder Code AI assistant chat"
+    scrolling="no"
+    onLoad={() => setIsLoaded(true)}
+    referrerPolicy="strict-origin-when-cross-origin"
+    className="relative block h-full min-h-0 w-full flex-1 border-0"
+    allow="clipboard-write; microphone"
+  />
+</div>
+
           </motion.section>
         </div>
       ) : null}

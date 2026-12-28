@@ -16,20 +16,6 @@ import network6Img from '../assets/expert/network6.png';
 import network7Img from '../assets/expert/network7.png';
 import network8Img from '../assets/expert/network8.png';
 
-import drAnujImg from '../assets/mentor/Dr_Anuj_Kumar_Sharma.png';
-import mrMahipImg from '../assets/mentor/Mr_Mahip_Singh.png';
-import missVandanaImg from '../assets/mentor/Miss_Vandana_Sharma.png';
-import drSanjayImg from '../assets/mentor/Dr_Sanjay_Kumar.png';
-import mrRiteshImg from '../assets/mentor/Mr_Ritesh_Saxena.png';
-import drPraveenImg from '../assets/mentor/Dr_Praveen_Singh.png';
-
-import aktuLogo from '../assets/mentor/aktu.png';
-import innovationHubLogo from '../assets/mentor/innovationHub.png';
-import kalamCenterLogo from '../assets/mentor/kalamCenter.png';
-import nittibLogo from '../assets/mentor/nittib.png';
-import upInvestLogo from '../assets/mentor/upInvest.png';
-import aadhar from '../assets/mentor/aadhar.png';
-
 export const EXPERTS_HERO = {
   eyebrow: 'OUR EXPERTS',
   titleLine1: 'Experienced Leaders,',
@@ -41,51 +27,6 @@ export const EXPERTS_HERO = {
   secondaryCta: 'Book a Consultation',
   heroImage: expertHeroImg,
 };
-
-export const INDUSTRY_MENTORS = [
-  {
-    id: 'm1',
-    name: 'Dr. Anuj Kumar Sharma',
-    role: 'Asso. Dean Innovation AKTU',
-    avatar: drAnujImg,
-    orgs: [aktuLogo, innovationHubLogo, kalamCenterLogo],
-  },
-  {
-    id: 'm2',
-    name: 'Dr. Mahip Singh',
-    role: 'CEO, Innovation Hub, UP',
-    avatar: mrMahipImg,
-    orgs: [aktuLogo, innovationHubLogo],
-  },
-  {
-    id: 'm3',
-    name: 'Ms. Vandana Sharma',
-    role: 'CIO, Innovation Hub, UP',
-    avatar: missVandanaImg,
-    orgs: [aktuLogo, innovationHubLogo],
-  },
-  {
-    id: 'm4',
-    name: 'Dr. Sanjay Kumar',
-    role: 'Head NIT TBI',
-    avatar: drSanjayImg,
-    orgs: [nittibLogo],
-  },
-  {
-    id: 'm5',
-    name: 'Mr. Ritesh Saxena',
-    role: 'AGM Invest UP',
-    avatar: mrRiteshImg,
-    orgs: [upInvestLogo],
-  },
-  {
-    id: 'm6',
-    name: 'Dr. Praveen Singh',
-    role: 'Core Mentor',
-    avatar: drPraveenImg,
-    orgs: [aadhar],
-  },
-];
 
 export const LEGAL_EXPERTS = [
   {

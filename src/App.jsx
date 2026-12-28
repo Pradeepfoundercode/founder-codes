@@ -19,6 +19,10 @@ import {
   PORTFOLIO_QUERY_KEY,
 } from './hooks/usePortfolioProjects';
 import { fetchAndPreloadGalleryPhotos } from './hooks/useGalleryPhotos';
+import {
+  fetchAndPreloadMentors,
+  MENTORS_QUERY_KEY,
+} from './hooks/useMentors';
 
 // --------------------------------------------------
 // INITIAL LOADING CACHE
@@ -57,6 +61,12 @@ function AppContent() {
           .prefetchQuery({
             queryKey: ['gallery-photos', 'All Photos'],
             queryFn: () => fetchAndPreloadGalleryPhotos('All Photos'),
+          })
+          .catch(() => {});
+        void queryClient
+          .prefetchQuery({
+            queryKey: MENTORS_QUERY_KEY,
+            queryFn: fetchAndPreloadMentors,
           })
           .catch(() => {});
 

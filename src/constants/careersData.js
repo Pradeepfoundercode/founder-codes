@@ -2,10 +2,10 @@ import { COMPANY_METRICS } from './homeData';
 import careersHeroImg from '../assets/careers/hero.png';
 import careersCtaImg from '../assets/careers/laptop_typing_hd.svga';
 
-import life1Img from '../assets/gallery/test1.jpeg';
-import life2Img from '../assets/gallery/test2.jpeg';
-import life3Img from '../assets/gallery/test3.jpeg';
-import life4Img from '../assets/gallery/test4.jpeg';
+import life1Img from '../assets/gallery/gallery5.png';
+import life2Img from '../assets/gallery/gallery6.jpeg';
+import life3Img from '../assets/gallery/gallery7.jpeg';
+import life4Img from '../assets/gallery/gallery8.jpeg';
 import blueRocketIcon from '../assets/icons/blueRocketIcon.png';
 import greenWatchIcon from '../assets/icons/greenWatchIcon.png';
 import blueHeartIcon from '../assets/icons/blueHeart.png';

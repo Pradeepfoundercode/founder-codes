@@ -9,9 +9,9 @@ import {
   EXPERTS_CTA,
   EXPERTS_HERO,
   EXPERTS_TRUST,
-  INDUSTRY_MENTORS,
   LEGAL_EXPERTS,
 } from '../constants/expertsData';
+import { useMentors } from '../hooks/useMentors';
 import SEO from '../components/seo/SEO';
 import { SEO_DATA } from '../constants/seoData';
 import SvgaPlayer from '../components/common/SvgaPlayer';
@@ -26,12 +26,13 @@ import {
 } from '../constants/motionVariants';
 
 function Experts() {
+  const { data: mentors = [] } = useMentors();
   const mentorsTrackRef = useRef(null);
   const [isMentorsPaused, setIsMentorsPaused] = useState(false);
 
   useEffect(() => {
     const slider = mentorsTrackRef.current;
-    if (!slider || isMentorsPaused || window.innerWidth < 768) return;
+    if (!slider || isMentorsPaused || mentors.length === 0 || window.innerWidth < 768) return;
 
     let rafId = null;
 
@@ -77,7 +78,7 @@ function Experts() {
       window.clearInterval(interval);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
-  }, [isMentorsPaused]);
+  }, [isMentorsPaused, mentors.length]);
 
   return (
     <>
@@ -377,7 +378,7 @@ function Experts() {
         [&::-webkit-scrollbar]:hidden
       "
             >
-              {INDUSTRY_MENTORS.map((mentor) => (
+              {mentors.map((mentor) => (
                 <motion.article
                   key={mentor.id}
                   variants={smoothCard}
@@ -402,10 +403,10 @@ function Experts() {
                   <div className="flex flex-col items-center">
                     <div className="h-20 w-20 overflow-hidden rounded-full border-2 border-slate-100 bg-slate-50">
                       <img
-                        src={mentor.avatar}
+                        src={mentor.imageUrl}
                         alt={mentor.name}
                         className="h-full w-full object-fill"
-                        loading="lazy"
+                        decoding="async"
                       />
                     </div>
 
@@ -413,20 +414,28 @@ function Experts() {
                       {mentor.name}
                     </h3>
 
-                    <p className="mt-0.5 text-xs font-medium text-blue-600">
-                      {mentor.role}
-                    </p>
+                    {mentor.designation ? (
+                      <p className="mt-0.5 text-xs font-medium text-blue-600">
+                        {mentor.designation}
+                      </p>
+                    ) : null}
+
+                    {mentor.organization ? (
+                      <p className="mt-0.5 text-[11px] font-medium text-slate-500">
+                        {mentor.organization}
+                      </p>
+                    ) : null}
                   </div>
 
                   {/* Organization Logos */}
                   <div className="mt-2 flex w-full flex-wrap items-center justify-center gap-2 border-t border-slate-100 pt-2">
-                    {mentor.orgs.map((orgLogo, idx) => (
+                    {mentor.logos.map((logo, idx) => (
                       <img
-                        key={idx}
-                        src={orgLogo}
-                        alt="Organization logo"
+                        key={logo.image_url || idx}
+                        src={logo.image_url}
+                        alt={logo.name || 'Organization logo'}
                         className="h-5 w-auto object-contain"
-                        loading="lazy"
+                        decoding="async"
                       />
                     ))}
                   </div>
@@ -602,7 +611,7 @@ function Experts() {
                 <h2 className="relative z-10 mb-2 text-2xl font-bold text-heading md:text-3xl">
                   {EXPERTS_TRUST.title}
                 </h2>
-
+                    
                 <motion.ul
                   variants={staggerContainer}
                   initial="hidden"

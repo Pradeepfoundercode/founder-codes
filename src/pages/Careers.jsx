@@ -660,18 +660,18 @@ function Careers() {
                     initial="hidden"
                     whileInView="visible"
                     viewport={viewportConfig}
-                    className="mt-4 grid grid-cols-2 gap-3"
+                    className="mt-4 grid grid-cols-2 gap-1.5"
                   >
                     {CAREERS_LIFE_PHOTOS.map((photo) => (
-                      <motion.div
+                        <motion.div
                         key={photo.id}
                         variants={cardItem}
-                        className="group h-28 overflow-hidden rounded-xl border border-slate-100"
+                        className="group aspect-[16/9] overflow-hidden rounded-xl border border-slate-100 bg-slate-50"
                       >
                         <img
                           src={photo.src}
                           alt={photo.alt}
-                          className="h-full w-full object-cover"
+                          className="h-full w-full object-fill"
                           loading="lazy"
                         />
                       </motion.div>
