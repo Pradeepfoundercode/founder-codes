@@ -7,6 +7,8 @@ import {
 
 import AppRoutes from './routes/AppRoutes';
 import ScrollToTop from './components/common/ScrollToTop';
+import SvgaPlayer from './components/common/SvgaPlayer';
+import founderCodeLoaderSvga from './assets/founder-code-loader.svga';
 
 import {
   preloadHomepageAssets,
@@ -105,10 +107,15 @@ function AppContent() {
     };
   }, []);
 
-  // Initial white screen only.
+  // Initial loader screen while homepage assets initialize.
   if (!homeReady) {
     return (
-      <div className="min-h-screen w-full bg-white" />
+      <div className="flex min-h-screen w-full items-center justify-center bg-white">
+        <SvgaPlayer
+          src={founderCodeLoaderSvga}
+          className="h-72 w-72 sm:h-80 sm:w-80"
+        />
+      </div>
     );
   }
 
