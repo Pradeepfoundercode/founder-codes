@@ -415,7 +415,7 @@ function Gallery() {
                     <img
                       src={photo.src}
                       alt={photo.alt}
-                      loading="lazy"
+                      decoding="async"
                       className="h-60 w-full object-fill transition duration-500 sm:h-[272px]"
                     />
                     <button

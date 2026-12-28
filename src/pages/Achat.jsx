@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import Breadcrumb from '../components/common/Breadcrumb';
 import CtaBanner from '../components/common/CtaBanner';
+import SEO from '../components/seo/SEO';
 import {
   ACHAT_FAQS,
   ACHAT_IMAGES,
@@ -68,12 +69,18 @@ const viewportConfig = { once: true, amount: 'some' };
 
 function Achat() {
   const { slug } = useParams();
+  const { pathname } = useLocation();
   const { prefix, city } = parseAchatSlug(slug);
   const [openFaq, setOpenFaq] = useState(0);
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen w-full overflow-x-clip bg-page-bg">
+        <SEO
+          title={`${prefix} Achat Mobile App Development Company in ${city} | Founder Code`}
+          description={`Build a custom voice chat and group messaging app like Achat in ${city} with Founder Code. Real-time audio rooms, gifting, moderation, and scalable mobile development.`}
+          path={pathname}
+        />
         <Breadcrumb
           current="Achat App Development"
           className="px-2 pt-3 pb-1 sm:px-0 sm:pt-3.5"

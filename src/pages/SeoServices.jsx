@@ -39,7 +39,11 @@ function SeoServices() {
 
   return (
     <div className="overflow-x-clip bg-page-bg">
-      <SEO {...SEO_DATA.services} />
+      <SEO
+        title="Digital Marketing & SEO Services | Founder Code"
+        description="Grow your organic traffic, search rankings, and qualified leads with Founder Code's data-driven SEO and digital marketing services."
+        path="/marketing"
+      />
       <Breadcrumb
         current="SEO Services"
         parent={{ label: 'Services', to: '/services' }}

@@ -20,33 +20,39 @@ function AskAiWidget() {
   return (
     <>
       {hasOpened ? (
-        <motion.div
-          role="dialog"
-          aria-label="Founder Code Assistant"
-          aria-hidden={!isOpen}
-          initial={{ opacity: 0, y: 18, scale: 0.96 }}
-          animate={
-            isOpen
-              ? {
-                  opacity: 1,
-                  y: 0,
-                  scale: 1,
-                  visibility: 'visible',
-                  pointerEvents: 'auto',
-                }
-              : {
-                  opacity: 0,
-                  y: 14,
-                  scale: 0.96,
-                  pointerEvents: 'none',
-                  transitionEnd: { visibility: 'hidden' },
-                }
-          }
-          transition={{ duration: 0.28, ease: silkyEase }}
-          className="fixed inset-x-3 bottom-17 z-50 flex h-[460px] max-h-[calc(100dvh-5.25rem)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:inset-x-auto sm:top-5 sm:right-5 sm:bottom-20 sm:h-auto sm:max-h-none sm:w-[390px] sm:max-w-[calc(100vw-2.5rem)]"
+        <div
+          className={`fixed right-5 bottom-5 z-[60] ${isOpen ? 'pointer-events-auto' : 'pointer-events-none'}`}
         >
+          <motion.section
+            id="founder-code-ai-assistant"
+            role="dialog"
+            aria-label="Founder Code Assistant"
+            aria-hidden={!isOpen}
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            animate={
+              isOpen
+                ? {
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    visibility: 'visible',
+                  }
+                : {
+                    opacity: 0,
+                    y: 14,
+                    scale: 0.96,
+                    transitionEnd: { visibility: 'hidden' },
+                  }
+            }
+            transition={{ duration: 0.28, ease: silkyEase }}
+            style={{
+              width: 'min(400px, calc(100vw - 2.5rem))',
+              height: 'min(680px, calc(100dvh - 2.5rem))',
+            }}
+            className="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl"
+          >
             {/* Header */}
-            <div className="flex items-start justify-between border-b border-slate-100 px-4 py-2.5 sm:px-5 sm:py-4">
+            <div className="flex shrink-0 items-center justify-between border-b border-gray-100 px-4 py-3">
               <div className="min-w-0 pr-2">
                 <h2 className="truncate text-sm font-bold text-slate-900">
                   Founder Code Assistant
@@ -58,8 +64,8 @@ function AskAiWidget() {
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                aria-label="Close assistant"
-                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
+                aria-label="Close AI assistant"
+                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-slate-900"
               >
                 <svg
                   className="h-4.5 w-4.5"
@@ -79,7 +85,7 @@ function AskAiWidget() {
             </div>
 
             {/* AI Assistant Iframe */}
-            <div className="relative min-h-0 flex-1 overflow-hidden bg-white">
+            <div className="relative flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-white">
               {!isLoaded ? (
                 <div className="absolute inset-0 z-10 flex items-center justify-center bg-white">
                   <span
@@ -90,14 +96,16 @@ function AskAiWidget() {
               ) : null}
               <iframe
                 src="https://aiassistance.foundercodes.in/"
-                title="Founder Code AI Assistant"
+                title="Founder Code AI assistant chat"
                 scrolling="no"
                 onLoad={() => setIsLoaded(true)}
-                className="absolute top-0 left-0 h-[142.857%] w-[142.857%] origin-top-left scale-[0.7] border-0 sm:inset-0 sm:h-full sm:w-full sm:scale-100"
-                allow="microphone; clipboard-write"
+                referrerPolicy="strict-origin-when-cross-origin"
+                className="absolute top-0 left-0 h-full w-full border-0 [@media(max-height:740px)]:sm:h-[121.95%] [@media(max-height:740px)]:sm:w-[121.95%] [@media(max-height:740px)]:sm:origin-top-left [@media(max-height:740px)]:sm:scale-[0.82] [@media(max-height:590px)]:sm:h-[147.06%] [@media(max-height:590px)]:sm:w-[147.06%] [@media(max-height:590px)]:sm:scale-[0.68]"
+                allow="clipboard-write; microphone"
               />
             </div>
-          </motion.div>
+          </motion.section>
+        </div>
       ) : null}
 
       <WhatsAppContact />

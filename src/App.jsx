@@ -18,7 +18,7 @@ import {
   fetchAndPreloadProjects,
   PORTFOLIO_QUERY_KEY,
 } from './hooks/usePortfolioProjects';
-import { getGalleryPhotos } from './services/galleryApi';
+import { fetchAndPreloadGalleryPhotos } from './hooks/useGalleryPhotos';
 
 // --------------------------------------------------
 // INITIAL LOADING CACHE
@@ -56,7 +56,7 @@ function AppContent() {
         void queryClient
           .prefetchQuery({
             queryKey: ['gallery-photos', 'All Photos'],
-            queryFn: () => getGalleryPhotos('All Photos'),
+            queryFn: () => fetchAndPreloadGalleryPhotos('All Photos'),
           })
           .catch(() => {});
 

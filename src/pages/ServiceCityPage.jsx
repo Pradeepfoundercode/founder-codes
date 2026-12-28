@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Link, useParams } from 'react-router-dom';
 import Breadcrumb from '../components/common/Breadcrumb';
 import Icon from '../components/common/Icon';
+import SEO from '../components/seo/SEO';
 import Achat from './Achat';
 import { parseServiceCitySlug } from '../constants/serviceCityData';
 
@@ -103,6 +104,11 @@ function ServiceCityPage() {
 
   return (
     <div key={slug} className="overflow-x-clip bg-page-bg">
+      <SEO
+        title={`Best ${serviceName} Company in ${city} | Founder Code`}
+        description={hero.description}
+        path={`/${slug}`}
+      />
       <Breadcrumb
         current={serviceName}
         parent={{ label: 'Services', to: '/services' }}

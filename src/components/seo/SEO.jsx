@@ -6,6 +6,7 @@ const SITE_URL = 'https://www.foundercodes.com';
 const SEO = ({
   title,
   description,
+  keywords = 'Mobile App Development, Web Development, Digital Marketing, IT Services',
   path = '/',
   image = '/images/og-banner.webp',
   robots = 'index, follow',
@@ -22,6 +23,7 @@ const SEO = ({
       <title>{title}</title>
 
       <meta name="description" content={description} />
+      <meta name="keywords" content={keywords} />
       <meta name="robots" content={robots} />
 
       {/* Canonical */}

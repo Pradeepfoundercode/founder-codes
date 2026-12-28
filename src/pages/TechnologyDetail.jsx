@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import Breadcrumb from '../components/common/Breadcrumb';
 import DevelopmentProcess from '../components/common/DevelopmentProcess';
 import Icon from '../components/common/Icon';
+import SEO from '../components/seo/SEO';
 import { TECHNOLOGY_PAGES } from '../constants/technologyPagesData';
 
 const silkyEase = [0.16, 1, 0.3, 1];
@@ -68,6 +69,11 @@ function TechnologyDetail({ slug: propSlug }) {
 
   return (
     <div key={activeSlug} className="overflow-x-clip bg-page-bg">
+      <SEO
+        title={`${breadcrumb} | Founder Code`}
+        description={hero.description}
+        path={`/technology/${activeSlug}`}
+      />
       <motion.div
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
