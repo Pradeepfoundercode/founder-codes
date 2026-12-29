@@ -64,56 +64,39 @@ function AppContent() {
 
     const initializeWebsite = async () => {
       try {
-        // Prefetch portfolio & gallery API data + images in the background while homepage assets initialize.
-        void queryClient
-          .prefetchQuery({
+        // Wait for all website assets, APIs, and API images before showing the app.
+        await Promise.allSettled([
+          initializeHomepage(),
+          preloadRemainingAssets(),
+          queryClient.prefetchQuery({
             queryKey: PORTFOLIO_QUERY_KEY,
             queryFn: fetchAndPreloadProjects,
-          })
-          .catch(() => {});
-        void queryClient
-          .prefetchQuery({
+          }),
+          queryClient.prefetchQuery({
             queryKey: ['gallery-photos', 'All Photos'],
             queryFn: () => fetchAndPreloadGalleryPhotos('All Photos'),
-          })
-          .catch(() => {});
-        void queryClient
-          .prefetchQuery({
+          }),
+          queryClient.prefetchQuery({
             queryKey: MENTORS_QUERY_KEY,
             queryFn: fetchAndPreloadMentors,
-          })
-          .catch(() => {});
-        void queryClient
-          .prefetchQuery({
+          }),
+          queryClient.prefetchQuery({
             queryKey: LEGAL_EXPERTS_QUERY_KEY,
             queryFn: fetchAndPreloadLegalExperts,
-          })
-          .catch(() => {});
-        void queryClient
-          .prefetchQuery({
+          }),
+          queryClient.prefetchQuery({
             queryKey: TEAMS_QUERY_KEY,
             queryFn: fetchAndPreloadTeams,
-          })
-          .catch(() => {});
-        void queryClient
-          .prefetchQuery({
+          }),
+          queryClient.prefetchQuery({
             queryKey: TESTIMONIALS_QUERY_KEY,
             queryFn: fetchAndPreloadTestimonials,
-          })
-          .catch(() => {});
-
-        // STEP 1: Homepage SVGA + images.
-        await initializeHomepage();
+          }),
+        ]);
 
         if (!mounted) return;
 
-        // STEP 2: Show homepage immediately.
         setHomeReady(true);
-
-        // STEP 3: Remaining website assets
-        // download in the background.
-        void preloadRemainingAssets();
-
       } catch (error) {
         console.error(
           'Homepage initialization error:',
@@ -122,11 +105,7 @@ function AppContent() {
 
         if (!mounted) return;
 
-        // Avoid keeping the website white forever
-        // if a required asset fails.
         setHomeReady(true);
-
-        void preloadRemainingAssets();
       }
     };
 

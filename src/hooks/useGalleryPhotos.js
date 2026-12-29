@@ -9,7 +9,7 @@ export async function fetchAndPreloadGalleryPhotos(category = 'All Photos') {
     .filter(Boolean);
 
   if (imageUrls.length > 0) {
-    void Promise.allSettled(imageUrls.map((url) => preloadImage(url, 'low')));
+    await Promise.allSettled(imageUrls.map((url) => preloadImage(url, 'high')));
   }
 
   return payload;

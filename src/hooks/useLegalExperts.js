@@ -10,7 +10,7 @@ export async function fetchAndPreloadLegalExperts() {
 
   const imageUrls = experts.map((expert) => expert.image_url).filter(Boolean);
   if (imageUrls.length > 0) {
-    void Promise.allSettled(imageUrls.map((url) => preloadImage(url, 'low')));
+    await Promise.allSettled(imageUrls.map((url) => preloadImage(url, 'high')));
   }
 
   return experts;

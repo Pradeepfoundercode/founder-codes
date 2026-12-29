@@ -16,7 +16,7 @@ export async function fetchAndPreloadMentors() {
     .filter(Boolean);
 
   if (imageUrls.length > 0) {
-    void Promise.allSettled(imageUrls.map((url) => preloadImage(url, 'low')));
+    await Promise.allSettled(imageUrls.map((url) => preloadImage(url, 'high')));
   }
 
   return mentors;
