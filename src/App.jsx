@@ -64,25 +64,12 @@ function AppContent() {
 
     const initializeWebsite = async () => {
       try {
-        // Wait for all website assets, APIs, and API images before showing the app.
+        // Stage 1: Wait for Home page assets + Home APIs (Portfolio, Teams, Testimonials) so Home renders 100% complete.
         await Promise.allSettled([
           initializeHomepage(),
-          preloadRemainingAssets(),
           queryClient.prefetchQuery({
             queryKey: PORTFOLIO_QUERY_KEY,
             queryFn: fetchAndPreloadProjects,
-          }),
-          queryClient.prefetchQuery({
-            queryKey: ['gallery-photos', 'All Photos'],
-            queryFn: () => fetchAndPreloadGalleryPhotos('All Photos'),
-          }),
-          queryClient.prefetchQuery({
-            queryKey: MENTORS_QUERY_KEY,
-            queryFn: fetchAndPreloadMentors,
-          }),
-          queryClient.prefetchQuery({
-            queryKey: LEGAL_EXPERTS_QUERY_KEY,
-            queryFn: fetchAndPreloadLegalExperts,
           }),
           queryClient.prefetchQuery({
             queryKey: TEAMS_QUERY_KEY,
@@ -96,7 +83,27 @@ function AppContent() {
 
         if (!mounted) return;
 
+        // Stage 2: Open Home page immediately and preload all remaining pages & APIs in the background.
         setHomeReady(true);
+        void preloadRemainingAssets();
+        void queryClient
+          .prefetchQuery({
+            queryKey: ['gallery-photos', 'All Photos'],
+            queryFn: () => fetchAndPreloadGalleryPhotos('All Photos'),
+          })
+          .catch(() => {});
+        void queryClient
+          .prefetchQuery({
+            queryKey: MENTORS_QUERY_KEY,
+            queryFn: fetchAndPreloadMentors,
+          })
+          .catch(() => {});
+        void queryClient
+          .prefetchQuery({
+            queryKey: LEGAL_EXPERTS_QUERY_KEY,
+            queryFn: fetchAndPreloadLegalExperts,
+          })
+          .catch(() => {});
       } catch (error) {
         console.error(
           'Homepage initialization error:',
@@ -106,6 +113,7 @@ function AppContent() {
         if (!mounted) return;
 
         setHomeReady(true);
+        void preloadRemainingAssets();
       }
     };
 

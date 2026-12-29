@@ -73,7 +73,18 @@ export async function fetchAndPreloadProjects() {
 
   const imageUrls = projects.map((p) => p.image).filter(Boolean);
   if (imageUrls.length > 0) {
-    await Promise.allSettled(imageUrls.map((url) => preloadImage(url, 'high')));
+    const homeImages = imageUrls.slice(0, 6);
+    const remainingImages = imageUrls.slice(6);
+
+    await Promise.allSettled(
+      homeImages.map((url) => preloadImage(url, 'high'))
+    );
+
+    if (remainingImages.length > 0) {
+      void Promise.allSettled(
+        remainingImages.map((url) => preloadImage(url, 'low'))
+      );
+    }
   }
 
   return projects;

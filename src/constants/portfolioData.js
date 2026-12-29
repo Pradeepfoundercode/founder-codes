@@ -17,10 +17,6 @@ import blackBookIcon from '../assets/portfolio/blackBook.png';
 import blackHeartOutlineIcon from '../assets/portfolio/blackHeartOutline.png';
 import blackThreeDotsIcon from '../assets/portfolio/blackThreeDots.png';
 
-import client1 from '../assets/client/client1.png';
-import client2 from '../assets/client/client2.png';
-import client3 from '../assets/client/client3.png';
-
 export const PORTFOLIO_HERO = {
   titleLine1: 'Our Work Speaks',
   titleHighlight: 'For Itself',
@@ -51,33 +47,6 @@ export const PORTFOLIO_CATEGORIES = [
     iconImg: blackHeartOutlineIcon,
   },
   { id: 'Others', label: 'Others', iconImg: blackThreeDotsIcon },
-];
-
-export const PORTFOLIO_TESTIMONIALS = [
-  {
-    id: 'pt1',
-    name: 'Snigdha Masih',
-    role: 'Founder, EduSpark',
-    avatar: client1,
-    quote:
-      'Founder Code delivered our platform with great precision and clean engineering. Their responsiveness and technical clarity stood out.',
-  },
-  {
-    id: 'pt2',
-    name: 'Mohsin Syed',
-    role: 'Director, RideNow',
-    avatar: client2,
-    quote:
-      'Their team of developers is passionate about building reliable products. Our platform has scaled smoothly since day one.',
-  },
-  {
-    id: 'pt3',
-    name: 'Ranga Naidu',
-    role: 'MD, FinServe',
-    avatar: client3,
-    quote:
-      'Working with Founder Code helped us launch faster with rock-solid backend architecture and intuitive UI.',
-  },
 ];
 
 export const PORTFOLIO_CTA = {

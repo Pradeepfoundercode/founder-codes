@@ -141,7 +141,7 @@ export const preloadImage = (src, priority = 'low') => {
 
     const timeout = window.setTimeout(() => {
       finish(false);
-    }, 20000);
+    }, 5000);
 
     const finish = (success) => {
       if (settled) return;
@@ -314,14 +314,14 @@ const preloadAssetGroup = async (
     preloadParallel(
       images,
       preloadImage,
-      priority === 'high' ? 6 : 4,
+      priority === 'high' ? 10 : 4,
       priority
     ),
 
     preloadParallel(
       svgas,
       getSvgaVideoItem,
-      priority === 'high' ? 3 : 2,
+      priority === 'high' ? 4 : 2,
       priority
     ),
   ]);
