@@ -16,11 +16,6 @@ import diamondIcon from '../assets/icons/diamondIcon.png';
 import greenPersonsIcon from '../assets/icons/greenPersonsIcon.png';
 import secureIcon from '../assets/icons/secureIcon.png';
 
-import sahilSir from '../assets/team/sahilSir.png';
-import harshSir from '../assets/team/harshSir.png';
-import ajaySir from '../assets/team/ajaySir.png';
-import atulSir from '../assets/team/AtulSir.png';
-
 import flutterLogo from '../assets/technology/flutterlogo.png';
 import reactLogo from '../assets/technology/reactLogo.png';
 import nodeLogo from '../assets/technology/nodeLogo.png';
@@ -124,41 +119,6 @@ export const JOURNEY_MILESTONES = [
     description:
       'Continuing to innovate and build products that create real impact.',
     highlight: true,
-  },
-];
-
-export const ABOUT_TEAM = [
-  {
-    id: 't1',
-    name: 'Sahil Jaiswal',
-    role: 'Founder & CEO',
-    avatar: sahilSir,
-    linkedin: 'https://www.linkedin.com/in/sahil-jaiswal-29828a18a/',
-    email: 'mailto:sahil@foundercodes.com',
-  },
-  {
-    id: 't2',
-    name: 'Harsh Singh',
-    role: 'Co-Founder',
-    avatar: harshSir,
-    linkedin: 'https://www.linkedin.com/in/harsh-singh-aa1632232/',
-    email: 'mailto:harsh@foundercodes.com',
-  },
-  {
-    id: 't3',
-    name: 'Ajay Kumar',
-    role: 'Co-Founder',
-    avatar: ajaySir,
-    linkedin: 'https://www.linkedin.com/in/ajay-kumar-33ba30110/',
-    email: 'mailto:ajay@foundercodes.com',
-  },
-  {
-    id: 't4',
-    name: 'Atul Sharma',
-    role: 'Branch Manager Noida',
-    avatar: atulSir,
-    linkedin: 'https://www.linkedin.com/in/atul-sharma-257b96a7/',
-    email: 'mailto:atul@foundercodes.com',
   },
 ];
 

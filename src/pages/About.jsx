@@ -14,11 +14,11 @@ import {
   ABOUT_HERO,
   ABOUT_PLATFORMS,
   ABOUT_STATS,
-  ABOUT_TEAM,
   ABOUT_VALUES,
   ABOUT_WHY_CHOOSE,
   JOURNEY_MILESTONES,
 } from '../constants/aboutData';
+import { useTeams } from '../hooks/useTeams';
 import SEO from '../components/seo/SEO';
 import { SEO_DATA } from '../constants/seoData';
 import SvgaPlayer from '../components/common/SvgaPlayer';
@@ -43,6 +43,8 @@ const staggerContainer = {
 };
 
 function About() {
+  const { data: teams = [] } = useTeams();
+
   return (
     <>
 
@@ -424,7 +426,7 @@ function About() {
                   viewport={viewportConfig}
                   className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:gap-2.5 xl:gap-4"
                 >
-                  {ABOUT_TEAM.map((member) => (
+                  {teams.map((member) => (
                     <motion.article
                       key={member.id}
                       variants={smoothCard}
@@ -436,12 +438,11 @@ function About() {
                     >
                       <div className="aspect-square w-full overflow-hidden bg-slate-100">
                         <motion.img
-                          
                           transition={{ duration: 0.55, ease: silkyEase }}
-                          src={member.avatar}
+                          src={member.image_url}
                           alt={member.name}
                           className="h-full w-full object-cover object-top"
-                          loading="lazy"
+                          decoding="async"
                         />
                       </div>
                       <div className="px-3 pt-2 pb-3 lg:px-2 xl:px-3">
@@ -449,37 +450,41 @@ function About() {
                           {member.name}
                         </h3>
                         <p className="mt-0.5 text-[12.5px] text-[#6B7280] lg:text-[11px] xl:text-[12.5px]">
-                          {member.role}
+                          {member.designation}
                         </p>
 
                         <div className="mt-4 flex items-center justify-center gap-3">
-                          <a
-                            href={member.linkedin}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`${member.name} LinkedIn`}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-800 transition hover:text-blue-600"
-                          >
-                            <svg
-                              className="h-4 w-4"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1.8"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              aria-hidden="true"
+                          {member.linkedin_url ? (
+                            <a
+                              href={member.linkedin_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${member.name} LinkedIn`}
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-800 transition hover:text-blue-600"
                             >
-                              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                              <rect width="4" height="12" x="2" y="9" />
-                              <circle cx="4" cy="4" r="2" />
-                            </svg>
-                          </a>
-                          <TeamEmailLink
-                            email={member.email}
-                            name={member.name}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-800 transition hover:text-blue-600"
-                          />
+                              <svg
+                                className="h-4 w-4"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                              >
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                <rect width="4" height="12" x="2" y="9" />
+                                <circle cx="4" cy="4" r="2" />
+                              </svg>
+                            </a>
+                          ) : null}
+                          {member.email ? (
+                            <TeamEmailLink
+                              email={member.email}
+                              name={member.name}
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-800 transition hover:text-blue-600"
+                            />
+                          ) : null}
                         </div>
                       </div>
                     </motion.article>

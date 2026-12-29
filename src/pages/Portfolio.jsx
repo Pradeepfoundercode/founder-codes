@@ -7,7 +7,6 @@ import DevelopmentProcess from '../components/common/DevelopmentProcess';
 import Icon from '../components/common/Icon';
 import ProjectCard from '../components/common/ProjectCard';
 import { Link } from 'react-router-dom';
-import { TESTIMONIALS_DATA } from '../constants/homeData';
 import {
   PORTFOLIO_CATEGORIES,
   PORTFOLIO_CTA,
@@ -15,6 +14,7 @@ import {
   PORTFOLIO_STATS,
 } from '../constants/portfolioData';
 import { usePortfolioProjects } from '../hooks/usePortfolioProjects';
+import { useTestimonials } from '../hooks/useTestimonials';
 import { SEO_DATA } from '../constants/seoData';
 import SEO from '../components/seo/SEO';
 import SvgaPlayer from '../components/common/SvgaPlayer';
@@ -30,6 +30,7 @@ import {
 
 function Portfolio() {
   const { data: portfolioProjects = [] } = usePortfolioProjects();
+  const { data: testimonials = [] } = useTestimonials();
   const [activeCategory, setActiveCategory] = useState('All Projects');
   const [testimonialStart, setTestimonialStart] = useState(0);
   const [expandedTestimonialId, setExpandedTestimonialId] = useState(null);
@@ -91,9 +92,9 @@ function Portfolio() {
       window.clearInterval(interval);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
-  }, [expandedTestimonialId, isTestimonialHovered]);
+  }, [expandedTestimonialId, isTestimonialHovered, testimonials.length]);
 
-  const maxTestimonialStart = Math.max(TESTIMONIALS_DATA.length - 3, 0);
+  const maxTestimonialStart = Math.max(testimonials.length - 3, 0);
 
   useEffect(() => {
     if (
@@ -376,17 +377,21 @@ function Portfolio() {
               onTouchEnd={() => setIsTestimonialHovered(false)}
               className="flex items-start gap-4 overflow-x-auto px-1 pb-3 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden"
             >
-              {TESTIMONIALS_DATA.map((item) => {
+              {testimonials.map((item) => {
                 const isExpanded = expandedTestimonialId === item.id;
+                const rating = Math.max(0, Number(item.rating) || 0);
+                const roleLabel = [item.designation, item.company]
+                  .filter(Boolean)
+                  .join(', ');
                 return (
                   <div key={item.id} className="w-[99%] shrink-0">
                     <article className="flex flex-col justify-between rounded-xl border border-slate-100 bg-white py-5 pl-3 pr-4 shadow-sm transition-shadow hover:shadow-md hover:shadow-blue-100">
                       <div className="flex items-start gap-3">
                         <img
-                          src={item.avatar}
+                          src={item.image_url}
                           alt={item.name}
                           className="h-14 w-14 shrink-0 rounded-full object-cover"
-                          loading="lazy"
+                          decoding="async"
                         />
                         <div className="min-w-0">
                           <p
@@ -394,7 +399,7 @@ function Portfolio() {
                               isExpanded ? '' : 'line-clamp-4'
                             }`}
                           >
-                            {item.quote}
+                            {item.testimonial}
                           </p>
                           <button
                             type="button"
@@ -412,94 +417,17 @@ function Portfolio() {
                             <h3 className="text-[15px] font-bold text-heading">
                               {item.name}
                             </h3>
-                            <p className="text-[13px] text-text-gray">
-                              {item.role}
-                            </p>
-                            <div
-                              className="mt-1.5 flex items-center gap-1"
-                              aria-label="5 out of 5 stars"
-                            >
-                              {Array.from({ length: 5 }).map((_, starIdx) => (
-                                <svg
-                                  key={starIdx}
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  width="24"
-                                  height="24"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="2"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  className="h-3.5 w-3.5 fill-current text-yellow-400"
-                                  aria-hidden="true"
-                                >
-                                  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                                </svg>
-                              ))}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="-mx-3 hidden overflow-hidden py-2 md:block">
-              <motion.div
-                className="flex items-start"
-                animate={{ x: `-${testimonialStart * (100 / 3)}%` }}
-                transition={{ duration: 0.65, ease: silkyEase }}
-              >
-                {TESTIMONIALS_DATA.map((item) => {
-                  const isExpanded = expandedTestimonialId === item.id;
-                  return (
-                    <div
-                      key={item.id}
-                      className="w-full shrink-0 px-3 md:w-1/3 md:px-2 lg:px-2.5 xl:px-3"
-                    >
-                      <article className="flex flex-col justify-between rounded-xl border border-slate-100 bg-white p-5 shadow-sm transition-shadow hover:shadow-md hover:shadow-blue-100 md:p-3.5 lg:p-4 xl:p-5">
-                        <div className="flex items-start gap-4 md:gap-2.5 lg:gap-3 xl:gap-4">
-                          <img
-                            src={item.avatar}
-                            alt={item.name}
-                            className="h-14 w-14 shrink-0 rounded-full object-cover md:h-10 md:w-10 lg:h-12 lg:w-12 xl:h-14 xl:w-14"
-                            loading="lazy"
-                          />
-                          <div className="min-w-0">
-                            <p
-                              className={`text-sm leading-relaxed text-text-gray italic md:text-xs lg:text-[13px] xl:text-sm ${
-                                isExpanded ? '' : 'line-clamp-4'
-                              }`}
-                            >
-                              {item.quote}
-                            </p>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setExpandedTestimonialId(
-                                  isExpanded ? null : item.id,
-                                )
-                              }
-                              className="mt-1.5 mb-3 cursor-pointer text-xs font-semibold text-blue-600 not-italic"
-                            >
-                              {isExpanded ? 'Read Less' : 'Read More'}
-                            </button>
-
-                            <div>
-                              <h3 className="text-[15px] font-bold text-heading">
-                                {item.name}
-                              </h3>
+                            {roleLabel ? (
                               <p className="text-[13px] text-text-gray">
-                                {item.role}
+                                {roleLabel}
                               </p>
+                            ) : null}
+                            {rating > 0 ? (
                               <div
                                 className="mt-1.5 flex items-center gap-1"
-                                aria-label="5 out of 5 stars"
+                                aria-label={`${rating} out of 5 stars`}
                               >
-                                {Array.from({ length: 5 }).map((_, starIdx) => (
+                                {Array.from({ length: rating }).map((_, starIdx) => (
                                   <svg
                                     key={starIdx}
                                     xmlns="http://www.w3.org/2000/svg"
@@ -518,6 +446,95 @@ function Portfolio() {
                                   </svg>
                                 ))}
                               </div>
+                            ) : null}
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="-mx-3 hidden overflow-hidden py-2 md:block">
+              <motion.div
+                className="flex items-start"
+                animate={{ x: `-${testimonialStart * (100 / 3)}%` }}
+                transition={{ duration: 0.65, ease: silkyEase }}
+              >
+                {testimonials.map((item) => {
+                  const isExpanded = expandedTestimonialId === item.id;
+                  const rating = Math.max(0, Number(item.rating) || 0);
+                  const roleLabel = [item.designation, item.company]
+                    .filter(Boolean)
+                    .join(', ');
+                  return (
+                    <div
+                      key={item.id}
+                      className="w-full shrink-0 px-3 md:w-1/3 md:px-2 lg:px-2.5 xl:px-3"
+                    >
+                      <article className="flex flex-col justify-between rounded-xl border border-slate-100 bg-white p-5 shadow-sm transition-shadow hover:shadow-md hover:shadow-blue-100 md:p-3.5 lg:p-4 xl:p-5">
+                        <div className="flex items-start gap-4 md:gap-2.5 lg:gap-3 xl:gap-4">
+                          <img
+                            src={item.image_url}
+                            alt={item.name}
+                            className="h-14 w-14 shrink-0 rounded-full object-cover md:h-10 md:w-10 lg:h-12 lg:w-12 xl:h-14 xl:w-14"
+                            decoding="async"
+                          />
+                          <div className="min-w-0">
+                            <p
+                              className={`text-sm leading-relaxed text-text-gray italic md:text-xs lg:text-[13px] xl:text-sm ${
+                                isExpanded ? '' : 'line-clamp-4'
+                              }`}
+                            >
+                              {item.testimonial}
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setExpandedTestimonialId(
+                                  isExpanded ? null : item.id,
+                                )
+                              }
+                              className="mt-1.5 mb-3 cursor-pointer text-xs font-semibold text-blue-600 not-italic"
+                            >
+                              {isExpanded ? 'Read Less' : 'Read More'}
+                            </button>
+
+                            <div>
+                              <h3 className="text-[15px] font-bold text-heading">
+                                {item.name}
+                              </h3>
+                              {roleLabel ? (
+                                <p className="text-[13px] text-text-gray">
+                                  {roleLabel}
+                                </p>
+                              ) : null}
+                              {rating > 0 ? (
+                                <div
+                                  className="mt-1.5 flex items-center gap-1"
+                                  aria-label={`${rating} out of 5 stars`}
+                                >
+                                  {Array.from({ length: rating }).map((_, starIdx) => (
+                                    <svg
+                                      key={starIdx}
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      width="24"
+                                      height="24"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      strokeWidth="2"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      className="h-3.5 w-3.5 fill-current text-yellow-400"
+                                      aria-hidden="true"
+                                    >
+                                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+                                    </svg>
+                                  ))}
+                                </div>
+                              ) : null}
                             </div>
                           </div>
                         </div>

@@ -15,7 +15,6 @@ import client2 from '../assets/client/client2.png';
 import client3 from '../assets/client/client3.png';
 import client4 from '../assets/client/client4.png';
 import client5 from '../assets/client/client5.png';
-import client6 from '../assets/client/client6.png';
 
 import phoneIcon from '../assets/phoneIcon.png';
 import laptopIcon from '../assets/laptopIcon.png';
@@ -54,11 +53,6 @@ import memory2 from '../assets/gallery/test2.jpeg';
 import memory3 from '../assets/gallery/test3.jpeg';
 import memory4 from '../assets/gallery/test4.jpeg';
 import memory5 from '../assets/gallery/test5.jpg';
-
-import sahilSir from '../assets/team/sahilSir.png';
-import harshSir from '../assets/team/harshSir.png';
-import ajaySir from '../assets/team/ajaySir.png';
-import atulSir from '../assets/team/AtulSir.png';
 
 export const HERO_DATA = {
   badge: 'Top Rated IT Solutions Company',
@@ -245,80 +239,10 @@ export const INDUSTRIES_DATA = [
   { id: 'logistics', name: 'Logistics', iconImg: logisticIcon, bg: 'bg-teal-50', text: 'text-teal-600' },
 ];
 
-export const TESTIMONIALS_DATA = [
-  {
-    id: 't1',
-    name: 'Sachin Hegdekudgi',
-    role: 'Founder & CEO, Rootsgood',
-    avatar: client6,
-    quote:
-      'Great work by Founder Code in successfully delivering the RootsGoods MVP3 project on time with exceptional efficiency and professionalism. The team maintained clear communication throughout every sprint and delivered a reliable, scalable product that exceeded our expectations.',
-  },
-  {
-    id: 't2',
-    name: 'Snigdha Ritesh',
-    role: 'Founder, Pink sakti',
-    avatar: client1,
-    quote:
-      "Founder Code Technology proved to be an exceptional technology partner in developing our women's safety application. Their team went beyond technical execution, taking the time to understand our mission and vision. With dedication, professionalism, and commitment, they delivered a meaningful solution that promotes safety, confidence, and empowerment for women. We truly appreciate their support, collaboration, and effort in bringing this important initiative to life and creating a positive social impact.",
-  },
-  {
-    id: 't3',
-    name: 'Alauddin Syed',
-    role: 'Founder & CEO, Bharat svasthya',
-    avatar: client2,
-    quote:
-      'Founder Code Technology played a key role in transforming our healthcare vision into reality. Their team demonstrated professionalism, technical expertise, and strong ownership from architecture planning through deployment, helping us launch a dependable platform for patients and providers.',
-  },
-  {
-    id: 't4',
-    name: 'Ganga Gupta',
-    role: 'Founder & CEO, Financekaart',
-    avatar: client5,
-    quote:
-      "Founder Code Technology was instrumental in developing Financekaart's website, CRM, and loan mobile application. Their team demonstrated strong technical depth, timely delivery, and responsive support that helped streamline our entire digital lending workflow.",
-  },
-];
-
 export const GALLERY_IMAGES = [
   { id: 'g1', label: 'Team Celebration', src: memory1 },
   { id: 'g2', label: 'Office Collaboration', src: memory2 },
   { id: 'g3', label: 'Annual Meetup', src: memory3 },
   { id: 'g4', label: 'Hackathon Day', src: memory4 },
   { id: 'g5', label: 'Team Event', src: memory5 },
-];
-
-export const LEADERSHIP_TEAM = [
-  {
-    id: 'l1',
-    name: 'Sahil Jaiswal',
-    role: 'Founder & CEO',
-    avatar: sahilSir,
-    linkedin: 'https://www.linkedin.com/in/sahil-jaiswal-29828a18a/',
-    email: 'mailto:sahil@foundercodes.com',
-  },
-  {
-    id: 'l2',
-    name: 'Harsh Singh',
-    role: 'Co-Founder',
-    avatar: harshSir,
-    linkedin: 'https://www.linkedin.com/in/harsh-singh-aa1632232/',
-    email: 'mailto:harsh@foundercodes.com',
-  },
-  {
-    id: 'l3',
-    name: 'Ajay Kumar',
-    role: 'Co-Founder',
-    avatar: ajaySir,
-    linkedin: 'https://www.linkedin.com/in/ajay-kumar-33ba30110/',
-    email: 'mailto:ajay@foundercodes.com',
-  },
-  {
-    id: 'l4',
-    name: 'Atul Sharma',
-    role: 'Branch Manager Noida',
-    avatar: atulSir,
-    linkedin: 'https://www.linkedin.com/in/atul-sharma-257b96a7/',
-    email: 'mailto:atul@foundercodes.com',
-  },
 ];

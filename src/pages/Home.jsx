@@ -17,15 +17,15 @@ import {
   GALLERY_IMAGES,
   HERO_DATA,
   INDUSTRIES_DATA,
-  LEADERSHIP_TEAM,
   PROCESS_STEPS,
   SERVICES_DATA,
   STATS_DATA,
   TECH_STACK,
-  TESTIMONIALS_DATA,
   WHY_CHOOSE_DATA,
 } from '../constants/homeData';
 import { usePortfolioProjects } from '../hooks/usePortfolioProjects';
+import { useTeams } from '../hooks/useTeams';
+import { useTestimonials } from '../hooks/useTestimonials';
 import SEO from '../components/seo/SEO';
 import { SEO_DATA } from '../constants/seoData';
 
@@ -65,6 +65,8 @@ const portfolioViewport = {
 
 function Home() {
   const { data: portfolioProjects = [] } = usePortfolioProjects();
+  const { data: teams = [] } = useTeams();
+  const { data: testimonials = [] } = useTestimonials();
   const [expandedTestimonials, setExpandedTestimonials] = useState({});
   const [isProjectsPaused, setIsProjectsPaused] = useState(false);
   const testimonialsTrackRef = useRef(null);
@@ -735,8 +737,12 @@ function Home() {
       viewport={viewportConfig}
       className="mt-3.5 flex items-start gap-4 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-2 lg:gap-[20.5px] lg:overflow-visible lg:pb-0 xl:grid-cols-4"
     >
-      {TESTIMONIALS_DATA.map((item) => {
+      {testimonials.map((item) => {
         const isExpanded = !!expandedTestimonials[item.id];
+        const rating = Math.max(0, Number(item.rating) || 0);
+        const roleLabel = [item.designation, item.company]
+          .filter(Boolean)
+          .join(', ');
 
         return (
           <motion.article
@@ -751,7 +757,7 @@ function Home() {
             <div>
               <div className="flex items-center gap-3">
                 <ImagePlaceholder
-                  src={item.avatar}
+                  src={item.image_url}
                   alt={item.name}
                   label=""
                   className="h-12 w-12 shrink-0 rounded-full"
@@ -762,42 +768,46 @@ function Home() {
                   <h3 className="truncate text-[15px] font-bold text-slate-900">
                     {item.name}
                   </h3>
-                  <p className="truncate text-xs text-brand-muted">
-                    {item.role}
-                  </p>
+                  {roleLabel ? (
+                    <p className="truncate text-xs text-brand-muted">
+                      {roleLabel}
+                    </p>
+                  ) : null}
                 </div>
               </div>
 
-              <div
-                className="mt-3 flex items-center gap-0.5 text-yellow-400"
-                aria-label="5 out of 5 stars"
-              >
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <svg
-                    key={star}
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400"
-                    aria-hidden="true"
-                  >
-                    <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                  </svg>
-                ))}
-              </div>
+              {rating > 0 ? (
+                <div
+                  className="mt-3 flex items-center gap-0.5 text-yellow-400"
+                  aria-label={`${rating} out of 5 stars`}
+                >
+                  {Array.from({ length: rating }).map((_, starIdx) => (
+                    <svg
+                      key={starIdx}
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400"
+                      aria-hidden="true"
+                    >
+                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+                    </svg>
+                  ))}
+                </div>
+              ) : null}
 
               <p
                 className={`mt-2.5 text-[14px] leading-relaxed text-brand-muted ${
                   isExpanded ? "" : "line-clamp-4"
                 }`}
               >
-                {item.quote}
+                {item.testimonial}
               </p>
             </div>
 
@@ -943,7 +953,7 @@ function Home() {
                 viewport={viewportConfig}
                 className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 md:gap-1.5 lg:gap-2.5 xl:gap-4"
               >
-                {LEADERSHIP_TEAM.map((member) => (
+                {teams.map((member) => (
                   <motion.article
                     key={member.id}
                     variants={smoothCard}
@@ -954,7 +964,7 @@ function Home() {
                     className="flex min-h-[240px] flex-col items-center justify-center rounded-2xl border border-slate-100 bg-white px-4 py-5 text-center shadow-xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 md:min-h-[195px] md:px-1 md:py-3 lg:min-h-[210px] lg:px-2 lg:py-4 xl:min-h-[240px] xl:px-4 xl:py-5"
                   >
                     <ImagePlaceholder
-                      src={member.avatar}
+                      src={member.image_url}
                       alt={member.name}
                       label="Photo"
                       className="h-26 w-26 rounded-full md:h-14 md:w-14 lg:h-18 lg:w-18 xl:h-26 xl:w-26"
@@ -964,35 +974,39 @@ function Home() {
                       {member.name}
                     </h3>
                     <p className="mt-0.5 text-xs text-brand-muted md:text-[9px] lg:text-[10.5px] xl:text-xs">
-                      {member.role}
+                      {member.designation}
                     </p>
 
                     <div className="mt-4 flex items-center gap-3 text-black">
-                      <a
-                        href={member.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${member.name} LinkedIn`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full transition hover:text-blue-600"
-                      >
-                        <svg
-                          className="h-4 w-4"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          strokeWidth={1.8}
-                          aria-hidden="true"
+                      {member.linkedin_url ? (
+                        <a
+                          href={member.linkedin_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${member.name} LinkedIn`}
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-full transition hover:text-blue-600"
                         >
-                          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                          <rect width="4" height="12" x="2" y="9" />
-                          <circle cx="4" cy="4" r="2" />
-                        </svg>
-                      </a>
-                      <TeamEmailLink
-                        email={member.email}
-                        name={member.name}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full transition hover:text-blue-600"
-                      />
+                          <svg
+                            className="h-4 w-4"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            strokeWidth={1.8}
+                            aria-hidden="true"
+                          >
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect width="4" height="12" x="2" y="9" />
+                            <circle cx="4" cy="4" r="2" />
+                          </svg>
+                        </a>
+                      ) : null}
+                      {member.email ? (
+                        <TeamEmailLink
+                          email={member.email}
+                          name={member.name}
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-full transition hover:text-blue-600"
+                        />
+                      ) : null}
                     </div>
                   </motion.article>
                 ))}

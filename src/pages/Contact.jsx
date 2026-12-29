@@ -3,7 +3,10 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { contactSchema } from '../validation/contactSchema';
-import { useContactMutation } from '../hooks/useContactMutation';
+import {
+  useContactMutation,
+  useNewsletterMutation,
+} from '../hooks/useContactMutation';
 import Breadcrumb from '../components/common/Breadcrumb';
 import Icon from '../components/common/Icon';
 import contactMail from '../assets/contactMail.png';
@@ -90,6 +93,8 @@ function Contact() {
   }, [toast]);
 
   const { mutateAsync: sendContactMessage, isPending } = useContactMutation();
+  const { mutateAsync: subscribeToNewsletter, isPending: isSubscribing } =
+    useNewsletterMutation();
 
   const {
     register,
@@ -116,11 +121,32 @@ function Contact() {
     }
   };
 
-  const handleNewsletter = (e) => {
+  const handleNewsletter = async (e) => {
     e.preventDefault();
-    if (!newsletterEmail.trim()) return;
-    setSubscribed(true);
-    setNewsletterEmail('');
+    const email = newsletterEmail.trim();
+    if (!email) return;
+
+    try {
+      const result = await subscribeToNewsletter({
+        email,
+        source: 'contact',
+      });
+      if (result?.message) {
+        setToast({
+          type: result?.success === false ? 'error' : 'success',
+          text: result.message,
+        });
+      }
+      if (result?.success !== false) {
+        setSubscribed(true);
+        setNewsletterEmail('');
+      }
+    } catch (error) {
+      const errorMessage = error?.response?.data?.message || error?.message;
+      if (errorMessage) {
+        setToast({ type: 'error', text: errorMessage });
+      }
+    }
   };
 
   return (
@@ -684,7 +710,7 @@ function Contact() {
               <div className="flex w-full shrink-0 items-center gap-5 md:w-auto md:gap-2.5 lg:w-auto lg:gap-4 xl:gap-5">
                 <form
                   onSubmit={handleNewsletter}
-                  className="flex w-full max-w-md items-center rounded-xl bg-white p-1.5 shadow-sm md:w-[235px] lg:w-[320px] xl:w-[420px]"
+                  className="flex w-full max-w-md items-center rounded-xl bg-white p-1 shadow-sm sm:p-1.5 md:w-[235px] lg:w-[320px] xl:w-[420px]"
                 >
                   <input
                     type="email"
@@ -693,11 +719,12 @@ function Contact() {
                     onChange={(e) => setNewsletterEmail(e.target.value)}
                     placeholder="Enter your email"
                     aria-label="Email address for newsletter"
-                    className="w-full min-w-0 bg-transparent px-3.5 text-xs text-heading placeholder-slate-400 focus:outline-none sm:text-sm md:px-2.5 md:text-xs lg:px-3.5 lg:text-sm"
+                    className="w-full min-w-0 bg-transparent px-2.5 text-xs text-heading placeholder-slate-400 focus:outline-none sm:px-3.5 sm:text-sm md:px-2.5 md:text-xs lg:px-3.5 lg:text-sm"
                   />
                   <button
                     type="submit"
-                    className="shrink-0 cursor-pointer rounded-lg bg-accent-green px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-emerald-600 sm:text-sm md:px-3 md:py-2 md:text-xs lg:px-4 lg:py-2.5 lg:text-sm xl:px-5"
+                    disabled={isSubscribing}
+                    className="shrink-0 cursor-pointer rounded-lg bg-accent-green px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-60 sm:px-5 sm:py-2.5 sm:text-sm md:px-3 md:py-2 md:text-xs lg:px-4 lg:py-2.5 lg:text-sm xl:px-5"
                   >
                     {subscribed ? 'Subscribed' : 'Subscribe'}
                   </button>

@@ -29,6 +29,14 @@ import {
   fetchAndPreloadLegalExperts,
   LEGAL_EXPERTS_QUERY_KEY,
 } from './hooks/useLegalExperts';
+import {
+  fetchAndPreloadTeams,
+  TEAMS_QUERY_KEY,
+} from './hooks/useTeams';
+import {
+  fetchAndPreloadTestimonials,
+  TESTIMONIALS_QUERY_KEY,
+} from './hooks/useTestimonials';
 
 // --------------------------------------------------
 // INITIAL LOADING CACHE
@@ -79,6 +87,18 @@ function AppContent() {
           .prefetchQuery({
             queryKey: LEGAL_EXPERTS_QUERY_KEY,
             queryFn: fetchAndPreloadLegalExperts,
+          })
+          .catch(() => {});
+        void queryClient
+          .prefetchQuery({
+            queryKey: TEAMS_QUERY_KEY,
+            queryFn: fetchAndPreloadTeams,
+          })
+          .catch(() => {});
+        void queryClient
+          .prefetchQuery({
+            queryKey: TESTIMONIALS_QUERY_KEY,
+            queryFn: fetchAndPreloadTestimonials,
           })
           .catch(() => {});
 
