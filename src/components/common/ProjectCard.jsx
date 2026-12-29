@@ -238,9 +238,10 @@ function ProjectCard({
                 whileHover={{ scale: 1.08 }}
                 transition={{ duration: 0.2 }}
                 aria-label={platform.label}
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-blue-500/40 bg-white text-blue-600 transition hover:border-btn-bg hover:bg-btn-bg hover:text-white"
+                className="group/btn relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-blue-500/40 bg-white text-blue-600 transition hover:border-btn-bg hover:bg-btn-bg hover:text-white"
               >
                 <PlatformIcon type={platform.type} />
+                <PlatformTooltip label={platform.label} />
               </motion.a>
             ) : (
               <motion.span
@@ -248,15 +249,27 @@ function ProjectCard({
                 whileHover={{ scale: 1.08 }}
                 transition={{ duration: 0.2 }}
                 aria-label={platform.label}
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-blue-500/40 bg-white text-blue-600 transition hover:border-btn-bg hover:bg-btn-bg hover:text-white"
+                className="group/btn relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-blue-500/40 bg-white text-blue-600 transition hover:border-btn-bg hover:bg-btn-bg hover:text-white"
               >
                 <PlatformIcon type={platform.type} />
+                <PlatformTooltip label={platform.label} />
               </motion.span>
             ),
           )}
         </div>
       )}
     </motion.article>
+  );
+}
+
+function PlatformTooltip({ label }) {
+  if (!label) return null;
+
+  return (
+    <span className="pointer-events-none absolute -top-9 left-1/2 z-20 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-full border border-blue-100 bg-white px-2.5 py-1 text-[11px] font-semibold text-blue-600 opacity-0 shadow-md shadow-blue-100/80 transition-all duration-200 group-hover/btn:translate-y-0 group-hover/btn:opacity-100">
+      {label}
+      <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 border-r border-b border-blue-100 bg-white" />
+    </span>
   );
 }
 

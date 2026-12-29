@@ -123,7 +123,7 @@ function AppContent() {
       <div className="flex min-h-screen w-full items-center justify-center bg-white">
         <SvgaPlayer
           src={founderCodeLoaderSvga}
-          className="h-72 w-72 sm:h-80 sm:w-80"
+          className="h-72 w-72 sm:h-80 sm:w-80"  
         />
       </div>
     );

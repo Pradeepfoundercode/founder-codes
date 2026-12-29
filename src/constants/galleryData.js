@@ -1,7 +1,7 @@
 import { COMPANY_METRICS } from './homeData';
 import blackGridIcon from '../assets/icons/blackGrid.png';
 import teamIcon from '../assets/icons/team.png';
-import eventIcon from '../assets/icons/event.png';
+import gameIcon from '../assets/icons/game.webp';
 import buildingIcon from '../assets/icons/building.png';
 import celebrationIcon from '../assets/icons/giftBox.png';
 import workIcon from '../assets/icons/work.png';
@@ -11,15 +11,15 @@ import awardIcon from '../assets/icons/award-icon.webp';
 export const GALLERY_HERO = {
   title: 'Gallery',
   subtitle:
-    'A glimpse of our journey, workplace, team, events, and celebrations that define our culture and passion.',
+    'A glimpse of our journey, workplace, team, games, and celebrations that define our culture and passion.',
 };
 
 export const GALLERY_CATEGORIES = [
   { id: 'All Photos', label: 'All Photos', iconImg: blackGridIcon },
   { id: 'Team', label: 'Team', iconImg: teamIcon },
-  { id: 'Events', label: 'Events', iconImg: eventIcon },
+  { id: 'Game', label: 'Game', iconImg: gameIcon, iconClassName: 'scale-[1.35]' },
   { id: 'Office', label: 'Office', iconImg: buildingIcon },
-  { id: 'Celebrations', label: 'Celebrations', iconImg: celebrationIcon },
+  { id: 'Celebration', label: 'Celebrations', iconImg: celebrationIcon },
   { id: 'Work', label: 'Work', iconImg: workIcon },
   { id: 'CSR', label: 'CSR', iconImg: csrIcon },
   { id: 'Award', label: 'Award', iconImg: awardIcon, iconClassName: 'scale-125' },
@@ -35,10 +35,10 @@ export const GALLERY_TOPICS = [
   },
   {
     id: 'gt2',
-    title: 'Events',
+    title: 'Game',
     description:
-      'Conferences, meetups, workshops and industry events we participate in.',
-    iconImg: eventIcon,
+      'Fun games, team competitions, indoor activities and recreational moments.',
+    iconImg: gameIcon,
     iconBg: 'bg-emerald-50',
   },
   {

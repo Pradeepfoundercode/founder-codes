@@ -46,12 +46,22 @@ function mapProject(item) {
     platforms: [...(item.links || [])]
       .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
       .map((link) => {
-        const type = (link.name || '').trim().toLowerCase();
-        if (type === 'web') return { type: 'web', label: `${item.name} Web`, url: link.url };
-        if (type === 'app' || type === 'android') {
-          return { type: 'android', label: `${item.name} App`, url: link.url };
-        }
-        return null;
+        const name = (link.name || '').trim();
+        const lower = name.toLowerCase();
+        const url = link.url || '';
+        if (!name && !url) return null;
+
+        const isAndroid =
+          lower.includes('app') ||
+          lower.includes('android') ||
+          lower.includes('play') ||
+          url.includes('play.google.com');
+
+        return {
+          type: isAndroid ? 'android' : 'web',
+          label: name,
+          url,
+        };
       })
       .filter(Boolean),
   };
