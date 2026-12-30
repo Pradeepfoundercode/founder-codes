@@ -518,7 +518,7 @@ function Home() {
   variants={staggerContainer}
   initial="hidden"
   whileInView="visible"
-  viewport={{ once: true, amount: 0.15 }}
+  viewport={viewportConfig}
   className="
     mt-5 flex items-start
     gap-3.5 overflow-x-auto pb-3 pt-5

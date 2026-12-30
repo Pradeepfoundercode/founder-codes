@@ -207,6 +207,7 @@ function Experts() {
                     transition={{ duration: 1.15, delay: 0.16, ease: silkyEase }}
                     src={EXPERTS_HERO.heroImage}
                     alt="FounderCode leadership, advisors and legal experts"
+                    decoding="sync"
                     className="w-full rounded-2xl object-contain lg:scale-105"
                   />
                 </motion.div>

@@ -169,6 +169,7 @@ function About() {
                   transition={{ duration: 1.15, delay: 0.16, ease: silkyEase }}
                   src={ABOUT_HERO.officeImage}
                   alt="Founder Code team working in office"
+                  decoding="sync"
                   className="aspect-[16/10] w-full object-fill lg:aspect-auto lg:h-[388px]"
                 />
               </motion.div>

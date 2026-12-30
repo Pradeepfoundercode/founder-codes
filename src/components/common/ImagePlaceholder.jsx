@@ -10,7 +10,7 @@ function ImagePlaceholder({
   imgClassName = 'h-full w-full object-cover',
 }) {
   if (src) {
-    return <img src={src} alt={alt} className={imgClassName} loading="lazy" />;
+    return <img src={src} alt={alt} decoding="sync" className={imgClassName} />;
   }
 
   return (

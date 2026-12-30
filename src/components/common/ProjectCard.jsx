@@ -208,8 +208,8 @@ function ProjectCard({
                     key={techName}
                     src={logo}
                     alt={techName}
+                    decoding="sync"
                     className="h-5 w-auto object-contain"
-                    loading="lazy"
                   />
                 ) : (
                   <span

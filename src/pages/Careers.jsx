@@ -252,6 +252,7 @@ function Careers() {
                   <img
                     src={CAREERS_HERO.heroImage}
                     alt="Founder Code team collaborating"
+                    decoding="sync"
                     className="aspect-[16/10] w-full object-fill"
                   />
                 </motion.div>
