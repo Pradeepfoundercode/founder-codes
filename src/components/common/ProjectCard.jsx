@@ -150,6 +150,21 @@ function ProjectCard({
     ? { variants }
     : {
         layout: enableLayout,
+        initial: { opacity: 0, y: 35, scale: 0.98 },
+        whileInView: { opacity: 1, y: 0, scale: 1 },
+        exit: enableLayout
+          ? {
+              opacity: 0,
+              scale: 0.96,
+              transition: { duration: 0.25 },
+            }
+          : undefined,
+        viewport: { once: false, amount: 0.15 },
+        transition: {
+          duration: 1,
+          delay: Math.min(index * 0.08, 0.4),
+          ease: silkyEase,
+        },
       };
 
   return (

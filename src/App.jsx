@@ -64,7 +64,7 @@ function AppContent() {
 
     const initializeWebsite = async () => {
       try {
-        // Stage 1: Wait for Home page assets + Home APIs (Portfolio, Teams, Testimonials) so Home renders 100% complete.
+        // Stage 1: Wait for Home + About critical assets, all SVGAs, and all APIs so Home, About, Portfolio, Gallery & Experts are ready.
         await Promise.allSettled([
           initializeHomepage(),
           queryClient.prefetchQuery({
@@ -79,31 +79,25 @@ function AppContent() {
             queryKey: TESTIMONIALS_QUERY_KEY,
             queryFn: fetchAndPreloadTestimonials,
           }),
+          queryClient.prefetchQuery({
+            queryKey: ['gallery-photos', 'All Photos'],
+            queryFn: () => fetchAndPreloadGalleryPhotos('All Photos'),
+          }),
+          queryClient.prefetchQuery({
+            queryKey: MENTORS_QUERY_KEY,
+            queryFn: fetchAndPreloadMentors,
+          }),
+          queryClient.prefetchQuery({
+            queryKey: LEGAL_EXPERTS_QUERY_KEY,
+            queryFn: fetchAndPreloadLegalExperts,
+          }),
         ]);
 
         if (!mounted) return;
 
-        // Stage 2: Open Home page immediately and preload all remaining pages & APIs in the background.
+        // Stage 2: Open Home page and preload any remaining local images in the background.
         setHomeReady(true);
         void preloadRemainingAssets();
-        void queryClient
-          .prefetchQuery({
-            queryKey: ['gallery-photos', 'All Photos'],
-            queryFn: () => fetchAndPreloadGalleryPhotos('All Photos'),
-          })
-          .catch(() => {});
-        void queryClient
-          .prefetchQuery({
-            queryKey: MENTORS_QUERY_KEY,
-            queryFn: fetchAndPreloadMentors,
-          })
-          .catch(() => {});
-        void queryClient
-          .prefetchQuery({
-            queryKey: LEGAL_EXPERTS_QUERY_KEY,
-            queryFn: fetchAndPreloadLegalExperts,
-          })
-          .catch(() => {});
       } catch (error) {
         console.error(
           'Homepage initialization error:',

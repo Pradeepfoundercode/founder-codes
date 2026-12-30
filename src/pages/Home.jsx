@@ -861,7 +861,6 @@ function Home() {
         src={GALLERY_IMAGES[0].src}
         alt={GALLERY_IMAGES[0].label}
         className="h-full w-full object-fill"
-        loading="lazy"
       />
     </motion.div>
 
@@ -875,7 +874,6 @@ function Home() {
           src={GALLERY_IMAGES[1].src}
           alt={GALLERY_IMAGES[1].label}
           className="h-full w-full object-fill"
-          loading="lazy"
         />
       </motion.div>
 
@@ -887,7 +885,6 @@ function Home() {
           src={GALLERY_IMAGES[2].src}
           alt={GALLERY_IMAGES[2].label}
           className="h-full w-full object-fill"
-          loading="lazy"
         />
       </motion.div>
     </div>
@@ -902,7 +899,6 @@ function Home() {
           src={GALLERY_IMAGES[3].src}
           alt={GALLERY_IMAGES[3].label}
           className="h-full w-full object-fill"
-          loading="lazy"
         />
       </motion.div>
 
@@ -914,14 +910,11 @@ function Home() {
           src={GALLERY_IMAGES[4].src}
           alt={GALLERY_IMAGES[4].label}
           className="h-full w-full object-fill"
-          loading="lazy"
         />
       </motion.div>
 
       {/* View More Button */}
-      <motion.div
-        variants={smoothCard}
-      >
+      <motion.div variants={smoothCard}>
         <Link
           to="/gallery"
           className="flex h-9 items-center justify-center gap-1 rounded-xl bg-brand-badge px-2 text-[10px] leading-[1.1] font-semibold text-blue-600 transition-colors hover:bg-blue-100 sm:h-11 sm:text-[11px] md:h-9 md:px-1 md:text-[9px] lg:h-11 lg:px-2 lg:text-[11px]"

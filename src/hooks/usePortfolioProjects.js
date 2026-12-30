@@ -73,14 +73,7 @@ export async function fetchAndPreloadProjects() {
 
   const imageUrls = projects.map((p) => p.image).filter(Boolean);
   if (imageUrls.length > 0) {
-    const homeImages = imageUrls.slice(0, 6);
-    const remainingImages = imageUrls.slice(6);
-
-    await preloadAssetGroup(homeImages, 'high');
-
-    if (remainingImages.length > 0) {
-      void preloadAssetGroup(remainingImages, 'low');
-    }
+    await preloadAssetGroup(imageUrls, 'high');
   }
 
   return projects;
