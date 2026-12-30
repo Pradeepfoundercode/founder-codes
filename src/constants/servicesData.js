@@ -9,7 +9,6 @@ import cloudIcon from '../assets/cloudIcon.png';
 import greenUiUxIcon from '../assets/greenUIUX.png';
 
 import cta_people_motion_v2 from '../assets/service/cta_people_motion_v2.svga';
-import ctaRocketImg from '../assets/ctaRocket.png';
 
 export const SERVICES_HERO = {
   titleLine1: 'Digital Solutions',
@@ -205,5 +204,4 @@ export const SERVICES_FAQS = [
 
 export const SERVICES_CTA = {
   leftImage: cta_people_motion_v2,
-  rightImage: ctaRocketImg,
 };

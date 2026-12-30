@@ -115,6 +115,8 @@ export const getCriticalAssets = () => {
     ABOUT_PLATFORMS,
     ABOUT_STATS,
     ABOUT_VALUES,
+
+    ...allLocalAssets.filter(isSvga),
   ])];
 };
 
