@@ -16,6 +16,13 @@ import {
   STATS_DATA,
 } from '../constants/homeData';
 
+import {
+  ABOUT_HERO,
+  ABOUT_PLATFORMS,
+  ABOUT_STATS,
+  ABOUT_VALUES,
+} from '../constants/aboutData';
+
 // --------------------------------------------------
 // SHARED CACHE
 // --------------------------------------------------
@@ -103,6 +110,11 @@ export const getCriticalAssets = () => {
     PROCESS_STEPS,
     TECH_STACK,
     STATS_DATA,
+
+    ABOUT_HERO,
+    ABOUT_PLATFORMS,
+    ABOUT_STATS,
+    ABOUT_VALUES,
   ])];
 };
 
@@ -141,7 +153,7 @@ export const preloadImage = (src, priority = 'low') => {
 
     const timeout = window.setTimeout(() => {
       finish(false);
-    }, 5000);
+    }, 20000);
 
     const finish = (success) => {
       if (settled) return;
@@ -301,7 +313,7 @@ const preloadParallel = async (
 // PRELOAD ASSET GROUP
 // --------------------------------------------------
 
-const preloadAssetGroup = async (
+export const preloadAssetGroup = async (
   assets,
   priority = 'low'
 ) => {

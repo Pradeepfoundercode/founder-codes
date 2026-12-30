@@ -7,7 +7,6 @@ export const COMPANY_METRICS = {
   clientSatisfaction: '100%',
 };
 
-import heroImage from '../assets/heroImage.png';
 import teamworkAnimation from '../assets/teamwork_animated.svga';
 
 import client1 from '../assets/client/client1.png';
@@ -64,7 +63,6 @@ export const HERO_DATA = {
   primaryCta: 'Get Free Estimation',
   secondaryCta: 'View Our Portfolio',
   trustedLabel: 'Trusted by 150+ Clients Worldwide',
-  heroImage,
   clientAvatars: [client1, client2, client3, client4, client5],
 };
 

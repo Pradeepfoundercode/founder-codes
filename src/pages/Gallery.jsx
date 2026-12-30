@@ -384,69 +384,46 @@ function Gallery() {
             })}
           </motion.div>
 
-          <motion.div
-            layout
-            className="mx-auto mt-8 mb-8 grid max-w-[1340px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            <AnimatePresence mode="popLayout">
-              {visiblePhotos.map((photo, index) => (
-                <motion.div
-                  layout
-                  key={photo.id}
-                  initial={{ opacity: 0, y: 20, scale: 0.98 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{
-                    opacity: 0,
-                    scale: 0.96,
-                    transition: { duration: 0.25 },
-                  }}
-                  viewport={{ once: false, amount: 0.1 }}
-                  transition={{
-                    duration: 0.65,
-                    delay: Math.min(index * 0.05, 0.25),
-                    ease: silkyEase,
-                  }}
-                  whileHover={{
-                    y: -4,
-                    transition: { duration: 0.35, ease: silkyEase },
-                  }}
-                  className="group overflow-hidden rounded-xl bg-slate-50 shadow-2xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100"
-                >
-                  <div className="relative">
-                    <img
-                      src={photo.src}
-                      alt={photo.alt}
-                      decoding="async"
-                      className="h-60 w-full object-fill transition duration-500 sm:h-[272px]"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setSelectedPhoto(photo)}
-                      aria-label={`View larger image: ${photo.alt}`}
-                      className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus-visible:opacity-100"
+          <div className="mx-auto mt-8 mb-8 grid max-w-[1340px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {visiblePhotos.map((photo) => (
+              <div
+                key={photo.id}
+                className="group overflow-hidden rounded-xl bg-slate-50 shadow-2xs transition duration-300 hover:-translate-y-1 hover:shadow-md hover:shadow-blue-100"
+              >
+                <div className="relative">
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    decoding="async"
+                    className="h-60 w-full object-fill transition duration-500 sm:h-[272px]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setSelectedPhoto(photo)}
+                    aria-label={`View larger image: ${photo.alt}`}
+                    className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus-visible:opacity-100"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-5 w-5 text-white drop-shadow-md"
+                      aria-hidden="true"
                     >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-5 w-5 text-white drop-shadow-md"
-                        aria-hidden="true"
-                      >
-                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                        <circle cx="12" cy="12" r="3" />
-                      </svg>
-                    </button>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+                      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
 
           {hasMore && (
             <motion.div

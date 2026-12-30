@@ -1,8 +1,5 @@
 
 import hero_motion_v4 from '../assets/service/hero_motion_v4.svga';
-import groceryImg from '../assets/service/grocery.png';
-import logisticImg from '../assets/service/logistic.png';
-import ottImg from '../assets/service/ott.png';
 
 import phoneIcon from '../assets/phoneIcon.png';
 import greenWorldIcon from '../assets/greenWorld.png';
@@ -164,33 +161,6 @@ export const SERVICES_PROCESS = [
     title: 'Launch',
     description: 'Smooth deployment, monitoring & ongoing support.',
     icon: 'rocket',
-  },
-];
-
-export const FEATURED_CASE_STUDIES = [
-  {
-    id: 'grocery',
-    title: 'Grocery Delivery Platform',
-    tech: 'Flutter, Node.js, MongoDB',
-    description:
-      'A scalable grocery delivery platform with real-time order tracking & instant checkout.',
-    image: groceryImg,
-  },
-  {
-    id: 'logistics',
-    title: 'Logistics Management System',
-    tech: 'React, Node.js, MySQL',
-    description:
-      'End-to-end fleet, dispatch & warehouse management system for logistics teams.',
-    image: logisticImg,
-  },
-  {
-    id: 'ott',
-    title: 'OTT Streaming Platform',
-    tech: 'Flutter, AWS, Node.js',
-    description:
-      'A scalable OTT platform with live streaming, subscriptions & adaptive playback.',
-    image: ottImg,
   },
 ];
 

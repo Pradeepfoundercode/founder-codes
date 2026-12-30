@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { getGalleryPhotos } from '../services/galleryApi';
-import { preloadImage } from '../utils/imagePreloader';
+import { preloadAssetGroup } from '../utils/imagePreloader';
 
 export async function fetchAndPreloadGalleryPhotos(category = 'All Photos') {
   const payload = await getGalleryPhotos(category);
@@ -9,7 +9,7 @@ export async function fetchAndPreloadGalleryPhotos(category = 'All Photos') {
     .filter(Boolean);
 
   if (imageUrls.length > 0) {
-    await Promise.allSettled(imageUrls.map((url) => preloadImage(url, 'high')));
+    await preloadAssetGroup(imageUrls, 'high');
   }
 
   return payload;

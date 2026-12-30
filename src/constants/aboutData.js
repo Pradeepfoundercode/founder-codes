@@ -1,5 +1,5 @@
 import { COMPANY_METRICS } from './homeData';
-import aboutHeroImg from '../assets/aboutUs/hero.png';
+import aboutHeroImg from '../assets/aboutUs/hero__.webp';
 import ctaRocketImg from '../assets/ctaRocket.png';
 import natural_handshake from "../assets/aboutUs/natural_handshake.svga"
 import business_conversation_optimized from "../assets/aboutUs/business_conversation_optimized.svga"

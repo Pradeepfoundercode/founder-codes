@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { getProjects } from '../services/portfolioApi';
-import { preloadImage } from '../utils/imagePreloader';
+import { preloadAssetGroup } from '../utils/imagePreloader';
 
 export const PORTFOLIO_QUERY_KEY = ['portfolio-projects'];
 
@@ -76,14 +76,10 @@ export async function fetchAndPreloadProjects() {
     const homeImages = imageUrls.slice(0, 6);
     const remainingImages = imageUrls.slice(6);
 
-    await Promise.allSettled(
-      homeImages.map((url) => preloadImage(url, 'high'))
-    );
+    await preloadAssetGroup(homeImages, 'high');
 
     if (remainingImages.length > 0) {
-      void Promise.allSettled(
-        remainingImages.map((url) => preloadImage(url, 'low'))
-      );
+      void preloadAssetGroup(remainingImages, 'low');
     }
   }
 
