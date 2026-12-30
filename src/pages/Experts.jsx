@@ -31,15 +31,10 @@ const LEGAL_BADGES = [
   { bg: 'bg-emerald-500', icon: 'fileText' },
 ];
 
-function Experts() {
-  const { data: mentors = [] } = useMentors();
-  const { data: legalExperts = [] } = useLegalExperts();
-  const mentorsTrackRef = useRef(null);
-  const [isMentorsPaused, setIsMentorsPaused] = useState(false);
-
+function useAutoHorizontalSlider(trackRef, isPaused, itemCount, desktopGap = 32) {
   useEffect(() => {
-    const slider = mentorsTrackRef.current;
-    if (!slider || isMentorsPaused || mentors.length === 0 || window.innerWidth < 768) return;
+    const slider = trackRef.current;
+    if (!slider || isPaused || itemCount === 0 || window.innerWidth < 768) return;
 
     let rafId = null;
 
@@ -71,7 +66,7 @@ function Experts() {
       const maxScroll = slider.scrollWidth - slider.clientWidth;
       if (maxScroll <= 4) return;
 
-      const gap = window.innerWidth >= 1024 ? 32 : 16;
+      const gap = window.innerWidth >= 1024 ? desktopGap : 16;
       const stepSize = card.offsetWidth + gap;
       const targetLeft =
         slider.scrollLeft >= maxScroll - 8
@@ -85,7 +80,19 @@ function Experts() {
       window.clearInterval(interval);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
-  }, [isMentorsPaused, mentors.length]);
+  }, [trackRef, isPaused, itemCount, desktopGap]);
+}
+
+function Experts() {
+  const { data: mentors = [] } = useMentors();
+  const { data: legalExperts = [] } = useLegalExperts();
+  const mentorsTrackRef = useRef(null);
+  const legalTrackRef = useRef(null);
+  const [isMentorsPaused, setIsMentorsPaused] = useState(false);
+  const [isLegalPaused, setIsLegalPaused] = useState(false);
+
+  useAutoHorizontalSlider(mentorsTrackRef, isMentorsPaused, mentors.length, 32);
+  useAutoHorizontalSlider(legalTrackRef, isLegalPaused, legalExperts.length, 16);
 
   return (
     <>
@@ -478,11 +485,16 @@ function Experts() {
             </div>
 
           <motion.div
+            ref={legalTrackRef}
+            onMouseEnter={() => setIsLegalPaused(true)}
+            onMouseLeave={() => setIsLegalPaused(false)}
+            onTouchStart={() => setIsLegalPaused(true)}
+            onTouchEnd={() => setIsLegalPaused(false)}
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: false, amount: 0.05 }}
-            className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+            className="mt-9 grid grid-cols-1 gap-4 pb-3 pt-2 md:flex md:overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {legalExperts.map((expert, idx) => {
               const badge = LEGAL_BADGES[idx % LEGAL_BADGES.length];
@@ -494,7 +506,7 @@ function Experts() {
                   y: -5,
                   transition: { duration: 0.35, ease: silkyEase },
                 }}
-                className="relative flex flex-row items-start gap-3 rounded-2xl border border-slate-100 bg-white px-3.5 py-4 shadow-xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 sm:gap-4 lg:gap-3 xl:gap-4"
+                className="relative flex w-full flex-row items-start gap-3 rounded-2xl border border-slate-100 bg-white px-3.5 py-4 shadow-xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 sm:gap-4 md:w-[calc((100%-1rem)/2)] md:shrink-0 lg:w-[calc((100%-2rem)/3)] lg:gap-3 xl:gap-4"
               >
                 <span
                   className={`absolute top-3 left-3 z-10 flex h-8 w-8 items-center justify-center rounded-md text-white shadow-xs ${badge.bg}`}

@@ -1,13 +1,30 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import WhatsAppContact from '../footer/WhatsAppContact';
 
 const silkyEase = [0.16, 1, 0.3, 1];
 
 function AskAiWidget() {
+  const { pathname } = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const hasAutoOpenedRef = useRef(false);
+
+  useEffect(() => {
+    if (pathname !== '/' || hasAutoOpenedRef.current || hasOpened) {
+      return undefined;
+    }
+
+    const timer = window.setTimeout(() => {
+      hasAutoOpenedRef.current = true;
+      setHasOpened(true);
+      setIsOpen(true);
+    }, 10000);
+
+    return () => window.clearTimeout(timer);
+  }, [pathname, hasOpened]);
 
   const handleToggle = () => {
     setIsOpen((prev) => {
@@ -29,21 +46,25 @@ function AskAiWidget() {
             aria-label="Founder Code Assistant"
             aria-hidden={!isOpen}
             
-initial={{ opacity: 0 }}
-animate={
-  isOpen
-    ? {
-        opacity: 1,
-        visibility: 'visible',
-      }
-    : {
-        opacity: 0,
-        transitionEnd: { visibility: 'hidden' },
-      }
-}
-transition={{ duration: 0.25, ease: silkyEase }}
-
+            initial={{ opacity: 0, y: 24, scale: 0.92 }}
+            animate={
+              isOpen
+                ? {
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    visibility: 'visible',
+                  }
+                : {
+                    opacity: 0,
+                    y: 20,
+                    scale: 0.94,
+                    transitionEnd: { visibility: 'hidden' },
+                  }
+            }
+            transition={{ duration: 0.45, ease: silkyEase }}
             style={{
+              transformOrigin: 'bottom right',
               width: 'min(400px, calc(100vw - 2.5rem))',
               height: 'min(680px, calc(100dvh - 2.5rem))',
             }}

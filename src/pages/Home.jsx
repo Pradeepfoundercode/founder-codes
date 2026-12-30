@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import correctMarkIcon from '../assets/correctMarkIcon.png';
 import AnimatedStatValue from '../components/common/AnimatedStatValue';
 import CtaBanner from '../components/common/CtaBanner';
@@ -69,6 +69,7 @@ function Home() {
   const { data: testimonials = [] } = useTestimonials();
   const [expandedTestimonials, setExpandedTestimonials] = useState({});
   const [isProjectsPaused, setIsProjectsPaused] = useState(false);
+  const [selectedGalleryImage, setSelectedGalleryImage] = useState(null);
   const testimonialsTrackRef = useRef(null);
   const projectsTrackRef = useRef(null);
 
@@ -469,6 +470,200 @@ function Home() {
         </div>
       </section>
 
+
+      <section id="life" className="bg-slate-50/70 pt-5 pb-2 lg:pt-6 lg:pb-2">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-4 lg:gap-8 xl:gap-10">
+            
+<div className="md:col-span-5">
+  <motion.div
+    variants={fadeUp}
+    initial="hidden"
+    whileInView="visible"
+    viewport={viewportConfig}
+  >
+    <span className="inline-block rounded-full bg-brand-badge px-[14.5px] py-[4.5px] text-xs font-bold tracking-wider text-blue-600 uppercase">
+      LIFE AT FOUNDER CODE
+    </span>
+
+    <h2 className="mt-3 mb-4 text-2xl font-semibold text-heading md:text-base lg:text-xl">
+      We build products and create amazing memories
+    </h2>
+  </motion.div>
+
+  <motion.div
+    variants={staggerContainer}
+    initial="hidden"
+    whileInView="visible"
+    viewport={viewportConfig}
+    className="mt-5 grid grid-cols-3 gap-2"
+  >
+    {/* First Large Image */}
+    <motion.div
+      variants={smoothCard}
+      onClick={() => setSelectedGalleryImage(GALLERY_IMAGES[0])}
+      className="col-span-1 row-span-2 h-[145px] cursor-pointer overflow-hidden rounded-xl sm:h-[178px] md:h-[148px] lg:h-[190px]"
+    >
+      <img
+        src={GALLERY_IMAGES[0].src}
+        alt={GALLERY_IMAGES[0].label}
+        className="h-full w-full object-fill"
+      />
+    </motion.div>
+
+    {/* Middle Images */}
+    <div className="col-span-1 flex flex-col gap-2">
+      <motion.div
+        variants={smoothCard}
+        onClick={() => setSelectedGalleryImage(GALLERY_IMAGES[1])}
+        className="h-[70px] cursor-pointer overflow-hidden rounded-xl sm:h-[84px] md:h-[77px] lg:h-[90px]"
+      >
+        <img
+          src={GALLERY_IMAGES[1].src}
+          alt={GALLERY_IMAGES[1].label}
+          className="h-full w-full object-fill"
+        />
+      </motion.div>
+
+      <motion.div
+        variants={smoothCard}
+        onClick={() => setSelectedGalleryImage(GALLERY_IMAGES[2])}
+        className="h-[70px] cursor-pointer overflow-hidden rounded-xl sm:h-[84px] md:h-[77px] lg:h-[90px]"
+      >
+        <img
+          src={GALLERY_IMAGES[2].src}
+          alt={GALLERY_IMAGES[2].label}
+          className="h-full w-full object-fill"
+        />
+      </motion.div>
+    </div>
+
+    {/* Right Images */}
+    <div className="col-span-1 flex flex-col gap-2">
+      <motion.div
+        variants={smoothCard}
+        onClick={() => setSelectedGalleryImage(GALLERY_IMAGES[3])}
+        className="h-[50px] cursor-pointer overflow-hidden rounded-xl sm:h-[58px] md:h-[55px] lg:h-[65px]"
+      >
+        <img
+          src={GALLERY_IMAGES[3].src}
+          alt={GALLERY_IMAGES[3].label}
+          className="h-full w-full object-fill"
+        />
+      </motion.div>
+
+      <motion.div
+        variants={smoothCard}
+        onClick={() => setSelectedGalleryImage(GALLERY_IMAGES[4])}
+        className="h-[50px] cursor-pointer overflow-hidden rounded-xl sm:h-[58px] md:h-[55px] lg:h-[65px]"
+      >
+        <img
+          src={GALLERY_IMAGES[4].src}
+          alt={GALLERY_IMAGES[4].label}
+          className="h-full w-full object-fill"
+        />
+      </motion.div>
+
+      {/* View More Button */}
+      <motion.div
+        variants={smoothCard}
+        whileHover={{ y: -1 }}
+        whileTap={{ scale: 0.98 }}
+      >
+        <Link
+          to="/gallery"
+          className="flex h-9 items-center justify-center gap-1 rounded-xl bg-brand-badge px-2 text-[10px] leading-[1.1] font-semibold text-blue-600 transition-colors duration-300 hover:bg-btn-bg hover:text-white sm:h-11 sm:text-[11px] md:h-9 md:px-1 md:text-[9px] lg:h-11 lg:px-2 lg:text-[11px]"
+        >
+          <span>View More Photos</span>
+          <Icon name="arrowRight" className="h-3 w-3 shrink-0" />
+        </Link>
+      </motion.div>
+    </div>
+  </motion.div>
+</div>
+
+
+            <div id="leadership" className="md:col-span-7">
+              <motion.span
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportConfig}
+                className="inline-block rounded-full bg-brand-badge px-[14.5px] py-[4.5px] text-xs font-bold tracking-wider text-blue-600 uppercase"
+              >
+                MEET THE LEADERSHIP
+              </motion.span>
+
+              <motion.div
+                variants={staggerContainer}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportConfig}
+                className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 md:gap-1.5 lg:gap-2.5 xl:gap-4"
+              >
+                {teams.map((member) => (
+                  <motion.article
+                    key={member.id}
+                    variants={smoothCard}
+                    whileHover={{
+                      y: -5,
+                      transition: { duration: 0.35, ease: silkyEase },
+                    }}
+                    className="flex min-h-[240px] flex-col items-center justify-center rounded-2xl border border-slate-100 bg-white px-4 py-5 text-center shadow-xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 md:min-h-[195px] md:px-1 md:py-3 lg:min-h-[210px] lg:px-2 lg:py-4 xl:min-h-[240px] xl:px-4 xl:py-5"
+                  >
+                    <ImagePlaceholder
+                      src={member.image_url}
+                      alt={member.name}
+                      label="Photo"
+                      className="h-26 w-26 rounded-full md:h-14 md:w-14 lg:h-18 lg:w-18 xl:h-26 xl:w-26"
+                      imgClassName="h-26 w-26 rounded-full object-cover md:h-14 md:w-14 lg:h-18 lg:w-18 xl:h-26 xl:w-26"
+                    />
+                    <h3 className="mt-4 text-sm font-bold text-heading md:mt-2.5 md:text-[10.5px] lg:mt-3 lg:text-xs xl:mt-4 xl:text-sm">
+                      {member.name}
+                    </h3>
+                    <p className="mt-0.5 text-xs text-brand-muted md:text-[9px] lg:text-[10.5px] xl:text-xs">
+                      {member.designation}
+                    </p>
+
+                    <div className="mt-4 flex items-center gap-3 text-black">
+                      {member.linkedin_url ? (
+                        <a
+                          href={member.linkedin_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${member.name} LinkedIn`}
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-full transition hover:text-blue-600"
+                        >
+                          <svg
+                            className="h-4 w-4"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            strokeWidth={1.8}
+                            aria-hidden="true"
+                          >
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect width="4" height="12" x="2" y="9" />
+                            <circle cx="4" cy="4" r="2" />
+                          </svg>
+                        </a>
+                      ) : null}
+                      {member.email ? (
+                        <TeamEmailLink
+                          email={member.email}
+                          name={member.name}
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-full transition hover:text-blue-600"
+                        />
+                      ) : null}
+                    </div>
+                  </motion.article>
+                ))}
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     
 <section
   id="portfolio"
@@ -825,189 +1020,7 @@ function Home() {
   </div>
 </section>
 
-      <section id="life" className="bg-slate-50/70 pt-5 pb-2 lg:pt-6 lg:pb-2">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-9">
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-4 lg:gap-8 xl:gap-10">
-            
-<div className="md:col-span-5">
-  <motion.div
-    variants={fadeUp}
-    initial="hidden"
-    whileInView="visible"
-    viewport={viewportConfig}
-  >
-    <span className="inline-block rounded-full bg-brand-badge px-[14.5px] py-[4.5px] text-xs font-bold tracking-wider text-blue-600 uppercase">
-      LIFE AT FOUNDER CODE
-    </span>
-
-    <h2 className="mt-3 mb-4 text-2xl font-semibold text-heading md:text-base lg:text-xl">
-      We build products and create amazing memories
-    </h2>
-  </motion.div>
-
-  <motion.div
-    variants={staggerContainer}
-    initial="hidden"
-    whileInView="visible"
-    viewport={viewportConfig}
-    className="mt-5 grid grid-cols-3 gap-2"
-  >
-    {/* First Large Image */}
-    <motion.div
-      variants={smoothCard}
-      className="col-span-1 row-span-2 h-[145px] overflow-hidden rounded-xl sm:h-[178px] md:h-[148px] lg:h-[178px]"
-    >
-      <img
-        src={GALLERY_IMAGES[0].src}
-        alt={GALLERY_IMAGES[0].label}
-        className="h-full w-full object-fill"
-      />
-    </motion.div>
-
-    {/* Middle Images */}
-    <div className="col-span-1 flex flex-col gap-2">
-      <motion.div
-        variants={smoothCard}
-        className="h-[70px] overflow-hidden rounded-xl sm:h-[84px] md:h-[70px] lg:h-[84px]"
-      >
-        <img
-          src={GALLERY_IMAGES[1].src}
-          alt={GALLERY_IMAGES[1].label}
-          className="h-full w-full object-fill"
-        />
-      </motion.div>
-
-      <motion.div
-        variants={smoothCard}
-        className="h-[70px] overflow-hidden rounded-xl sm:h-[84px] md:h-[70px] lg:h-[84px]"
-      >
-        <img
-          src={GALLERY_IMAGES[2].src}
-          alt={GALLERY_IMAGES[2].label}
-          className="h-full w-full object-fill"
-        />
-      </motion.div>
-    </div>
-
-    {/* Right Images */}
-    <div className="col-span-1 flex flex-col gap-2">
-      <motion.div
-        variants={smoothCard}
-        className="h-[50px] overflow-hidden rounded-xl sm:h-[58px] md:h-[48px] lg:h-[58px]"
-      >
-        <img
-          src={GALLERY_IMAGES[3].src}
-          alt={GALLERY_IMAGES[3].label}
-          className="h-full w-full object-fill"
-        />
-      </motion.div>
-
-      <motion.div
-        variants={smoothCard}
-        className="h-[50px] overflow-hidden rounded-xl sm:h-[58px] md:h-[48px] lg:h-[58px]"
-      >
-        <img
-          src={GALLERY_IMAGES[4].src}
-          alt={GALLERY_IMAGES[4].label}
-          className="h-full w-full object-fill"
-        />
-      </motion.div>
-
-      {/* View More Button */}
-      <motion.div variants={smoothCard}>
-        <Link
-          to="/gallery"
-          className="flex h-9 items-center justify-center gap-1 rounded-xl bg-brand-badge px-2 text-[10px] leading-[1.1] font-semibold text-blue-600 transition-colors hover:bg-blue-100 sm:h-11 sm:text-[11px] md:h-9 md:px-1 md:text-[9px] lg:h-11 lg:px-2 lg:text-[11px]"
-        >
-          <span>View More Photos</span>
-          <Icon name="arrowRight" className="h-3 w-3 shrink-0" />
-        </Link>
-      </motion.div>
-    </div>
-  </motion.div>
-</div>
-
-
-            <div id="leadership" className="md:col-span-7">
-              <motion.span
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={viewportConfig}
-                className="inline-block rounded-full bg-brand-badge px-[14.5px] py-[4.5px] text-xs font-bold tracking-wider text-blue-600 uppercase"
-              >
-                MEET THE LEADERSHIP
-              </motion.span>
-
-              <motion.div
-                variants={staggerContainer}
-                initial="hidden"
-                whileInView="visible"
-                viewport={viewportConfig}
-                className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 md:gap-1.5 lg:gap-2.5 xl:gap-4"
-              >
-                {teams.map((member) => (
-                  <motion.article
-                    key={member.id}
-                    variants={smoothCard}
-                    whileHover={{
-                      y: -5,
-                      transition: { duration: 0.35, ease: silkyEase },
-                    }}
-                    className="flex min-h-[240px] flex-col items-center justify-center rounded-2xl border border-slate-100 bg-white px-4 py-5 text-center shadow-xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 md:min-h-[195px] md:px-1 md:py-3 lg:min-h-[210px] lg:px-2 lg:py-4 xl:min-h-[240px] xl:px-4 xl:py-5"
-                  >
-                    <ImagePlaceholder
-                      src={member.image_url}
-                      alt={member.name}
-                      label="Photo"
-                      className="h-26 w-26 rounded-full md:h-14 md:w-14 lg:h-18 lg:w-18 xl:h-26 xl:w-26"
-                      imgClassName="h-26 w-26 rounded-full object-cover md:h-14 md:w-14 lg:h-18 lg:w-18 xl:h-26 xl:w-26"
-                    />
-                    <h3 className="mt-4 text-sm font-bold text-heading md:mt-2.5 md:text-[10.5px] lg:mt-3 lg:text-xs xl:mt-4 xl:text-sm">
-                      {member.name}
-                    </h3>
-                    <p className="mt-0.5 text-xs text-brand-muted md:text-[9px] lg:text-[10.5px] xl:text-xs">
-                      {member.designation}
-                    </p>
-
-                    <div className="mt-4 flex items-center gap-3 text-black">
-                      {member.linkedin_url ? (
-                        <a
-                          href={member.linkedin_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${member.name} LinkedIn`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-full transition hover:text-blue-600"
-                        >
-                          <svg
-                            className="h-4 w-4"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            strokeWidth={1.8}
-                            aria-hidden="true"
-                          >
-                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                            <rect width="4" height="12" x="2" y="9" />
-                            <circle cx="4" cy="4" r="2" />
-                          </svg>
-                        </a>
-                      ) : null}
-                      {member.email ? (
-                        <TeamEmailLink
-                          email={member.email}
-                          name={member.name}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-full transition hover:text-blue-600"
-                        />
-                      ) : null}
-                    </div>
-                  </motion.article>
-                ))}
-              </motion.div>
-            </div>
-          </div>
-        </div>
-      </section>
+      
 
       <motion.div
         variants={fadeUp}
@@ -1018,6 +1031,55 @@ function Home() {
         <CtaBanner />
       </motion.div>
     </div>
+
+    <AnimatePresence>
+      {selectedGalleryImage && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25 }}
+          onClick={() => setSelectedGalleryImage(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedGalleryImage.label}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 p-4 backdrop-blur-sm"
+        >
+          <motion.img
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.92, opacity: 0 }}
+            transition={{ duration: 0.35, ease: silkyEase }}
+            src={selectedGalleryImage.src}
+            alt={selectedGalleryImage.label}
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[90vh] max-w-full rounded-xl shadow-2xl"
+          />
+          <button
+            type="button"
+            onClick={() => setSelectedGalleryImage(null)}
+            aria-label="Close image"
+            className="absolute top-4 right-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-slate-900 shadow-lg transition-colors hover:bg-slate-100"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </motion.div>
+      )}
+    </AnimatePresence>
     </>
   );
 }

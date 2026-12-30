@@ -384,11 +384,26 @@ function Gallery() {
             })}
           </motion.div>
 
-          <div className="mx-auto mt-8 mb-8 grid max-w-[1340px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {visiblePhotos.map((photo) => (
-              <div
+          <div
+            key={selectedCategory}
+            className="mx-auto mt-8 mb-8 grid max-w-[1340px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {visiblePhotos.map((photo, index) => (
+              <motion.div
                 key={photo.id}
-                className="group overflow-hidden rounded-xl bg-slate-50 shadow-2xs transition duration-300 hover:-translate-y-1 hover:shadow-md hover:shadow-blue-100"
+                initial={{ opacity: 0, y: 35, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: 0.15 }}
+                transition={{
+                  duration: 1,
+                  delay: Math.min(index * 0.08, 0.4),
+                  ease: silkyEase,
+                }}
+                whileHover={{
+                  y: -5,
+                  transition: { duration: 0.35, ease: silkyEase },
+                }}
+                className="group overflow-hidden rounded-xl bg-slate-50 shadow-2xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100"
               >
                 <div className="relative">
                   <img
@@ -421,7 +436,7 @@ function Gallery() {
                     </svg>
                   </button>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 
