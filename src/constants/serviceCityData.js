@@ -291,7 +291,7 @@ const SERVICE_CONFIGS = [
     ],
   },
   {
-    matchers: ['web-mobile-app-development', 'web-and-mobile'],
+    matchers: ['web-development', 'web-mobile-app-development', 'web-and-mobile'],
     serviceName: 'Web Development',
     serviceLower: 'web development',
     getSubtitle: (city) =>
@@ -580,15 +580,13 @@ const SERVICE_CONFIGS = [
 export const SERVICE_OFFERING_ROUTES = {
   'Cyber Security': '/cyber-security',
   'Digital Marketing': '/digital-marketing',
-  'Achat Mobile App Development Company in Lucknow':
-    '/top-achat-mobile-app-devlopment-company-in-lucknow',
+  'App Development in Lucknow': '/best-app-development-company-in-lucknow',
   'CRM Development in Lucknow': '/crm-development-company-in-lucknow',
   'Custom Software Development in Lucknow':
     '/custom-software-development-company-in-lucknow',
   'Software Maintenance in Lucknow': '/software-maintenance-company-in-lucknow',
   'LMS Development in Lucknow': '/lms-development-company-in-lucknow',
-  'Web & Mobile App Development in Lucknow':
-    '/web-mobile-app-development-company-in-lucknow',
+  'Web Development in Lucknow': '/web-development-company-in-lucknow',
   'iOS App Development in Lucknow': '/ios-app-development-company-in-lucknow',
   'ERP Development in Lucknow': '/erp-development-company-in-lucknow',
   'E-commerce Development in Lucknow':

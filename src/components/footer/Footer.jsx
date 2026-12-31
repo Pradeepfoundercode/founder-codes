@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import fcLogo from '../../assets/fcLogo.png';
 import { FOOTER_SECTIONS } from '../../constants/navigation';
@@ -132,6 +132,73 @@ export const SOCIAL_LINKS = [
   },
 ];
 
+function VisitorCounterCard() {
+  const cardRef = useRef(null);
+  const isInView = useInView(cardRef, { once: false, amount: 0.3 });
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!isInView) return undefined;
+
+    const target = 500000;
+    const duration = 1400;
+    const startTime = performance.now();
+    let frameId;
+
+    const step = (now) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - (1 - progress) ** 3;
+      setCount(Math.round(eased * target));
+      if (progress < 1) {
+        frameId = window.requestAnimationFrame(step);
+      }
+    };
+
+    frameId = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(frameId);
+  }, [isInView]);
+
+  return (
+    <motion.div
+      ref={cardRef}
+      initial={{ opacity: 0, y: 10 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={viewportConfig}
+      whileHover={{ y: -2 }}
+      transition={{ duration: 0.45, ease: silkyEase }}
+      className="mt-4 inline-flex w-full max-w-[260px] items-center gap-3 rounded-xl border border-blue-100/80 bg-[#f4f7fe] px-3.5 py-2.5 shadow-2xs transition-shadow duration-300 hover:border-blue-200 hover:shadow-md hover:shadow-blue-100/60"
+    >
+      <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-blue-600 shadow-2xs">
+        <svg
+          className="h-4.5 w-4.5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={2}
+          aria-hidden="true"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"
+          />
+        </svg>
+      </div>
+
+      <div className="min-w-0">
+        <div className="flex items-baseline gap-1.5">
+          <span className="text-base font-bold tracking-tight text-heading tabular-nums">
+            {count.toLocaleString('en-IN')}+
+          </span>
+        </div>
+        <p className="text-[11px] font-medium text-text-gray">
+          Website Visitors
+        </p>
+      </div>
+    </motion.div>
+  );
+}
+
 function Footer() {
   const { brand, serviceOfferings, technologies, corporateInfo, contact } =
     FOOTER_SECTIONS;
@@ -208,6 +275,7 @@ function Footer() {
                 </motion.a>
               ))}
             </div>
+            <VisitorCounterCard />
           </motion.div>
 
           <motion.div variants={footerColumn}>

@@ -20,7 +20,8 @@ import laptopIcon from '../assets/laptopIcon.png';
 import gridIcon from '../assets/gridIcon.png';
 import aiIcon from '../assets/aiIcon.png';
 import cloudIcon from '../assets/cloudIcon.png';
-import uiUxIcon from '../assets/uiUxIcon.png';
+import cyberSecurityIcon from '../assets/cyber-security-icon-purple.webp';
+import digitalMarketingIcon from '../assets/digital-marketing-icon.webp';
 import healthcareIcon from '../assets/healthcareIcon.png';
 import ecommerceIcon from '../assets/ecommerceIcon.png';
 import transportIcon from '../assets/transportIcon.png';
@@ -115,11 +116,21 @@ export const SERVICES_DATA = [
     accentBg: 'bg-[#dbeafe]',
   },
   {
-    id: 'seo',
-    title: 'SEO',
+    id: 'cyber-security',
+    title: 'Cyber Security',
     description:
-      'Boost your online visibility with SEO strategies that improve search rankings, drive organic traffic, and grow your business.',
-    iconImg: uiUxIcon,
+      'Comprehensive VAPT, application security, and threat protection to safeguard your digital assets.',
+    iconImg: cyberSecurityIcon,
+    iconClassName: 'h-11 w-11',
+    accentBg: 'bg-[#f3e8ff]',
+  },
+  {
+    id: 'digital-marketing',
+    title: 'Digital Marketing',
+    description:
+      'Result-driven SEO, social media management, and performance ads to grow your brand and leads.',
+    iconImg: digitalMarketingIcon,
+    iconClassName: 'h-11 w-11',
     accentBg: 'bg-[#ffedd5]',
   },
 ];

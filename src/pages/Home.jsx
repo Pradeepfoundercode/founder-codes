@@ -72,6 +72,18 @@ function Home() {
   const [selectedGalleryImage, setSelectedGalleryImage] = useState(null);
   const testimonialsTrackRef = useRef(null);
   const projectsTrackRef = useRef(null);
+  const servicesTrackRef = useRef(null);
+
+  const scrollServices = (direction) => {
+    const slider = servicesTrackRef.current;
+    if (!slider) return;
+    const card = slider.firstElementChild;
+    const step = card ? card.offsetWidth + 14 : 260;
+    slider.scrollBy({
+      left: direction * step,
+      behavior: 'smooth',
+    });
+  };
 
   useEffect(() => {
     const slider = projectsTrackRef.current;
@@ -408,6 +420,7 @@ function Home() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportConfig}
+            className="flex flex-wrap items-end justify-between gap-4"
           >
             <SectionHeader
               eyebrow="WHAT WE DO"
@@ -415,15 +428,33 @@ function Home() {
               subtitle="End-to-end digital solutions to accelerate your business growth."
               titleClassName="mt-1.5 text-2xl md:text-2xl font-semibold text-heading"
             />
+            <div className="flex items-center gap-2 pb-1">
+              <button
+                type="button"
+                onClick={() => scrollServices(-1)}
+                aria-label="Scroll services left"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-2xs transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600"
+              >
+                <Icon name="arrowRight" className="h-4 w-4 rotate-180" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollServices(1)}
+                aria-label="Scroll services right"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-2xs transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600"
+              >
+                <Icon name="arrowRight" className="h-4 w-4" />
+              </button>
+            </div>
           </motion.div>
 
           <motion.div
-            ref={testimonialsTrackRef}
+            ref={servicesTrackRef}
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: false, amount: 0.02 }}
-            className="mt-2.5 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6"
+            className="mt-2.5 flex items-stretch gap-3.5 overflow-x-auto scroll-smooth snap-x snap-mandatory pt-2 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {SERVICES_DATA.map((service) => (
               <motion.article
@@ -433,7 +464,7 @@ function Home() {
                   y: -5,
                   transition: { duration: 0.35, ease: silkyEase },
                 }}
-                className="group flex min-h-[260px] flex-col justify-between rounded-xl border border-slate-100 bg-white px-5 py-5 shadow-[0_6px_24px_rgba(15,23,42,0.05)] transition-colors duration-300 hover:border-blue-50  hover:shadow-blue-100"
+                className="group flex min-h-[260px] w-[245px] shrink-0 snap-start flex-col justify-between rounded-xl border border-slate-100 bg-white px-4.5 py-5 shadow-[0_6px_24px_rgba(15,23,42,0.05)] transition-colors duration-300 hover:border-blue-50 hover:shadow-blue-100 sm:w-[255px] md:w-[calc((100%-28px)/3.2)] lg:w-[calc((100%-42px)/4.2)] xl:w-[calc((100%-84px)/6.2)]"
               >
                 <div>
                   <motion.div
@@ -444,7 +475,7 @@ function Home() {
                     <img
                       src={service.iconImg}
                       alt={service.title}
-                      className="h-8 w-8 object-contain"
+                      className={`${service.iconClassName || 'h-8 w-8'} object-contain`}
                     />
                   </motion.div>
                   <h3 className="mt-4 text-[15px] font-bold text-slate-900">
