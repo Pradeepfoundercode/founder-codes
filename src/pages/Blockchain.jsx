@@ -14,7 +14,7 @@ import {
   BLOCKCHAIN_TECH_GROUPS,
   BLOCKCHAIN_WHY_US_FAQS,
 } from "../constants/blockchainData";
-import blockchainWhyUsImage from "../assets/blockchainImage.png";
+import blockchainWhyUsImage from "../assets/blockchainImage.webp";
 
 // Same animation settings as Home page
 const silkyEase = [0.22, 1, 0.36, 1];

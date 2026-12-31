@@ -1,5 +1,5 @@
 import { COMPANY_METRICS } from './homeData';
-import expertHeroImg from '../assets/expert/hero.png';
+import expertHeroImg from '../assets/expert/experthero.webp';
 import client_trust_handshake from '../assets/expert/client_trust_handshake.svga';
 import target_hit_v2 from '../assets/expert/target_hit_v2.svga';
 

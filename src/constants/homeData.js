@@ -3,7 +3,7 @@ export const COMPANY_METRICS = {
   teamMembers: '50+',
   yearsExperience: '5+',
   countriesServed: '10+',
-  happyClients: '80+',
+  happyClients: '300+',
   clientSatisfaction: '100%',
 };
 

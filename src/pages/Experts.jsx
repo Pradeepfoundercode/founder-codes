@@ -26,9 +26,10 @@ import {
 } from '../constants/motionVariants';
 
 const LEGAL_BADGES = [
-  { bg: 'bg-emerald-500', icon: 'scale' },
-  { bg: 'bg-blue-600', icon: 'shield' },
-  { bg: 'bg-emerald-500', icon: 'fileText' },
+  { bg: 'bg-blue-600', icon: 'scale' },
+  { bg: 'bg-emerald-500', icon: 'shield' },
+  { bg: 'bg-blue-600', icon: 'fileText' },
+  { bg: 'bg-emerald-500', icon: 'posh' },
 ];
 
 function useAutoHorizontalSlider(trackRef, isPaused, itemCount, desktopGap = 32) {
@@ -87,12 +88,9 @@ function Experts() {
   const { data: mentors = [] } = useMentors();
   const { data: legalExperts = [] } = useLegalExperts();
   const mentorsTrackRef = useRef(null);
-  const legalTrackRef = useRef(null);
   const [isMentorsPaused, setIsMentorsPaused] = useState(false);
-  const [isLegalPaused, setIsLegalPaused] = useState(false);
 
   useAutoHorizontalSlider(mentorsTrackRef, isMentorsPaused, mentors.length, 32);
-  useAutoHorizontalSlider(legalTrackRef, isLegalPaused, legalExperts.length, 16);
 
   return (
     <>
@@ -388,7 +386,7 @@ function Experts() {
               viewport={{ once: false, amount: 0.02 }}
               className="
         mt-5 grid grid-cols-1 items-stretch
-        gap-4 pb-3 pt-3 md:flex md:overflow-x-auto lg:gap-8
+        gap-4 pb-3 pt-3 md:flex md:overflow-x-auto lg:gap-6
         [scrollbar-width:none]
         [&::-webkit-scrollbar]:hidden
       "
@@ -485,16 +483,11 @@ function Experts() {
             </div>
 
           <motion.div
-            ref={legalTrackRef}
-            onMouseEnter={() => setIsLegalPaused(true)}
-            onMouseLeave={() => setIsLegalPaused(false)}
-            onTouchStart={() => setIsLegalPaused(true)}
-            onTouchEnd={() => setIsLegalPaused(false)}
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: false, amount: 0.05 }}
-            className="mt-9 grid grid-cols-1 gap-4 pb-3 pt-2 md:flex md:overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="mt-9 grid grid-cols-1 gap-2.5 pb-3 pt-2 md:flex md:overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {legalExperts.map((expert, idx) => {
               const badge = LEGAL_BADGES[idx % LEGAL_BADGES.length];
@@ -506,13 +499,16 @@ function Experts() {
                   y: -5,
                   transition: { duration: 0.35, ease: silkyEase },
                 }}
-                className="relative flex w-full flex-row items-start gap-3 rounded-2xl border border-slate-100 bg-white px-3.5 py-4 shadow-xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 sm:gap-4 md:w-[calc((100%-1rem)/2)] md:shrink-0 lg:w-[calc((100%-2rem)/3)] lg:gap-3 xl:gap-4"
+                className="relative flex w-full flex-row items-start gap-2 rounded-2xl border border-slate-100 bg-white px-3.5 py-4 shadow-xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100 sm:gap-4 md:w-[375px] md:shrink-0 lg:w-[375px] lg:gap-2 xl:w-[443px] xl:gap-4"
               >
                 <span
                   className={`absolute top-3 left-3 z-10 flex h-8 w-8 items-center justify-center rounded-md text-white shadow-xs ${badge.bg}`}
                   aria-hidden="true"
                 >
-                  <Icon name={badge.icon} className="h-4 w-4" />
+                  <Icon
+                    name={badge.icon}
+                    className={badge.icon === 'posh' ? 'h-5 w-5' : 'h-4 w-4'}
+                  />
                 </span>
 
                 <div className="mt-2 ml-4 flex h-32 w-24 shrink-0 items-center justify-center sm:mt-0 sm:ml-5 sm:h-36 sm:w-28 lg:ml-4 lg:h-32 lg:w-22 xl:ml-6 xl:h-38 xl:w-30">
@@ -554,7 +550,7 @@ function Experts() {
                           <path d="M21.801 10A10 10 0 1 1 17 3.335" />
                           <path d="m9 11 3 3L22 4" />
                         </svg>
-                        <span className="break-words">{item.name}</span>
+                        <span className="text-[12px]">{item.name}</span>
                       </li>
                     ))}
                   </ul>
@@ -798,7 +794,7 @@ function Experts() {
                       <p className="text-xs text-blue-100">Call Us Now</p>
                       <a
                         href="tel:+917705015444"
-                        className="whitespace-nowrap text-base font-extrabold text-white hover:underline md:text-sm lg:text-base"
+                        className="whitespace-nowrap text-base font-extrabold text-white transition-opacity hover:opacity-85 md:text-sm lg:text-base"
                       >
                         {EXPERTS_CTA.phone}
                       </a>

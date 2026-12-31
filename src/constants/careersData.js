@@ -1,5 +1,5 @@
 import { COMPANY_METRICS } from './homeData';
-import careersHeroImg from '../assets/careers/hero.png';
+import careersHeroImg from '../assets/careers/hero.webp';
 import careersCtaImg from '../assets/careers/laptop_typing_hd.svga';
 
 import life1Img from '../assets/gallery/gallery5.png';
