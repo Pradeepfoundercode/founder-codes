@@ -83,6 +83,30 @@ export const SERVICES_GRID = [
       'User Research',
     ],
   },
+  {
+    id: 'cyber-security',
+    title: 'Cyber Security',
+    icon: 'shield',
+    accentBg: 'bg-blue-50 text-blue-600',
+    features: [
+      'VAPT & Security Audits',
+      'Web & Mobile App Testing',
+      'API & Cloud Security',
+      'Compliance Readiness',
+    ],
+  },
+  {
+    id: 'digital-marketing',
+    title: 'Digital Marketing',
+    icon: 'trending',
+    accentBg: 'bg-emerald-50 text-accent-green',
+    features: [
+      'Social Media Management',
+      'Meta & Google Ads (PPC)',
+      'SEO & ASO Growth',
+      'Branding & Video Reels',
+    ],
+  },
 ];
 
 export const SERVICES_WHY_CHOOSE = [

@@ -34,6 +34,20 @@ export const SEO_DATA = {
     path: '/blockchain',
   },
 
+  cyberSecurity: {
+    title: 'Cyber Security Services | Founder Code',
+    description:
+      'At Founder Code Technology Pvt. Ltd., we provide comprehensive cyber security solutions to protect businesses, applications, websites, APIs, and digital infrastructure from cyber threats.',
+    path: '/cyber-security',
+  },
+
+  digitalMarketing: {
+    title: 'Digital Marketing & Social Media Management | Founder Code',
+    description:
+      'At Founder Code Technology Pvt. Ltd., we help businesses build their digital presence, generate quality leads, increase brand awareness, and accelerate business growth through result-driven digital marketing strategies.',
+    path: '/digital-marketing',
+  },
+
   experienceDesign: {
     title: 'Experience Design Company | Founder Code',
     description:

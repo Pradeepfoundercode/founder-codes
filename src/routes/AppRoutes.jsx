@@ -12,6 +12,8 @@ import TechnologyDetail from '../pages/TechnologyDetail';
 import ServiceCityPage from '../pages/ServiceCityPage';
 import SoftwareDevelopment from '../pages/SoftwareDevelopment';
 import Blockchain from '../pages/Blockchain';
+import CyberSecurity from '../pages/CyberSecurity';
+import DigitalMarketing from '../pages/DigitalMarketing';
 import ExperienceDesign from '../pages/ExperienceDesign';
 import SeoServices from '../pages/SeoServices';
 import Achat from '../pages/Achat';
@@ -31,6 +33,8 @@ export default function AppRoutes() {
         <Route path="gallery" element={<Gallery />} />
         <Route path="software-development" element={<SoftwareDevelopment />} />
         <Route path="blockchain" element={<Blockchain />} />
+        <Route path="cyber-security" element={<CyberSecurity />} />
+        <Route path="digital-marketing" element={<DigitalMarketing />} />
         <Route path="enterprices" element={<ExperienceDesign />} />
         <Route path="marketing" element={<SeoServices />} />
         <Route path="achat" element={<Achat />} />

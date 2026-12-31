@@ -578,6 +578,8 @@ const SERVICE_CONFIGS = [
 ];
 
 export const SERVICE_OFFERING_ROUTES = {
+  'Cyber Security': '/cyber-security',
+  'Digital Marketing': '/digital-marketing',
   'Achat Mobile App Development Company in Lucknow':
     '/top-achat-mobile-app-devlopment-company-in-lucknow',
   'CRM Development in Lucknow': '/crm-development-company-in-lucknow',

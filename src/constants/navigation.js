@@ -16,6 +16,8 @@ export const FOOTER_SECTIONS = {
       'We are a leading IT solutions company delivering innovative and dedicated digital products for businesses worldwide.',
   },
   serviceOfferings: [
+    'Cyber Security',
+    'Digital Marketing',
     'Achat Mobile App Development Company in Lucknow',
     'CRM Development in Lucknow',
     'Custom Software Development in Lucknow',

@@ -310,12 +310,16 @@ function Services() {
                     transition={{ duration: 0.5, ease: silkyEase }}
                     className={`-mt-1 -ml-1 flex h-14 w-14 shrink-0 items-center justify-center rounded-xl ${service.accentBg}`}
                   >
-                    <img
-                      src={service.iconImg}
-                      alt={service.title}
-                      className="h-8 w-8 object-contain"
-                      loading="lazy"
-                    />
+                    {service.iconImg ? (
+                      <img
+                        src={service.iconImg}
+                        alt={service.title}
+                        className="h-8 w-8 object-contain"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <Icon name={service.icon} className="h-7 w-7" />
+                    )}
                   </motion.div>
 
                   <div>
