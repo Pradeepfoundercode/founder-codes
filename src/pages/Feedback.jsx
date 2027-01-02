@@ -7,6 +7,7 @@ import SEO from '../components/seo/SEO';
 import { SEO_DATA } from '../constants/seoData';
 import { fadeUp, silkyEase, smoothCard } from '../constants/motionVariants';
 import { feedbackSchema } from '../validation/feedbackSchema';
+import { submitFeedback } from '../services/feedbackApi';
 
 const INITIAL_VALUES = {
   rating: 0,
@@ -18,7 +19,6 @@ const INITIAL_VALUES = {
 function Feedback() {
   const [hoveredRating, setHoveredRating] = useState(0);
   const [toast, setToast] = useState(null);
-  const [submitted, setSubmitted] = useState(false);
 
   const {
     register,
@@ -26,10 +26,11 @@ function Feedback() {
     setValue,
     watch,
     reset,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, isValid },
   } = useForm({
     resolver: zodResolver(feedbackSchema),
     defaultValues: INITIAL_VALUES,
+    mode: 'onChange',
   });
 
   const rating = watch('rating');
@@ -40,11 +41,33 @@ function Feedback() {
     window.setTimeout(() => setToast(null), 3500);
   };
 
-  const onSubmit = () => {
-    setSubmitted(true);
-    showToast('Thank you! Your feedback has been submitted.');
-    setHoveredRating(0);
-    reset(INITIAL_VALUES);
+  const onSubmit = async (values) => {
+    try {
+      const result = await submitFeedback({
+        name: values.name,
+        email: values.email,
+        rating: values.rating,
+        review: values.review,
+      });
+
+      if (result?.success === false) {
+        if (result?.message) {
+          showToast(result.message, 'error');
+        }
+        return;
+      }
+
+      if (result?.message) {
+        showToast(result.message);
+      }
+      setHoveredRating(0);
+      reset(INITIAL_VALUES);
+    } catch (error) {
+      const errorMessage = error?.response?.data?.message || error?.message;
+      if (errorMessage) {
+        showToast(errorMessage, 'error');
+      }
+    }
   };
 
   return (
@@ -75,10 +98,10 @@ function Feedback() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: silkyEase }}
         >
-          <Breadcrumb current="Feedback" className="pt-3 pb-0" />
+          <Breadcrumb current="Feedback" className="pt-5 pb-2" />
         </motion.div>
 
-        <section className="relative bg-gradient-to-b from-slate-50/70 via-white to-white pt-1 pb-12 lg:pt-2 lg:pb-14">
+        <section className="relative bg-gradient-to-b from-slate-50/70 via-white to-white pt-4 pb-12 lg:pt-5 lg:pb-14">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[33px]">
             <div className="mx-auto max-w-lg text-center">
               <motion.span
@@ -146,7 +169,6 @@ function Feedback() {
                           type="button"
                           onClick={() => {
                             setValue('rating', star, { shouldValidate: true });
-                            setSubmitted(false);
                           }}
                           onMouseEnter={() => setHoveredRating(star)}
                           onMouseLeave={() => setHoveredRating(0)}
@@ -265,24 +287,40 @@ function Feedback() {
                   )}
                 </div>
 
-                {submitted && (
-                  <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800">
-                    Thank you for your valuable feedback! We truly appreciate
-                    your review.
-                  </div>
-                )}
-
                 <motion.div
-                  whileHover={{ y: -1 }}
-                  whileTap={{ scale: 0.98 }}
+                  whileHover={!isValid || isSubmitting ? undefined : { y: -1 }}
+                  whileTap={!isValid || isSubmitting ? undefined : { scale: 0.98 }}
                   transition={{ duration: 0.2 }}
                 >
                   <button
                     type="submit"
-                    disabled={isSubmitting}
-                    className="w-full cursor-pointer rounded-lg bg-btn-bg px-6 py-2.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                    disabled={!isValid || isSubmitting}
+                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-btn-bg px-6 py-2.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    {isSubmitting ? 'Submitting...' : 'Submit Feedback'}
+                    {isSubmitting && (
+                      <svg
+                        className="h-4 w-4 animate-spin"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        />
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                        />
+                      </svg>
+                    )}
+                    <span>{isSubmitting ? 'Submitting...' : 'Submit Feedback'}</span>
                   </button>
                 </motion.div>
               </form>
