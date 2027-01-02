@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { animate, motion, useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import fcLogo from '../../assets/fcLogo.png';
 import { FOOTER_SECTIONS } from '../../constants/navigation';
@@ -142,6 +142,11 @@ const formatReviewCount = (count) => {
 };
 
 function VisitorCounterCard() {
+  const cardRef = useRef(null);
+  const totalRef = useRef(null);
+  const ratingRef = useRef(null);
+  const reviewCountRef = useRef(null);
+  const isInView = useInView(cardRef, { once: false, amount: 0.3 });
   const [total, setTotal] = useState(500000);
   const [rating, setRating] = useState({ average: 0, count: 0 });
 
@@ -159,8 +164,66 @@ function VisitorCounterCard() {
       .catch(() => {});
   }, []);
 
+  useEffect(() => {
+    if (!isInView) return undefined;
+
+    const ease = [0.22, 1, 0.36, 1];
+    const controls = [];
+
+    if (totalRef.current) {
+      totalRef.current.textContent = '0+';
+      controls.push(
+        animate(0, total, {
+          duration: 2.5,
+          ease,
+          onUpdate: (latest) => {
+            if (totalRef.current) {
+              totalRef.current.textContent = `${Math.round(latest).toLocaleString('en-IN')}+`;
+            }
+          },
+        }),
+      );
+    }
+
+    if (rating.average > 0 && ratingRef.current) {
+      const targetAvg = Number(rating.average);
+      ratingRef.current.textContent = '0.0';
+      controls.push(
+        animate(0, targetAvg, {
+          duration: 2.5,
+          ease,
+          onUpdate: (latest) => {
+            if (ratingRef.current) {
+              ratingRef.current.textContent = latest.toFixed(1);
+            }
+          },
+        }),
+      );
+    }
+
+    if (rating.count > 0 && reviewCountRef.current) {
+      reviewCountRef.current.textContent = '0';
+      controls.push(
+        animate(0, rating.count, {
+          duration: 2.5,
+          ease,
+          onUpdate: (latest) => {
+            if (reviewCountRef.current) {
+              reviewCountRef.current.textContent = formatReviewCount(
+                Math.round(latest),
+              );
+            }
+          },
+        }),
+      );
+    }
+
+    return () => controls.forEach((c) => c.stop());
+  }, [isInView, total, rating.average, rating.count]);
+
   return (
     <motion.div
+      ref={cardRef}
       initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={viewportConfig}
@@ -169,7 +232,10 @@ function VisitorCounterCard() {
       className="mt-4 inline-flex max-w-full items-center gap-4 rounded-xl border border-blue-100/80 bg-[#f4f7fe] px-4 py-2.5 shadow-2xs transition-shadow duration-300 hover:border-blue-200 hover:shadow-md hover:shadow-blue-100/60"
     >
       <div className="text-center">
-        <p className="text-base font-bold tracking-tight text-heading tabular-nums">
+        <p
+          ref={totalRef}
+          className="text-base font-bold tracking-tight text-heading tabular-nums"
+        >
           {total.toLocaleString('en-IN')}+
         </p>
         <p className="whitespace-nowrap text-[11px] font-medium text-text-gray">
@@ -183,7 +249,10 @@ function VisitorCounterCard() {
 
           <div className="text-center">
             <div className="flex items-center justify-center gap-1">
-              <span className="text-base font-bold tracking-tight text-heading tabular-nums">
+              <span
+                ref={ratingRef}
+                className="text-base font-bold tracking-tight text-heading tabular-nums"
+              >
                 {Number(rating.average).toFixed(1)}
               </span>
               <svg
@@ -195,7 +264,9 @@ function VisitorCounterCard() {
               </svg>
             </div>
             <p className="whitespace-nowrap text-[11px] font-medium text-text-gray">
-              {formatReviewCount(rating.count)}{' '}
+              <span ref={reviewCountRef}>
+                {formatReviewCount(rating.count)}
+              </span>{' '}
               {rating.count === 1 ? 'Client Review' : 'Client Reviews'}
             </p>
           </div>

@@ -421,7 +421,7 @@ function Home() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: false, amount: 0.02 }}
-            className="mt-2.5 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:flex lg:items-stretch lg:gap-3.5 lg:overflow-x-auto lg:scroll-smooth lg:snap-x lg:snap-mandatory lg:pt-2 lg:pb-4 lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden"
+            className="mt-2.5 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:flex lg:items-stretch lg:gap-3.5 lg:overflow-x-auto lg:overflow-y-hidden lg:scroll-smooth lg:snap-x lg:snap-mandatory lg:pt-3 lg:pb-4 lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden"
           >
             {SERVICES_DATA.map((service) => (
               <motion.article
@@ -719,7 +719,7 @@ function Home() {
   viewport={viewportConfig}
   className="
     mt-5 flex items-start
-    gap-3.5 overflow-x-auto pb-3 pt-5
+    gap-3.5 overflow-x-auto overflow-y-hidden pb-3 pt-5
     [scrollbar-width:none]
     [&::-webkit-scrollbar]:hidden
   "

@@ -5,7 +5,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import Breadcrumb from '../components/common/Breadcrumb';
 import SEO from '../components/seo/SEO';
 import { SEO_DATA } from '../constants/seoData';
-import { fadeUp, silkyEase, smoothCard } from '../constants/motionVariants';
+import {
+  fadeUp,
+  silkyEase,
+  smoothCard,
+  viewportConfig,
+} from '../constants/motionVariants';
 import { feedbackSchema } from '../validation/feedbackSchema';
 import { submitFeedback } from '../services/feedbackApi';
 
@@ -95,7 +100,8 @@ function Feedback() {
       <div className="overflow-x-clip bg-page-bg">
         <motion.div
           initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={viewportConfig}
           transition={{ duration: 0.6, ease: silkyEase }}
         >
           <Breadcrumb current="Feedback" className="pt-5 pb-2" />
@@ -107,7 +113,8 @@ function Feedback() {
               <motion.span
                 variants={fadeUp}
                 initial="hidden"
-                animate="visible"
+                whileInView="visible"
+                viewport={viewportConfig}
                 custom={0.05}
                 className="inline-block rounded-full bg-brand-badge px-3.5 py-1 text-[11px] font-bold tracking-wider text-blue-600 uppercase"
               >
@@ -117,7 +124,8 @@ function Feedback() {
               <motion.h1
                 variants={fadeUp}
                 initial="hidden"
-                animate="visible"
+                whileInView="visible"
+                viewport={viewportConfig}
                 custom={0.12}
                 className="mt-2 text-2xl leading-tight font-semibold text-heading sm:text-3xl lg:text-[36px]"
               >
@@ -128,7 +136,8 @@ function Feedback() {
               <motion.p
                 variants={fadeUp}
                 initial="hidden"
-                animate="visible"
+                whileInView="visible"
+                viewport={viewportConfig}
                 custom={0.2}
                 className="mt-1.5 text-sm leading-relaxed text-brand-muted"
               >
@@ -139,7 +148,8 @@ function Feedback() {
             <motion.div
               variants={smoothCard}
               initial="hidden"
-              animate="visible"
+              whileInView="visible"
+              viewport={viewportConfig}
               className="mx-auto mt-5 max-w-lg rounded-2xl border border-slate-100 bg-white shadow-xs transition-shadow duration-300 hover:shadow-md hover:shadow-blue-100"
             >
               <form
