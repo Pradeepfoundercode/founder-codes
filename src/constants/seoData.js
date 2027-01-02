@@ -96,4 +96,11 @@ export const SEO_DATA = {
       'Explore photos and highlights from the people, culture and experiences at Founder Code.',
     path: '/gallery',
   },
+
+  feedback: {
+    title: 'Feedback | Founder Code',
+    description:
+      'Share your rating, feedback, and review about your experience with Founder Code.',
+    path: '/feedback',
+  },
 };

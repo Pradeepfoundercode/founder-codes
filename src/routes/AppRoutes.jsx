@@ -8,6 +8,7 @@ import Experts from '../pages/Experts';
 import Careers from '../pages/Careers';
 import Contact from '../pages/Contact';
 import Gallery from '../pages/Gallery';
+import Feedback from '../pages/Feedback';
 import TechnologyDetail from '../pages/TechnologyDetail';
 import ServiceCityPage from '../pages/ServiceCityPage';
 import SoftwareDevelopment from '../pages/SoftwareDevelopment';
@@ -31,6 +32,7 @@ export default function AppRoutes() {
         <Route path="careers" element={<Careers />} />
         <Route path="contact" element={<Contact />} />
         <Route path="gallery" element={<Gallery />} />
+        <Route path="feedback" element={<Feedback />} />
         <Route path="software-development" element={<SoftwareDevelopment />} />
         <Route path="blockchain" element={<Blockchain />} />
         <Route path="cyber-security" element={<CyberSecurity />} />

@@ -6,6 +6,7 @@ export const NAV_LINKS = [
   { label: 'Experts', to: '/experts' },
   { label: 'Gallery', to: '/gallery' },
   { label: 'Careers', to: '/careers' },
+  { label: 'Feedback', to: '/feedback' },
 ];
 
 export const FOOTER_SECTIONS = {
