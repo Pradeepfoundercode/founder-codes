@@ -45,7 +45,7 @@ export const FOOTER_SECTIONS = {
     { label: 'Careers', href: '/careers' },
     { label: 'Privacy' },
     { label: 'Contact Us', href: '/contact' },
-    { label: 'Services', href: '/services' },
+    { label: 'Feedback', href: '/feedback' },
   ],
   contact: {
     address:

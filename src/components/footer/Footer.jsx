@@ -133,13 +133,28 @@ export const SOCIAL_LINKS = [
   },
 ];
 
+const formatReviewCount = (count) => {
+  if (count >= 1000) {
+    const formatted = (count / 1000).toFixed(1).replace(/\.0$/, '');
+    return `${formatted}K+`;
+  }
+  return count.toLocaleString('en-IN');
+};
+
 function VisitorCounterCard() {
   const [total, setTotal] = useState(500000);
+  const [rating, setRating] = useState({ average: 0, count: 0 });
 
   useEffect(() => {
     getVisitorCount()
       .then((data) => {
         if (data?.total) setTotal(data.total);
+        if (data?.average_rating) {
+          setRating({
+            average: data.average_rating,
+            count: data?.rating_user_count || 0,
+          });
+        }
       })
       .catch(() => {});
   }, []);
@@ -151,35 +166,41 @@ function VisitorCounterCard() {
       viewport={viewportConfig}
       whileHover={{ y: -2 }}
       transition={{ duration: 0.45, ease: silkyEase }}
-      className="mt-4 inline-flex w-full max-w-[260px] items-center gap-3 rounded-xl border border-blue-100/80 bg-[#f4f7fe] px-3.5 py-2.5 shadow-2xs transition-shadow duration-300 hover:border-blue-200 hover:shadow-md hover:shadow-blue-100/60"
+      className="mt-4 inline-flex max-w-full items-center gap-4 rounded-xl border border-blue-100/80 bg-[#f4f7fe] px-4 py-2.5 shadow-2xs transition-shadow duration-300 hover:border-blue-200 hover:shadow-md hover:shadow-blue-100/60"
     >
-      <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-blue-600 shadow-2xs">
-        <svg
-          className="h-4.5 w-4.5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          strokeWidth={2}
-          aria-hidden="true"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"
-          />
-        </svg>
-      </div>
-
-      <div className="min-w-0">
-        <div className="flex items-baseline gap-1.5">
-          <span className="text-base font-bold tracking-tight text-heading tabular-nums">
-            {total.toLocaleString('en-IN')}+
-          </span>
-        </div>
-        <p className="text-[11px] font-medium text-text-gray">
+      <div className="text-center">
+        <p className="text-base font-bold tracking-tight text-heading tabular-nums">
+          {total.toLocaleString('en-IN')}+
+        </p>
+        <p className="whitespace-nowrap text-[11px] font-medium text-text-gray">
           Website Visitors
         </p>
       </div>
+
+      {rating.average > 0 && (
+        <>
+          <div className="h-8 w-px shrink-0 bg-blue-200/80" aria-hidden="true" />
+
+          <div className="text-center">
+            <div className="flex items-center justify-center gap-1">
+              <span className="text-base font-bold tracking-tight text-heading tabular-nums">
+                {Number(rating.average).toFixed(1)}
+              </span>
+              <svg
+                className="h-4 w-4 fill-amber-400 text-amber-400"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </div>
+            <p className="whitespace-nowrap text-[11px] font-medium text-text-gray">
+              {formatReviewCount(rating.count)}{' '}
+              {rating.count === 1 ? 'Client Review' : 'Client Reviews'}
+            </p>
+          </div>
+        </>
+      )}
     </motion.div>
   );
 }

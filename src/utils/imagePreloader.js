@@ -2,6 +2,9 @@
 import fcLogo from '../assets/fcLogo.png';
 import correctMarkIcon from '../assets/correctMarkIcon.png';
 import heroSvga from '../assets/hero_tight_crop.svga';
+import ctaPeopleSvga from '../assets/cta_people_motion_v2.svga';
+import rocketSvga from '../assets/rocket_animation_2.0.svga';
+import teamworkSvga from '../assets/teamwork_animated.svga';
 
 import SVGA from 'svgaplayerweb';
 
@@ -101,6 +104,9 @@ export const getCriticalAssets = () => {
     fcLogo,
     correctMarkIcon,
     heroSvga,
+    ctaPeopleSvga,
+    rocketSvga,
+    teamworkSvga,
 
     HERO_DATA,
     INDUSTRIES_DATA,
@@ -110,13 +116,15 @@ export const getCriticalAssets = () => {
     PROCESS_STEPS,
     TECH_STACK,
     STATS_DATA,
+  ])];
+};
 
+export const getAboutAssets = () => {
+  return [...collectAssets([
     ABOUT_HERO,
     ABOUT_PLATFORMS,
     ABOUT_STATS,
     ABOUT_VALUES,
-
-    ...allLocalAssets.filter(isSvga),
   ])];
 };
 
@@ -371,7 +379,16 @@ export const preloadHomepageAssets = async () => {
 };
 
 // --------------------------------------------------
-// STEP 2: REMAINING WEBSITE ASSETS
+// STEP 2: ABOUT PAGE ASSETS (FAST BACKGROUND)
+// --------------------------------------------------
+
+export const preloadAboutAssets = async () => {
+  await preloadAssetGroup(getAboutAssets(), 'high');
+  return true;
+};
+
+// --------------------------------------------------
+// STEP 3: REMAINING WEBSITE ASSETS (IMAGES + SVGA)
 // --------------------------------------------------
 
 export const preloadRemainingAssets = () => {
@@ -379,10 +396,13 @@ export const preloadRemainingAssets = () => {
     return backgroundPromise;
   }
 
-  const criticalSet = new Set(getCriticalAssets());
+  const loadedSet = new Set([
+    ...getCriticalAssets(),
+    ...getAboutAssets(),
+  ]);
 
   const remainingAssets = getAllWebsiteAssets().filter(
-    (src) => !criticalSet.has(src)
+    (src) => !loadedSet.has(src)
   );
 
 
