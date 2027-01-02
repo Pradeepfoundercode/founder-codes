@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import fcLogo from '../../assets/fcLogo.png';
 import { FOOTER_SECTIONS } from '../../constants/navigation';
 import { SERVICE_OFFERING_ROUTES } from '../../constants/serviceCityData';
+import { getVisitorCount } from '../../services/visitorApi';
 
 const silkyEase = [0.16, 1, 0.3, 1];
 const viewportConfig = { once: false, amount: 0.1 };
@@ -133,34 +134,18 @@ export const SOCIAL_LINKS = [
 ];
 
 function VisitorCounterCard() {
-  const cardRef = useRef(null);
-  const isInView = useInView(cardRef, { once: false, amount: 0.3 });
-  const [count, setCount] = useState(0);
+  const [total, setTotal] = useState(500000);
 
   useEffect(() => {
-    if (!isInView) return undefined;
-
-    const target = 500000;
-    const duration = 1400;
-    const startTime = performance.now();
-    let frameId;
-
-    const step = (now) => {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const eased = 1 - (1 - progress) ** 3;
-      setCount(Math.round(eased * target));
-      if (progress < 1) {
-        frameId = window.requestAnimationFrame(step);
-      }
-    };
-
-    frameId = window.requestAnimationFrame(step);
-    return () => window.cancelAnimationFrame(frameId);
-  }, [isInView]);
+    getVisitorCount()
+      .then((data) => {
+        if (data?.total) setTotal(data.total);
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <motion.div
-      ref={cardRef}
       initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={viewportConfig}
@@ -188,7 +173,7 @@ function VisitorCounterCard() {
       <div className="min-w-0">
         <div className="flex items-baseline gap-1.5">
           <span className="text-base font-bold tracking-tight text-heading tabular-nums">
-            {count.toLocaleString('en-IN')}+
+            {total.toLocaleString('en-IN')}+
           </span>
         </div>
         <p className="text-[11px] font-medium text-text-gray">

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import correctMarkIcon from '../assets/correctMarkIcon.png';
 import AnimatedStatValue from '../components/common/AnimatedStatValue';
 import CtaBanner from '../components/common/CtaBanner';
@@ -69,7 +69,6 @@ function Home() {
   const { data: testimonials = [] } = useTestimonials();
   const [expandedTestimonials, setExpandedTestimonials] = useState({});
   const [isProjectsPaused, setIsProjectsPaused] = useState(false);
-  const [selectedGalleryImage, setSelectedGalleryImage] = useState(null);
   const testimonialsTrackRef = useRef(null);
   const projectsTrackRef = useRef(null);
 
@@ -500,40 +499,43 @@ function Home() {
     {/* First Large Image */}
     <motion.div
       variants={smoothCard}
-      onClick={() => setSelectedGalleryImage(GALLERY_IMAGES[0])}
       className="col-span-1 row-span-2 h-[145px] cursor-pointer overflow-hidden rounded-xl sm:h-[178px] md:h-[148px] lg:h-[190px]"
     >
-      <img
-        src={GALLERY_IMAGES[0].src}
-        alt={GALLERY_IMAGES[0].label}
-        className="h-full w-full object-fill"
-      />
+      <Link to="/gallery" className="block h-full w-full">
+        <img
+          src={GALLERY_IMAGES[0].src}
+          alt={GALLERY_IMAGES[0].label}
+          className="h-full w-full object-fill"
+        />
+      </Link>
     </motion.div>
 
     {/* Middle Images */}
     <div className="col-span-1 flex flex-col gap-2">
       <motion.div
         variants={smoothCard}
-        onClick={() => setSelectedGalleryImage(GALLERY_IMAGES[1])}
         className="h-[70px] cursor-pointer overflow-hidden rounded-xl sm:h-[84px] md:h-[77px] lg:h-[90px]"
       >
-        <img
-          src={GALLERY_IMAGES[1].src}
-          alt={GALLERY_IMAGES[1].label}
-          className="h-full w-full object-fill"
-        />
+        <Link to="/gallery" className="block h-full w-full">
+          <img
+            src={GALLERY_IMAGES[1].src}
+            alt={GALLERY_IMAGES[1].label}
+            className="h-full w-full object-fill"
+          />
+        </Link>
       </motion.div>
 
       <motion.div
         variants={smoothCard}
-        onClick={() => setSelectedGalleryImage(GALLERY_IMAGES[2])}
         className="h-[70px] cursor-pointer overflow-hidden rounded-xl sm:h-[84px] md:h-[77px] lg:h-[90px]"
       >
-        <img
-          src={GALLERY_IMAGES[2].src}
-          alt={GALLERY_IMAGES[2].label}
-          className="h-full w-full object-fill"
-        />
+        <Link to="/gallery" className="block h-full w-full">
+          <img
+            src={GALLERY_IMAGES[2].src}
+            alt={GALLERY_IMAGES[2].label}
+            className="h-full w-full object-fill"
+          />
+        </Link>
       </motion.div>
     </div>
 
@@ -541,26 +543,28 @@ function Home() {
     <div className="col-span-1 flex flex-col gap-2">
       <motion.div
         variants={smoothCard}
-        onClick={() => setSelectedGalleryImage(GALLERY_IMAGES[3])}
         className="h-[50px] cursor-pointer overflow-hidden rounded-xl sm:h-[58px] md:h-[55px] lg:h-[65px]"
       >
-        <img
-          src={GALLERY_IMAGES[3].src}
-          alt={GALLERY_IMAGES[3].label}
-          className="h-full w-full object-fill"
-        />
+        <Link to="/gallery" className="block h-full w-full">
+          <img
+            src={GALLERY_IMAGES[3].src}
+            alt={GALLERY_IMAGES[3].label}
+            className="h-full w-full object-fill"
+          />
+        </Link>
       </motion.div>
 
       <motion.div
         variants={smoothCard}
-        onClick={() => setSelectedGalleryImage(GALLERY_IMAGES[4])}
         className="h-[50px] cursor-pointer overflow-hidden rounded-xl sm:h-[58px] md:h-[55px] lg:h-[65px]"
       >
-        <img
-          src={GALLERY_IMAGES[4].src}
-          alt={GALLERY_IMAGES[4].label}
-          className="h-full w-full object-fill"
-        />
+        <Link to="/gallery" className="block h-full w-full">
+          <img
+            src={GALLERY_IMAGES[4].src}
+            alt={GALLERY_IMAGES[4].label}
+            className="h-full w-full object-fill"
+          />
+        </Link>
       </motion.div>
 
       {/* View More Button */}
@@ -1030,55 +1034,6 @@ function Home() {
         <CtaBanner />
       </motion.div>
     </div>
-
-    <AnimatePresence>
-      {selectedGalleryImage && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
-          onClick={() => setSelectedGalleryImage(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedGalleryImage.label}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 p-4 backdrop-blur-sm"
-        >
-          <motion.img
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.92, opacity: 0 }}
-            transition={{ duration: 0.35, ease: silkyEase }}
-            src={selectedGalleryImage.src}
-            alt={selectedGalleryImage.label}
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] max-w-full rounded-xl shadow-2xl"
-          />
-          <button
-            type="button"
-            onClick={() => setSelectedGalleryImage(null)}
-            aria-label="Close image"
-            className="absolute top-4 right-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-slate-900 shadow-lg transition-colors hover:bg-slate-100"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </svg>
-          </button>
-        </motion.div>
-      )}
-    </AnimatePresence>
     </>
   );
 }
